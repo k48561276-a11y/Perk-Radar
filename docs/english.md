@@ -36,4 +36,4 @@ Open [the dashboard](http://127.0.0.1:4173/) and select **EN**. Keep the process
 
 By default, notifications go to your terminal. Copy `.env.example` to `.env` locally and set either a WeCom bot webhook or SMTP credentials and recipient. Restart the service. New matches and reminders within 48 hours of expiry are sent to configured channels. Failed deliveries are queued locally. Do not publish credentials or your `.state` directory.
 
-[Contributions](../CONTRIBUTING.md) and corrections are welcome. If the tracker helped, consider starring the repository so you can find it again.
+[Choose a starter issue](https://github.com/k48561276-a11y/Perk-Radar/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22), [open your first PR](../CONTRIBUTING.md#first-pr) or [send feedback about the web demo](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=feedback.yml). If the tracker helped, consider starring the repository so you can find it again.

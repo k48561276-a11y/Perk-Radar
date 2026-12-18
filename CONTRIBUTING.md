@@ -2,6 +2,36 @@
 
 Start with a reproducible example. Search for an existing issue or PR before opening one. Changes can be written in English or Chinese.
 
+<a id="first-pr"></a>
+## 第一次提交 · Your first pull request
+
+1. 在[新手任务列表](https://github.com/k48561276-a11y/Perk-Radar/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)选一个仍开放、无人处理的问题。阅读讨论和关联 PR，留言说明打算怎么做。
+   Pick an open starter issue. Check the discussion for an existing contributor or PR and share your approach.
+2. 在仓库右上角点 **Fork**，克隆自己的副本。下面的示例需要 Git 和 Node.js 22.13 或更新版本，请把 `YOUR-USERNAME` 换成自己的 GitHub 用户名。
+   Fork the project, replace `YOUR-USERNAME` and work on a new branch.
+
+```sh
+git clone https://github.com/YOUR-USERNAME/Perk-Radar.git
+cd Perk-Radar
+git switch -c fix/offer-filters
+npm ci --ignore-scripts
+npm test
+```
+
+3. 修改后再次运行 `npm test` 和 `npm run build -- --pages`。打开 `dist/pages.html` 验证中英文页面。提交前用 `git status --short` 确认范围，只暂存需要的文件。
+   Run the tests and Pages build again. Check the generated page in both languages. Stage only the intended source files.
+   例如仅修改了 `ui.jsx` 时，可以这样检查并提交。If only `ui.jsx` changed, for example, run these commands.
+
+   ```sh
+   git add -- ui.jsx
+   git diff --cached
+   git commit -m "Add a button to clear offer filters"
+   git push -u origin HEAD
+   ```
+
+4. 在 Fork 中选择 **Contribute → Open pull request**，目标为 `k48561276-a11y/Perk-Radar:main`。请写明关联问题、改动前后的差异和已运行的检查。
+   Commit and push your branch. Open a pull request against the upstream main branch. Include the issue number, before and after behavior and your test results.
+
 ## Add an offer
 
 1. Check the provider's official rules and redemption link. Note the region, eligibility, verification, renewal, usage limits, expiry and source timezone. No invite codes.

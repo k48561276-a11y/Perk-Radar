@@ -21,6 +21,8 @@ Perk Radar — An open-source AI benefits tracker for free AI models, API credit
 
 **邀请你试用一分钟**　搜一次 Cloudflare，收藏一条福利，在「已收藏」里找回它。欢迎[在试用帖里说说哪一步最难用](https://github.com/k48561276-a11y/Perk-Radar/issues/1)或[报告福利变更](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=offer.yml)。如果它帮到了你，可以点右上角 **Star** 收藏项目，或把[扫码分享卡](docs/share.png)发给需要的朋友。
 
+**第一次参与开源？**　可以从[新手任务](https://github.com/k48561276-a11y/Perk-Radar/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)中选一个问题，或先[反馈网页版的使用体验](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=feedback.yml)。[从 Fork 到第一次 PR](CONTRIBUTING.md#first-pr) 提供了完整步骤。
+
 ## 提醒与隐私
 
 v1.0.1 会比较福利内容、领取条件、官方链接和截止时间。只修改核对日期时保持安静。升级无需清空 `.state`，旧版未保存条款，首次运行会为已知条目建立基线。新条目及独立的 48 小时截止提醒仍会发出。

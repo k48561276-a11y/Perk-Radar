@@ -12,6 +12,7 @@ body:
     attributes:
       label: 体验方式 · How did you try it?
       options:
+        - 在线演示 · Web demo
         - GitHub 福利清单 · Offer list
         - 免安装 HTML · Offline demo
         - 本地每小时监控 · Hourly tracker
