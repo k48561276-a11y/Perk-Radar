@@ -7,6 +7,20 @@ const at = Date.parse('2026-12-18T08:00:00Z')
 const items = offers.slice(0, 18).map(x => ({ ...x, expires: null }))
 const baseline = update({}, [], items, at)
 
+test('a new trial announces the claim page once without inventing a shared expiry', () => {
+  const trial = {
+    ...items[0], id: 'desktop-trial', type: 'new', expires: null,
+    url: 'https://example.org/install', source: 'https://example.org/terms',
+    benefit: ['领取后免费 5 天', '5 free days after activation'],
+  }
+  const expanded = [...items, trial]
+  const added = update(baseline, [], expanded, at + 1)
+  assert.deepEqual(added.notices.map(x => x.url), [trial.url])
+  const later = update(added, [], expanded, at + 5 * 86400000)
+  assert.deepEqual(later.notices, [])
+  assert.ok(later.offerDigests[trial.id])
+})
+
 test('rechecking 18 unchanged offers is silent', () => {
   const reviewed = items.map(x => ({ ...x, reviewed: '2026-12-19' }))
   assert.equal(update(baseline, [], reviewed, at + 1000).notices.length, 0)

@@ -60,6 +60,7 @@
 | [Canva Nonprofits](<https://www.canva.com/canva-for-nonprofits/>) | 合资格组织免费使用专业设计工具 | 限审核通过的注册非营利组织。请单独核对 AI 工具可用范围及次数。 | 见活动页 | [2026-12-18](<https://www.canva.com/canva-for-nonprofits/>) |
 | [JetBrains AI Pro](<https://www.jetbrains.com/ai-ides/>) | 一个月 AI Pro 试用 | 通过支持的 IDE 检查账户试用资格。启用前核实后续付费条件和额度。 | 见活动页 | [2026-12-18](<https://www.jetbrains.com/ai-ides/>) |
 | [Devin Free](<https://devin.ai/pricing>) | 代码智能体轻量额度及 Tab 补全 | 选择 Free，模型选择和智能体额度受限，行内编辑与 Tab 补全另计。 | 见活动页 | [2026-12-18](<https://devin.ai/pricing>) |
+| [智谱 ZCode](<https://zcode.z.ai/cn/docs/install>) | 新用户免费 5 天，每天 800 万 Token | 新用户登录桌面端，在模型设置中打开 Start Plan。每天 GLM-5.4 300 万、GLM-5.3-Flash 500 万 Token。仅限体验期，实际额度以账号页面为准。 | 见活动页 | [2026-12-18](<https://zcode.z.ai/cn/docs/configuration>) |
 | [Synthesia Basic](<https://www.synthesia.io/pricing>) | 每月 500 个视频制作积分 | 选择 Basic，制作和配音共享套餐限制。部分促销视频权益可能提前结束。 | 见活动页 | [2026-12-18](<https://www.synthesia.io/pricing>) |
 
 这份清单由维护者更新。免费模型的实时价格请到 [OpenRouter](https://openrouter.ai/collections/free-models) 和 [Kilo](https://kilo.ai/docs/getting-started/using-kilo-for-free) 核对。欢迎提交新的官方活动。
