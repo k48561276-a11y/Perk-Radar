@@ -13,10 +13,11 @@ import {
 } from 'lucide-react'
 import { visible, soon } from './catalog.mjs'
 
-const repo = 'https://github.com/k48561276-a11y/AI-'
+const repo = 'https://github.com/k48561276-a11y/Perk-Radar'
 const kinds = {
   all: ['全部条件', 'All requirements'],
   free: ['免费模型', 'Free model'],
+  quota: ['免费额度', 'Free quota'],
   task: ['完成任务', 'Task'],
   new: ['新用户', 'New user'],
   student: ['学生认证', 'Student'],
@@ -347,6 +348,9 @@ function App() {
           {en
             ? 'Dates in Beijing time · Check eligibility, remaining stock and renewal terms on the official site.'
             : '截止日期按北京时间显示 · 资格、库存及续费以官方页面为准。'}{' '}
+          <External href={repo + '/issues/new?template=feedback.yml'}>
+            {en ? 'Send feedback' : '反馈体验'}
+          </External>{' '}
           {data.sources.some((s) => !s.ok) && (
             <button onClick={() => setSources(true)}>
               {en ? 'Some checks failed' : '部分来源检查失败'}
@@ -385,6 +389,10 @@ function App() {
               {en ? 'Checked ' : '核对日期 '}
               {dialog.reviewed || data.at?.slice(0, 10)} ·{' '}
               <External href={dialog.source}>{en ? 'Source' : '官方依据'}</External>
+              {' · '}
+              <External href={repo + '/issues/new?template=offer.yml&provider=' + encodeURIComponent(dialog.name[en])}>
+                {en ? 'Report a change' : '反馈变更'}
+              </External>
             </p>
             <External className="cta" href={dialog.url}>
               {en ? 'Visit official site' : '打开官方入口'}

@@ -2,29 +2,30 @@
 
 **哪些 AI 模型可以免费用？哪些试用需要学生认证或会自动续费？** 在一个中英文看板里筛选免费模型、订阅折扣、API 额度和任务奖励，查看领取条件，再去官方页面操作。
 
-**[下载免安装体验包](https://github.com/k48561276-a11y/AI-/raw/refs/heads/main/docs/Perk-Radar.zip)** · [English guide](docs/english.md) · [开启每小时监控](#quick-start) · [反馈失效福利](https://github.com/k48561276-a11y/AI-/issues/new?template=offer.yml)
+**[直接看福利清单](docs/offers.md)** · **[下载免安装体验包](https://github.com/k48561276-a11y/Perk-Radar/raw/refs/heads/main/docs/Perk-Radar.zip)** · [版本发布](https://github.com/k48561276-a11y/Perk-Radar/releases) · [English guide](docs/english.md) · [开启每小时监控](#quick-start)
 
 **Free AI models, API credits and subscription offers.** Filter by eligibility, bookmark offers and check official terms. Runs locally without a platform account or API key.
 
-[![AI 福利雷达实际截图，包含福利、领取条件、日期与官方入口](docs/dashboard.webp)](https://github.com/k48561276-a11y/AI-/raw/refs/heads/main/docs/Perk-Radar.zip)
+[![AI 福利雷达实际截图，包含福利、领取条件、日期与官方入口](docs/dashboard.webp)](https://github.com/k48561276-a11y/Perk-Radar/raw/refs/heads/main/docs/Perk-Radar.zip)
 
 **快速体验**　解压后用浏览器打开 `Perk-Radar.html`。搜索 `OpenAI`、切换到「学生认证」或收藏一条福利。体验包是 2026-12-18 的离线快照，不在后台联网检查。活动可能随时变更。
 
 | 你想做什么 | 从哪里开始 |
 | --- | --- |
 | 直接查找免费大模型 | [OpenRouter 免费模型目录](https://openrouter.ai/collections/free-models) · 注意 `:free` 后缀及每日限额 |
+| 领取每日推理额度 | [Cloudflare Workers AI](https://dash.cloudflare.com/?to=/:account/ai/workers-ai) · [免费额度及计费规则](https://developers.cloudflare.com/workers-ai/platform/pricing/) |
 | 查开源维护者福利 | [Codex for Open Source](https://openai.com/form/codex-for-oss/) · 需要审核 |
 | 看 AI 编程工具优惠 | [Qoder 国际版首月优惠](https://docs.qoder.com/zh/events/december-first-purchase) · 限首次付费，结算前核对续费价格 |
 
-如果这个工具帮你发现了有用的福利，可以点右上角 **Star** 收藏项目。欢迎提交官方来源或更正过期信息。
+**邀请你试用一分钟**　搜一次 Cloudflare，收藏一条福利，在「已收藏」里找回它。[告诉我们哪一步最难用](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=feedback.yml)或[报告福利变更](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=offer.yml)。如果它帮到了你，可以点右上角 **Star** 收藏项目。
 
 ## Quick start
 
 安装 Node.js 22.13+，建议使用 Node.js 24。在终端执行以下命令。
 
 ```sh
-git clone https://github.com/k48561276-a11y/AI-.git
-cd AI-
+git clone https://github.com/k48561276-a11y/Perk-Radar.git
+cd Perk-Radar
 npm ci
 npm start
 ```
@@ -45,7 +46,7 @@ Run the commands above, then open the local dashboard. The server binds to loopb
 - **即将到期**列出未来七天内到期的活动，进入最后 48 小时会产生一次提醒。**已收藏**保存在当前浏览器，切换设备不会同步。
 - **监控来源**显示抓取结果与新增待核实公告。订阅源有 OpenAI、Google Gemini、GitHub Changelog、Vercel、Anthropic、Qoder 和千问办公。按公告标题筛选，可能漏报或误报。只保留最近 14 天最多 60 条新线索。历史公告不当作新福利。
 - OpenRouter 只展示模型 ID 以 `:free` 结尾、文本输入输出和已列出的请求价格为零的条目。限速、可用性和附加费用以平台为准。若一个模型从免费目录消失，随后又出现，会收到一次重新上架提醒。检查失败时隐藏相关条目，恢复后与上次成功读取的目录比较。
-- 程序不会自动核实个人资格、库存或所有活动页面。部分套餐只对特定地区、学生或新账号开放。不能保证覆盖所有厂商。发现过期请[提交问题](https://github.com/k48561276-a11y/AI-/issues/new)并附官方链接。
+- 程序不会自动核实个人资格、库存或所有活动页面。部分套餐只对特定地区、学生或新账号开放。不能保证覆盖所有厂商。发现过期请[提交问题](https://github.com/k48561276-a11y/Perk-Radar/issues/new)并附官方链接。
 
 ## Notifications
 
@@ -63,5 +64,3 @@ Configured channels receive new matching announcements, new free models, catalog
 欢迎修正活动、改进翻译和增加来源。请阅读 [贡献指南](CONTRIBUTING.md)，保留官方原始链接和测试结果。请勿上传优惠邀请码、个人凭证或非公开数据。
 
 本项目沿用仓库的 [GNU GPL v2](LICENSE)。初版使用 Codex 辅助开发。
-
-> AI- · 我开发各种产品，APP和HTML

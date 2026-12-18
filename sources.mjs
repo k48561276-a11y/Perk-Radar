@@ -39,15 +39,15 @@ export function freeModels(raw) {
   if (!Array.isArray(data) || !data.length) throw Error('No catalog')
   const zero = (v) =>
     (typeof v === 'number' || typeof v === 'string') && String(v).trim() !== '' && Number(v) === 0
-  const result = data.filter(
-    ({ id, pricing: p }) =>
-      /^[\w.\/-]+:free$/.test(id) &&
-      !id.includes('..') &&
-      p &&
-      zero(p.prompt) &&
-      zero(p.completion) &&
-      (p.request == null || zero(p.request)),
-  )
+  const unique = new Map()
+  for (const row of data) {
+    const { id, name, pricing: p } = row || {}
+    if (typeof id !== 'string' || id.length > 300 || !/^[\w.-]+(?:\/[\w.-]+)*:free$/.test(id)) continue
+    if (id.includes('..') || !zero(p?.prompt) || !zero(p?.completion)) continue
+    if (p.request != null && !zero(p.request)) continue
+    if (!unique.has(id)) unique.set(id, { id, name: typeof name === 'string' ? strip(name) : id })
+  }
+  const result = [...unique.values()]
   if (!result.length) throw Error('No free variants found')
   return result.map(({ name, id }) => ({
     id: 'model:' + id,
@@ -96,7 +96,7 @@ export function headlines(feed, raw) {
 
 async function download(url) {
   const response = await fetch(url, {
-    headers: { 'user-agent': 'PerkRadar/1.0 (+https://github.com/k48561276-a11y/AI-)' },
+    headers: { 'user-agent': 'PerkRadar/1.0 (+https://github.com/k48561276-a11y/Perk-Radar)' },
     signal: AbortSignal.timeout(18000),
   })
   if (!response.ok) throw Error('HTTP ' + response.status)

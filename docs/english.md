@@ -1,16 +1,18 @@
 # Perk Radar · Find AI credits and free models
 
-[中文说明](../README.md) · [Download the offline demo](https://github.com/k48561276-a11y/AI-/raw/refs/heads/main/docs/Perk-Radar.zip) · [Report an offer](https://github.com/k48561276-a11y/AI-/issues/new?template=offer.yml)
+[中文说明](../README.md) · [Download the offline demo](https://github.com/k48561276-a11y/Perk-Radar/raw/refs/heads/main/docs/Perk-Radar.zip) · [Report an offer](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=offer.yml)
 
 Unzip the demo, open **Perk-Radar.html** in your browser and choose **EN** in the top right. Try searching for a provider, filtering by requirement and bookmarking a result. Open a row to see eligibility and the official link. The demo contains a snapshot taken on 18 December 2026. It does not make background requests.
+
+Can you find Cloudflare, bookmark it and find it again in **Saved**? [Tell us how it went](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=feedback.yml). For a quick look on mobile, open the [offer list in Chinese](offers.md). [Release downloads](https://github.com/k48561276-a11y/Perk-Radar/releases) include checksums for the demo.
 
 ## Run the hourly tracker
 
 Use Node.js 24, or 22.13+.
 
 ```sh
-git clone https://github.com/k48561276-a11y/AI-.git
-cd AI-
+git clone https://github.com/k48561276-a11y/Perk-Radar.git
+cd Perk-Radar
 npm ci
 npm start
 ```

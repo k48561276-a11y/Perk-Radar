@@ -42,6 +42,21 @@ export function channels(env = process.env) {
   return senders
 }
 
+// Keep the URL intact and shorten only the title, at a Unicode code point boundary.
+function formatNotice(note) {
+  const suffix = '\n' + note.url + '\n\n'
+  if (Buffer.byteLength(note.title + suffix) <= 1900) return note.title + suffix
+  const tail = Buffer.byteLength(suffix) <= 1800 ? suffix : '\n链接过长，请查看本地看板。\n\n'
+  let budget = 1900 - Buffer.byteLength('…' + tail)
+  let title = ''
+  for (const char of note.title) {
+    budget -= Buffer.byteLength(char)
+    if (budget < 0) break
+    title += char
+  }
+  return title + '…' + tail
+}
+
 export async function deliver(queue, senders, save) {
   for (const [channel, send] of Object.entries(senders)) {
     const pending = queue[channel] || []
@@ -49,7 +64,7 @@ export async function deliver(queue, senders, save) {
       let text = '',
         count = 0
       for (const note of pending) {
-        const next = note.title + '\n' + note.url + '\n\n'
+        const next = formatNotice(note)
         if (Buffer.byteLength(text + next) > 1900) break
         text += next
         count++

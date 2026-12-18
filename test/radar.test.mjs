@@ -138,6 +138,25 @@ test('no default outbound messages, successful delivery does not repeat', async 
   assert.equal(calls, 1)
   assert.equal(queue.wecom.length, 1)
 })
+test('malformed and duplicate catalog rows do not break a valid model listing', () => {
+  const id = 'vendor/alpha:free'
+  const pricing = { prompt: 0, completion: 0 }
+  const data = [null, { id: 42, pricing }, { id, pricing, name: {} }, { id, pricing }]
+  const models = freeModels(JSON.stringify({ data }))
+  assert.equal(models.length, 1)
+  assert.deepEqual(models[0].name, [id, id])
+  assert.equal(models[0].url, 'https://openrouter.ai/' + id)
+})
+test('a long UTF-8 notice cannot block the next alert or lose its link', async () => {
+  const url = 'https://example.org/claim'
+  const queue = { mail: [{ title: '免费模型🚀'.repeat(210), url }, ...gift] }
+  const sent = []
+  await deliver(queue, { mail: async (text) => sent.push(text) }, async () => {})
+  assert.equal(queue.mail.length, 0)
+  assert.ok(sent.every((text) => Buffer.byteLength(text) <= 1900 && !text.includes('�')))
+  assert.ok(sent.join('').includes(url))
+  assert.ok(sent.join('').includes(gift[0].url))
+})
 test('failed delivery retained until retry', async () => {
   const queue = { mail: gift.slice() }
   await deliver(
