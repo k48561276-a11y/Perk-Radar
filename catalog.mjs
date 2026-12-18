@@ -13,6 +13,7 @@ export const offers = [
     'https://docs.qwenwork.cn/activity/desktop-activation-benefit',
     '未在桌面端发起过任务且无有效付费会员。完成新手任务后自动到账。',
     'First desktop task, no active paid plan. Complete onboarding for automatic credit.',
+    '2026-12-18',
   ],
   [
     'flova',
@@ -26,6 +27,7 @@ export const offers = [
     null,
     '在 Qoder 安装 Flova AI 插件，授权后发起会话。限量，150 分仅限 Wan 3.0，50 分通用，到期前用完。',
     'Install and authorize Flova AI in Qoder, then start a chat. Limited pool. Use 150 Wan 3.0 and 50 general credits before expiry.',
+    '2026-12-18',
   ],
   [
     'tokenhub',
@@ -39,6 +41,7 @@ export const offers = [
     'https://cloud.tencent.com/document/product/1823/130053',
     '中国站主账号在模型广场选择新用户福利，每款限一次。有效期一年，留意后付费设置。',
     'Mainland China site. Select new user benefits in Models. One trial per model, valid for a year. Check postpaid billing.',
+    '2026-12-18',
   ],
   [
     'gemini',
@@ -52,6 +55,7 @@ export const offers = [
     'https://support.google.com/googleone/answer/17422238?hl=en',
     '限符合资格的美国高校学生，需个人 Google 账号、SheerID 验证和有效付款方式。试用后如未取消将自动扣费，截止日以活动页为准。',
     'Eligible US college students need a personal Google account, SheerID verification and a qualifying payment method. Renews at a fee unless cancelled. Check the offer page for deadlines.',
+    '2026-12-18',
   ],
   [
     'spark',
@@ -65,6 +69,7 @@ export const offers = [
     'https://static.xfyun.cn/activities/promotion',
     '在活动页确认新客资格。额度用完后，继续调用可能按量收费。',
     'Check eligibility on the campaign page. Further calls may incur charges.',
+    '2026-12-18',
   ],
   [
     'oss',
@@ -78,6 +83,7 @@ export const offers = [
     null,
     '限入选的活跃开源项目主要或核心维护者，需公开项目和维护记录。',
     'For selected primary or core open source maintainers. Public project and maintenance history required.',
+    '2026-12-18',
   ],
   [
     'codex',
@@ -91,6 +97,7 @@ export const offers = [
     'https://help.openai.com/en/articles/20001147-codex-credits-for-students-terms-of-service',
     '在美国或加拿大就读并居住的大学生，通过学生身份验证后领取。仅限 Codex。',
     'Verified university students studying and residing in the US or Canada. Codex only.',
+    '2026-12-18',
   ],
   [
     'bailian',
@@ -104,6 +111,7 @@ export const offers = [
     'https://help.aliyun.com/zh/model-studio/new-free-quota',
     '首次开通需实名，限华北 2 北京。通常 90 天有效。建议先开启免费额度用完即停。',
     'First activation with real-name verification, Beijing region. Usually 90 days. Enable the free quota hard stop.',
+    '2026-12-18',
   ],
   [
     'scnet',
@@ -117,6 +125,7 @@ export const offers = [
     null,
     '11 月 6 日起新注册，在客户端新人专享领取，30 天内使用，超额可能扣费。',
     'Registered since Nov 6. Claim in the desktop app. Valid for 30 days. Overage may be billed.',
+    '2026-12-18',
   ],
   [
     'gift',
@@ -130,6 +139,7 @@ export const offers = [
     'https://docs.qwenwork.cn/activity/guming-coffee-lottery',
     '个人版头像 → 任务中心，完成抽咖啡任务，最多抽 3 次。奖品随机。',
     'Personal accounts. Open Task Center from your avatar. Up to three draws, rewards vary.',
+    '2026-12-18',
   ],
   [
     'baidu',
@@ -143,6 +153,7 @@ export const offers = [
     null,
     '付费首购优惠。确认当前价格、续费与可购资格再下单。',
     'Paid introductory offer. Check current pricing, eligibility and renewal terms at checkout.',
+    '2026-12-18',
   ],
   [
     'qoder-ultimate',
@@ -156,6 +167,7 @@ export const offers = [
     null,
     '限个人 Pro、Pro+ 和 Ultra。选择 Ultimate，额度内不扣积分，每天北京时间零点重置。超出后继续使用按原价四折扣积分，Lite 不含免费额度。',
     'Pro, Pro+ and Ultra individuals only. Choose Ultimate. Resets at midnight UTC+8. Additional usage costs 40% of the regular rate. Lite has no free allowance.',
+    '2026-12-18',
   ],
   [
     'qoder-intro',
@@ -169,6 +181,7 @@ export const offers = [
     'https://docs.qoder.com/zh/events/december-first-purchase',
     '限从未成功付费的个人账号首次月付。名额有限，以结算页为准，留意续费金额。',
     'Limited to the first monthly subscription of a personal account with no prior payments. Check availability and renewal price at checkout.',
+    '2026-12-18',
   ],
   [
     'huawei',
@@ -182,6 +195,7 @@ export const offers = [
     'https://support.huaweicloud.com/offers-codeartsagent/codeartsagent_offers_0004.html',
     '积分制个人版用户在头像 → 活动福利 → 每日领取。当天有效。',
     'Personal credit plans. Avatar → Benefits → Daily claim. Same-day use only.',
+    '2026-12-18',
   ],
   [
     'workers-ai',
@@ -195,6 +209,7 @@ export const offers = [
     'https://developers.cloudflare.com/workers-ai/platform/pricing/',
     '登录 Cloudflare，进入 Workers AI 使用支持免费额度的模型。每天北京时间 08:00 重置。Free 套餐超额后暂停，Paid 套餐超额计费。部分模型需预付费。',
     'Sign in to Cloudflare and select an eligible Workers AI model. Resets at 00:00 UTC. Free usage stops at the cap. Paid plans bill overages. Some models require prepaid credits.',
+    '2026-12-18',
   ],
   [
     'kimi-new-api',
@@ -208,6 +223,7 @@ export const offers = [
     'https://www.kimi.com/help/kimi-api/api-free-trial',
     '中国大陆手机号新注册并完成实名后自动发放，3 个月有效。不可用于 Kimi K3。用完后会扣充值余额。',
     'New users with a mainland China phone number and verified identity. Valid for three months. Excludes Kimi K3. Further usage draws from your prepaid balance.',
+    '2026-12-18',
   ],
   [
     'qwen-work-standard',
@@ -221,6 +237,7 @@ export const offers = [
     'https://help.aliyun.com/zh/qwenwork/cn-activity-standard',
     '限付费个人订阅，选择标准模式自动生效。图片、音视频等任务仍可能消耗积分。免费版及企业版不参加。',
     'Paid personal subscriptions only. Select Standard mode. Images, audio and video may still consume credits. Free and enterprise accounts are excluded.',
+    '2026-12-18',
   ],
   [
     'ark-personal-discount',
@@ -234,6 +251,7 @@ export const offers = [
     'https://console.volcengine.com/ark/region%3Acn-beijing/docs/coding-plan-personal-model-discount',
     'Agent Plan 和 Coding Plan 个人版指定模型自动生效。Kimi K3.1 Pro 按 5 折、GLM-5.4 按 8 折抵扣。订阅价格不变。',
     'Eligible personal Agent Plan and Coding Plan models only. Kimi K3.1 Pro uses 50% and GLM-5.4 uses 80% of the standard quota cost. Subscription fees do not change.',
+    '2026-12-18',
   ],
   [
     'copilot-free',
@@ -247,6 +265,7 @@ export const offers = [
     'https://github.com/features/copilot/plans',
     '个人 GitHub 账号可启用，免绑卡。聊天和高级模型另有限制。',
     'For personal accounts. No card required. Chat and model limits are separate.',
+    '2026-12-18',
   ],
   [
     'copilot-student',
@@ -260,6 +279,7 @@ export const offers = [
     'https://docs.github.com/en/copilot/get-started/plans',
     '须通过 GitHub 学生认证，按官方学生方案启用，受额度和模型限制。',
     'Verify student status through GitHub. Model access and usage caps apply.',
+    '2026-12-18',
   ],
   [
     'cursor-free',
@@ -273,6 +293,7 @@ export const offers = [
     'https://cursor.com/students',
     '可从免费方案开始。校园活动优惠另有条件，未承诺赠送 Pro。',
     'Start with the free plan. Campus promotions vary and do not guarantee Pro.',
+    '2026-12-18',
   ],
   [
     'chatgpt-free',
@@ -286,6 +307,7 @@ export const offers = [
     'https://chatgpt.com/pricing/',
     '选择 Free，消息和工具用量受限。开发者 API 单独计费。',
     'Choose Free. Chat and tools have limits. API usage is billed separately.',
+    '2026-12-18',
   ],
   [
     'claude-free',
@@ -299,6 +321,7 @@ export const offers = [
     'https://claude.com/pricing',
     '适用于支持地区。使用上限取决于模型和对话长度，不附带 API 余额。',
     'Available in supported regions. Limits vary with model and chat length. No API credit.',
+    '2026-12-18',
   ],
   [
     'perplexity-free',
@@ -312,6 +335,7 @@ export const offers = [
     'https://www.perplexity.ai/enterprise/pricing',
     '基础模型有使用上限。专业搜索与高级模型按账号方案限制。',
     'Basic model access is capped. Advanced searches and models depend on the plan.',
+    '2026-12-18',
   ],
   [
     'gemini-api',
@@ -325,6 +349,7 @@ export const offers = [
     'https://ai.google.dev/gemini-api/docs/pricing',
     '在支持地区用 AI Studio 建立项目，核对模型的 Free 栏。免费层内容可能用于改进产品，勿上传敏感信息。',
     'Use AI Studio in a supported region and check each model’s Free column. Avoid sensitive inputs as free-tier content may be used for improvement.',
+    '2026-12-18',
   ],
   [
     'cohere-trial',
@@ -338,6 +363,7 @@ export const offers = [
     'https://docs.cohere.com/docs/rate-limits',
     '申请 Trial 密钥，各接口另设频率上限。生产用途需按官方条件升级。',
     'Use a trial key. Endpoint limits also apply. Check production requirements before deployment.',
+    '2026-12-18',
   ],
   [
     'tavily',
@@ -351,6 +377,7 @@ export const offers = [
     'https://www.tavily.com/pricing',
     '免费方案无需绑卡。检索模式和内容提取的积分消耗不同。',
     'No card for the free plan. Search and extraction costs vary by mode.',
+    '2026-12-18',
   ],
   [
     'firecrawl',
@@ -364,6 +391,7 @@ export const offers = [
     'https://www.firecrawl.dev/pricing',
     '免费方案免绑卡，同时最多两个请求。检索与网页抓取用量不同。',
     'No card needed. Two concurrent requests. Search and scraping use different credit amounts.',
+    '2026-12-18',
   ],
   [
     'exa',
@@ -377,6 +405,7 @@ export const offers = [
     'https://exa.ai/pricing',
     '注册后在控制台创建密钥，每月一日重置，不累积。充值前确认使用的套餐。',
     'Create a Starter key. The balance resets on the first of each month and does not roll over.',
+    '2026-12-18',
   ],
   [
     'elevenlabs',
@@ -390,6 +419,7 @@ export const offers = [
     'https://elevenlabs.io/pricing',
     '选择 Free，不同语音模型消耗不同。商用前请核对授权。',
     'Choose Free. Credit costs vary by voice model. Review licensing before commercial use.',
+    '2026-12-18',
   ],
   [
     'lovable',
@@ -403,6 +433,7 @@ export const offers = [
     'https://lovable.dev/pricing',
     '无需绑卡，使用免费赠送额度。自定义域名、额外用量和发布权限按方案区分。',
     'No card needed. Free grants apply. Check plan limits for domains, extra usage and publishing.',
+    '2026-12-18',
   ],
   [
     'v0-free',
@@ -416,6 +447,7 @@ export const offers = [
     'https://v0.app/pricing',
     '选择免费方案，可连接 GitHub。部署后的 Vercel 资源按各自额度计算。',
     'Choose Free and optionally connect GitHub. Hosting usage has separate limits.',
+    '2026-12-18',
   ],
   [
     'bolt',
@@ -429,6 +461,7 @@ export const offers = [
     'https://bolt.new/pricing',
     '免费版每日上限 30 万 Token。较大的项目会加快额度消耗。',
     'The free plan caps usage at 300,000 tokens per day. Large projects use more tokens.',
+    '2026-12-18',
   ],
   [
     'pinecone',
@@ -442,6 +475,7 @@ export const offers = [
     'https://www.pinecone.io/pricing/',
     '适合试验检索增强生成，索引、存储和请求容量受限。扩容需核对计费。',
     'For small retrieval prototypes. Index, storage and request caps apply. Check fees before scaling.',
+    '2026-12-18',
   ],
   [
     'qdrant',
@@ -455,6 +489,7 @@ export const offers = [
     'https://qdrant.tech/pricing/',
     '选择免费层，含 1 GB 内存和 4 GB 磁盘。免费推理仅限指定托管模型。',
     'Select the free tier with 1 GB RAM and 4 GB disk. Inference applies only to selected hosted models.',
+    '2026-12-18',
   ],
   [
     'langsmith',
@@ -468,6 +503,7 @@ export const offers = [
     'https://www.langchain.com/pricing',
     '开发者方案限一个席位，超量可能按用量收费。只提交已脱敏的调试数据。',
     'One developer seat. Extra traces may be billed by usage. Remove sensitive data before logging.',
+    '2026-12-18',
   ],
   [
     'hf-static',
@@ -481,6 +517,7 @@ export const offers = [
     'https://huggingface.co/docs/hub/spaces-overview',
     '创建时选 Static，用于网页演示。运行 Gradio、Docker 或模型推理另有要求。',
     'Select Static for a browser demo. Server compute and model inference are separate.',
+    '2026-12-18',
   ],
   [
     'gcloud-trial',
@@ -494,6 +531,7 @@ export const offers = [
     'https://cloud.google.com/free',
     '在支持地区申请，可能需验证付款方式。请检查可用服务和试用期限，升级后按用量付费。',
     'For eligible new customers. Payment verification may apply. Check services and expiration before upgrading to paid usage.',
+    '2026-12-18',
   ],
   [
     'azure-student',
@@ -507,6 +545,7 @@ export const offers = [
     'https://azure.microsoft.com/en-us/free/students/',
     '用学校邮箱验证资格，无需信用卡。保持学生身份可按年重新验证，模型可用性依地区和配额而定。',
     'Verify with a school email. No credit card. Eligible students can renew yearly. Model availability varies.',
+    '2026-12-18',
   ],
   [
     'gcloud-startup',
@@ -520,6 +559,7 @@ export const offers = [
     'https://cloud.google.com/startup/ai',
     '面向符合融资与历史用量条件的 AI 初创公司，分阶段审核与抵扣。上限不代表实际获批金额。',
     'AI startups must meet funding and prior-credit rules. Approval and staged coverage vary.',
+    '2026-12-18',
   ],
   [
     'ms-startups',
@@ -533,6 +573,7 @@ export const offers = [
     'https://www.microsoft.com/en-us/startups',
     '企业申请后按资格和用量逐步解锁。不是个人免费会员，需核对到期后计费。',
     'Startup eligibility and Azure usage determine the available amount. Check post-credit billing.',
+    '2026-12-18',
   ],
   [
     'deepgram',
@@ -546,6 +587,7 @@ export const offers = [
     'https://deepgram.com/pricing',
     '注册按量付费方案可获得初始额度，无需绑卡。用完后继续使用按价目表计费。',
     'Initial pay-as-you-go credit without a card. Further usage is charged at listed rates.',
+    '2026-12-18',
   ],
   [
     'speechmatics',
@@ -559,6 +601,7 @@ export const offers = [
     'https://www.speechmatics.com/pricing',
     '通过官方控制台注册使用。语种、模型和数据授权设置可能影响价格。',
     'Register through the portal. Review rates by model and data-sharing settings.',
+    '2026-12-18',
   ],
   [
     'heygen',
@@ -572,6 +615,7 @@ export const offers = [
     'https://www.heygen.com/pricing',
     '每条最长 1 分钟，去水印及高级功能按付费方案提供。',
     'Up to one minute each. Watermark removal and premium tools require a paid plan.',
+    '2026-12-18',
   ],
   [
     'figma-starter',
@@ -585,6 +629,7 @@ export const offers = [
     'https://www.figma.com/pricing/',
     'Starter 免费版，受工作区 AI 设置影响。每日额度不能突破月上限。',
     'Available on Starter where AI is enabled. The monthly cap still applies.',
+    '2026-12-18',
   ],
   [
     'grammarly',
@@ -598,6 +643,7 @@ export const offers = [
     'https://www.grammarly.com/plans',
     '选择 Free 并登录使用，在账号中核对剩余次数和重置时间。',
     'Sign in on the Free plan. Check remaining prompts and reset timing in your account.',
+    '2026-12-18',
   ],
   [
     'runway',
@@ -611,6 +657,7 @@ export const offers = [
     'https://runwayml.com/pricing',
     '仅发放一次，不按月补充。不同视频生成模型和时长消耗不同。',
     'One allocation with no monthly refill. Cost varies by model and video length.',
+    '2026-12-18',
   ],
   [
     'figma-education',
@@ -624,6 +671,7 @@ export const offers = [
     'https://www.figma.com/education/',
     '学校、学生或教师须按教育类别验证。AI 权限和积分另查教育方案。',
     'Verify school or academic status. Check the education plan separately for AI permissions and credits.',
+    '2026-12-18',
   ],
   [
     'firefly',
@@ -637,6 +685,7 @@ export const offers = [
     'https://www.adobe.com/products/firefly/plans.html',
     '登录 Adobe 账号选择免费方案，次数和可用模型有限，高级功能可能收费。',
     'Use an Adobe account on Firefly Free. Models and daily generations are limited. Premium tools may cost extra.',
+    '2026-12-18',
   ],
   [
     'aws-start',
@@ -650,6 +699,7 @@ export const offers = [
     'https://aws.amazon.com/free/',
     '限符合条件的新客户。免费方案最长六个月，额度提前用完会停止。按服务核对模型可用性。',
     'New accounts only. The Free plan ends after six months or when credits run out. Check eligible services.',
+    '2026-12-18',
   ],
   [
     'claude-nonprofits',
@@ -663,6 +713,7 @@ export const offers = [
     'https://www.anthropic.com/nonprofits',
     '机构须核验非营利资格。2 至 150 席可在线办理，大型机构需联系团队。仍为付费服务。',
     'Nonprofit verification required. Apply online for 2–150 seats or contact the team for larger groups. Paid service.',
+    '2026-12-18',
   ],
   [
     'canva-nonprofits',
@@ -676,6 +727,7 @@ export const offers = [
     'https://www.canva.com/canva-for-nonprofits/',
     '限审核通过的注册非营利组织。请单独核对 AI 工具可用范围及次数。',
     'Registered organizations must verify eligibility. Check AI availability and usage limits separately.',
+    '2026-12-18',
   ],
   [
     'jetbrains-ai',
@@ -689,6 +741,7 @@ export const offers = [
     'https://www.jetbrains.com/ai-ides/',
     '通过支持的 IDE 检查账户试用资格。启用前核实后续付费条件和额度。',
     'Check trial eligibility in a supported IDE. Review credit limits and renewal terms first.',
+    '2026-12-18',
   ],
   [
     'devin-free',
@@ -702,6 +755,7 @@ export const offers = [
     'https://devin.ai/pricing',
     '选择 Free，模型选择和智能体额度受限，行内编辑与 Tab 补全另计。',
     'Select Free. Agent usage and models are limited. Inline edits and Tab completions have separate allowances.',
+    '2026-12-18',
   ],
   [
     'zcode-start',
@@ -715,6 +769,77 @@ export const offers = [
     'https://zcode.z.ai/cn/docs/configuration',
     '新用户登录桌面端，在模型设置中打开 Start Plan。每天 GLM-5.4 300 万、GLM-5.3-Flash 500 万 Token。仅限体验期，实际额度以账号页面为准。',
     'New users can sign in to the desktop app and open Start Plan in model settings. Daily limits are 3M tokens for GLM-5.4 and 5M for GLM-5.3-Flash. Check your account for availability and exact limits.',
+    '2026-12-18',
+  ],
+  [
+    'qoder-trial',
+    'Qoder Pro 新人试用',
+    'Qoder Pro trial',
+    '免费试用 14 天，含 300 积分',
+    '14 days of Pro with 300 credits',
+    'new',
+    null,
+    'https://qoder.com/download',
+    'https://docs.qoder.com/zh/account/pricing',
+    '通过资格验证的新用户首次登录桌面端、IDE、JetBrains 插件或 CLI 时自动获得，手机端在弹窗领取。每人仅一次。未升级则到期回到体验版，剩余试用积分清零。',
+    'Eligible new users get the trial on first sign-in to the desktop app, IDE, JetBrains plugin or CLI. On mobile, claim it in the pop-up. One trial per person. Without an upgrade, unused trial credits expire and the account returns to the free plan.',
+    '2026-12-19',
+  ],
+  [
+    'qwen-shop',
+    '千问办公电商认证',
+    'Qwen Work merchant verification',
+    '符合条件的免费用户获 1 个月标准版，含 2,000 积分',
+    'Eligible free users get 1 month of Standard with 2,000 credits',
+    'apply',
+    '2026-12-31',
+    'https://qwenwork.cn/app',
+    'https://docs.qwenwork.cn/activity/ecommerce-certification-benefit',
+    '国内个人版电商从业者切换到电商经营模式，在品牌知识库提交店铺后台截图，审核通过后发放。每个手机号一次。标准版顺延一个月，基础版或高级版仅加赠 2,000 积分。赠分有效期一个月。',
+    'For e-commerce workers on personal plans in China. Switch to e-commerce mode and submit a shop dashboard screenshot for review in the brand knowledge base. Once per phone number. Standard subscribers get an extra month. Other paid personal plans get 2,000 credits only. Bonus credits last a month.',
+    '2026-12-19',
+  ],
+  [
+    'qwen-intro',
+    '千问办公个人版首购',
+    'Qwen Work first subscription',
+    '首月标准版 29.9 元，高级版 69.9 元',
+    'First month for CNY 29.9 on Standard or CNY 69.9 on Advanced',
+    'paid',
+    '2026-12-31',
+    'https://qwenwork.cn/pricing',
+    'https://docs.qwenwork.cn/activity/Discount',
+    '限未购买、兑换或直充过订阅的个人账号，每人一次，名额有限。仅限首月，连续包月次月起按常规价格自动续费。付款前核对结算页。',
+    'For personal accounts with no previous subscription purchase, redemption or top-up. Once per person while supplies last. Recurring plans renew at regular rates after the first month. Check the price before paying.',
+    '2026-12-19',
+  ],
+  [
+    'qwen-tuesday-dec22',
+    '千问办公周二加赠',
+    'Qwen Work Tuesday bonus',
+    '12 月 22 日自动加赠 100、500 或 1,000 积分',
+    '100, 500 or 1,000 extra credits on December 22',
+    'paid',
+    '2026-12-21',
+    'https://qwenwork.cn/app',
+    'https://docs.qwenwork.cn/activity/tuesday-benefits',
+    '北京时间 12 月 21 日 23:59:59 须处于个人连续包月或年付订阅期。基础、标准、高级版分别赠 100、500、1,000 积分，有效期一个月。在「订阅与用量」查看。单次月包不参加。',
+    'Have an active recurring monthly or annual personal plan at 23:59:59 Beijing time on December 21. Basic, Standard and Advanced receive 100, 500 and 1,000 credits respectively, valid for one month. Check subscription usage. One-off monthly purchases are excluded.',
+    '2026-12-19',
+  ],
+  [
+    'vercel-parallel-fast',
+    'Vercel AI Gateway 联网搜索',
+    'Vercel AI Gateway web search',
+    'Parallel 快速模式限时免搜索费',
+    'Free Parallel searches in fast mode',
+    'quota',
+    '2027-01-31',
+    'https://vercel.com/changelog/parallel-web-search-is-free-on-ai-gateway-and-eve-through-january-31',
+    'https://vercel.com/changelog/parallel-web-search-is-free-on-ai-gateway-and-eve-through-january-31',
+    '按官方示例启用 parallelSearch 的 fast 模式，须允许 Fallback to Vercel Keys。无需单独的 Parallel 密钥。仅免搜索工具费，模型调用仍可能计费。公告未注明截止时区。',
+    'Use the linked example with parallelSearch in fast mode. Fallback to Vercel Keys must be enabled. No separate Parallel key is needed. Model usage can still incur charges. The announcement gives no deadline timezone.',
+    '2026-12-19',
   ],
   [
     'google-vids-25',
@@ -728,6 +853,7 @@ export const offers = [
     'https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/',
     '用个人 Google 或 Google Workspace 账号登录 Vids。公告未说明额度是否按月重置，也未标明截止时区。以账号显示的剩余额度为准。',
     'Sign in to Vids with a personal Google or Google Workspace account. Check the allowance shown in your account. The announcement does not specify a monthly reset or deadline timezone.',
+    '2026-12-18',
   ],
   [
     'meoo-free',
@@ -741,6 +867,7 @@ export const offers = [
     'https://docs.meoo.com/pricing',
     '个人 Free 用户每天首次登录获赠 500 积分，赠分 7 天内有效。5,000 积分仅限新用户首月。积分在秒悟内使用。',
     'Sign in to the personal Free plan each day. The daily grant expires after 7 days. The 5,000-credit bonus is for new users in their first month only. Credits are for use in Meoo.',
+    '2026-12-18',
   ],
   [
     'meoo-first-month',
@@ -754,6 +881,7 @@ export const offers = [
     'https://docs.meoo.com/pricing',
     '新用户首购连续包月。常规月价分别为 29、59、179 元。付款前确认首月价格和自动续费条款。',
     'First purchase for new users on a recurring monthly plan. Standard monthly prices are ¥29, ¥59 and ¥179 respectively. Check renewal terms before paying.',
+    '2026-12-18',
   ],
   [
     'meoo-night',
@@ -767,6 +895,7 @@ export const offers = [
     'https://docs.meoo.com/night-plan',
     '仅限 Lite、Pro、Max 订阅用户在网页对话构建中使用。Qwen-3.7-Max 计 2 折，其余指定型号计 4 折，按发起时间自动扣分。免费版、CLI 和 AI 服务不参与。',
     'Lite, Pro and Max subscribers only. In the web app builder, Qwen-3.7-Max costs 20% of the normal rate and other eligible models cost 40%. Applied at request time. Excludes Free, CLI and AI services.',
+    '2026-12-18',
   ],
   [
     'synthesia',
@@ -780,8 +909,9 @@ export const offers = [
     'https://www.synthesia.io/pricing',
     '选择 Basic，制作和配音共享套餐限制。部分促销视频权益可能提前结束。',
     'Choose Basic. Check production and dubbing allowances. Promotional video benefits can change.',
+    '2026-12-18',
   ],
-].map(([id, zh, en, benefit, bonus, type, end, url, source, rule, terms]) => ({
+].map(([id, zh, en, benefit, bonus, type, end, url, source, rule, terms, reviewed]) => ({
   id,
   name: [zh, en],
   benefit: [benefit, bonus],
@@ -789,7 +919,7 @@ export const offers = [
   url,
   source: source || url,
   rule: [rule, terms],
-  reviewed: '2026-12-18',
+  reviewed,
   expires: end && end + 'T23:59:59+08:00',
 }))
 

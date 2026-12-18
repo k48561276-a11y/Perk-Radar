@@ -7,6 +7,21 @@ const at = Date.parse('2026-12-18T08:00:00Z')
 const items = offers.slice(0, 18).map(x => ({ ...x, expires: null }))
 const baseline = update({}, [], items, at)
 
+test('each offer carries its own calendar date, independent of the scan time', () => {
+  for (const { id, reviewed } of offers) {
+    assert.match(reviewed, /^\d{4}-\d{2}-\d{2}$/, id)
+    assert.equal(new Date(reviewed).toISOString().slice(0, 10), reviewed, id)
+  }
+})
+
+test('a partial recheck only alerts for a real change in the same batch', () => {
+  const next = items.map((item, i) => i % 2 ? item : { ...item, reviewed: '2026-12-19' })
+  next[2] = { ...next[2], benefit: ['新额度', 'New allowance'] }
+  const result = update(baseline, [], next, at + 86400000)
+  assert.deepEqual(result.notices.map(x => x.url), [next[2].url])
+  assert.deepEqual(update(result, [], next, at + 86400001).notices, [])
+})
+
 test('offers sharing a deadline each receive one reminder even after reordering', () => {
   const expires = new Date(at + 3 * 86400000).toISOString()
   const pair = items.slice(0, 2).map(item => ({ ...item, expires }))

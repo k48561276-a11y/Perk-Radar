@@ -35,7 +35,7 @@ npm test
 ## Add an offer
 
 1. Check the provider's official rules and redemption link. Note the region, eligibility, verification, renewal, usage limits, expiry and source timezone. No invite codes.
-2. Add the offer to `catalog.mjs` with a stable ID and both languages. Use an explicit offset for a known deadline. Leave it null if no end date is published. Update the review date only after checking the terms.
+2. Add the offer to `catalog.mjs` with a stable ID and both languages. Use a Beijing calendar date for the deadline or `null` if no end date is published. The last field of each row is the date you checked that offer's terms (`YYYY-MM-DD`). Leave other rows' dates unchanged.
 3. Run `node scripts/guide.mjs` to refresh both `docs/offers.md` and `docs/offers-en.md`. Verify with `node scripts/guide.mjs --check`, then run `npm test` and `npm start`. Check the claim dialog, source URL and expiration filter. Never publish a screenshot containing a signed-in account.
 
 To refresh the [GitHub Pages demo](https://k48561276-a11y.github.io/Perk-Radar/), run `npm run scan` and `npm run build -- --pages`. Inspect `dist/pages.html` and copy only that file to `docs/index.html`. Pages serves `main` from `/docs`. Keep the canonical URL, sitemap and ownership file scoped to this project path. The page is a static snapshot and sends no trial counts.
