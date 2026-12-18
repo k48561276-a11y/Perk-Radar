@@ -21,5 +21,8 @@
 | [Qoder 国际版](<https://qoder.com/pricing>) | 首月 Lite $4.90 或 Pro $9.90 | 限从未成功付费的个人账号首次月付。名额有限，以结算页为准，留意续费金额。 | 见活动页 | [2026-12-18](<https://docs.qoder.com/zh/events/december-first-purchase>) |
 | [华为云码道](<https://codearts.huaweicloud.com/portal>) | 每日签到 50 至 150 积分 | 积分制个人版用户在头像 → 活动福利 → 每日领取。当天有效。 | 2026-12-31 | [2026-12-18](<https://support.huaweicloud.com/offers-codeartsagent/codeartsagent_offers_0004.html>) |
 | [Cloudflare Workers AI](<https://dash.cloudflare.com/?to=/:account/ai/workers-ai>) | 每天 10,000 Neurons | 登录 Cloudflare，进入 Workers AI 使用支持免费额度的模型。每天北京时间 08:00 重置。Free 套餐超额后暂停，Paid 套餐超额计费。部分模型需预付费。 | 见活动页 | [2026-12-18](<https://developers.cloudflare.com/workers-ai/platform/pricing/>) |
+| [Kimi 开放平台](<https://platform.kimi.com/>) | 新用户 15 元 API 代金券 | 中国大陆手机号新注册并完成实名后自动发放，3 个月有效。不可用于 Kimi K3。用完后会扣充值余额。 | 见活动页 | [2026-12-18](<https://www.kimi.com/help/kimi-api/api-free-trial>) |
+| [千问办公个人订阅](<https://qwenwork.cn/app>) | 标准模式文字任务不限量 | 限付费个人订阅，选择标准模式自动生效。图片、音视频等任务仍可能消耗积分。免费版及企业版不参加。 | 见活动页 | [2026-12-18](<https://help.aliyun.com/zh/qwenwork/cn-activity-standard>) |
+| [火山方舟个人版](<https://www.volcengine.com/activity/codingplan>) | DeepSeek V4.1 Flash 额度抵扣 3 折 | Agent Plan 和 Coding Plan 个人版指定模型自动生效。Kimi K3.1 Pro 按 5 折、GLM-5.4 按 8 折抵扣。订阅价格不变。 | 2027-01-31 | [2026-12-18](<https://console.volcengine.com/ark/region%3Acn-beijing/docs/coding-plan-personal-model-discount>) |
 
 这份清单由维护者更新。免费模型的实时价格请到 [OpenRouter](https://openrouter.ai/collections/free-models) 核对。欢迎提交新的官方活动。
