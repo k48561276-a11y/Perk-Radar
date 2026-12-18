@@ -22,9 +22,21 @@ export function update(prev, feeds, offers, now = Date.now()) {
       )
   }
   for (const feed of feeds.filter((x) => x.ok)) {
-    const baseline = !prev.feeds?.some((x) => x.url === feed.url && x.lastOK)
+    const previous = prev.feeds?.find((x) => x.url === feed.url)
+    const baseline = !previous?.lastOK
+    // A failed read retains the last successful list. An outage is not a delisting.
+    const model = feed.kind === 'models'
+    const listed = model && !baseline ? new Set(previous.items.map((x) => x.id)) : null
     for (const item of feed.items) {
-      const model = feed.kind === 'models'
+      if (listed) {
+        if (listed.has(item.id)) continue
+        listed.add(item.id)
+        if (seen.has(item.id)) {
+          const title = '免费模型重新上架 · ' + item.name[0]
+          notices.push({ id: item.id, title, url: item.url, at: stamp })
+          continue
+        }
+      }
       const title = model
         ? '新增免费模型 · ' + item.name[0]
         : '公告待核实 · ' + feed.name + ' · ' + item.title

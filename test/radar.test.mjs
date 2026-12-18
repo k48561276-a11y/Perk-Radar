@@ -83,6 +83,36 @@ test('failed model sources are not advertised as currently free', () => {
   const state = update({}, [{ ...feeds[0], ok: false, items: [{ id: 'test' }] }], [], now)
   assert.deepEqual(snapshot(state, []).items, [])
 })
+test('a returning free model alerts once, even with duplicate entries', () => {
+  const entry = (id) => ({ id, name: [id], url: 'https://openrouter.ai/' + id })
+  const a = entry('a:free')
+  const b = entry('b:free')
+  const tick = (state, items) =>
+    update(state, [{ ...feeds[0], ok: true, lastOK: feed.lastOK, items }], [], now)
+  const initial = tick({}, [a, b])
+  assert.equal(initial.notices.length, 0)
+  const reduced = tick(initial, [a])
+  assert.equal(reduced.notices.length, 0)
+  const restored = tick(reduced, [a, b, b])
+  assert.equal(restored.notices.length, 1)
+  assert.match(restored.notices[0].title, /重新上架/)
+  assert.equal(restored.notices[0].url, b.url)
+  assert.equal(tick(restored, [a, b]).notices.length, 0)
+  const fresh = tick(restored, [a, b, entry('c:free')])
+  assert.equal(fresh.notices.length, 1)
+  assert.match(fresh.notices[0].title, /新增免费模型/)
+})
+test('fetch failure followed by recovery is not a model relisting', async () => {
+  const raw = JSON.stringify({
+    data: [{ id: 'demo/a:free', pricing: { prompt: '0', completion: '0' } }],
+  })
+  const first = await readSource(feeds[0], null, async () => raw)
+  const failed = await readSource(feeds[0], first, async () => 'bad json')
+  const recovered = await readSource(feeds[0], failed, async () => raw)
+  assert.ok(first.ok && !failed.ok && recovered.ok)
+  const lost = update(update({}, [first], [], now), [failed], [], now + 1)
+  assert.equal(update(lost, [recovered], [], now + 2).notices.length, 0)
+})
 test('no default outbound messages, successful delivery does not repeat', async () => {
   assert.deepEqual(channels({}), {})
   const queue = { mail: gift.slice(), wecom: gift.slice() }
