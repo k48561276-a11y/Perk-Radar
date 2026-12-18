@@ -12,6 +12,7 @@ import {
   ChevronDown,
 } from 'lucide-react'
 import { visible, soon } from './catalog.mjs'
+import { resolveDialog } from './offer-dialog.mjs'
 import { readPreference } from './preferences.mjs'
 import { countUsage } from './site/metrics.mjs'
 
@@ -210,7 +211,7 @@ function Offers({ items, en, show, now }) {
           const label = x.name[en]
           return (
             <article className="row" key={x.id}>
-              <button className="item" onClick={() => show(x)}>
+              <button className="item" onClick={() => show({ id: x.id })}>
                 <b className={'letter l' + (i % 4)}>
                   {x.id === 'spark' ? 'X' : x.name[1][0].toUpperCase()}
                 </b>
@@ -234,7 +235,7 @@ function Offers({ items, en, show, now }) {
                     : '未公布'}
               </span>
               <div className="actions">
-                <button className="claim" onClick={() => show(x)}>
+                <button className="claim" onClick={() => show({ id: x.id })}>
                   {['paid', 'plan', 'apply', 'student'].includes(x.type)
                     ? (en ? 'View' : '查看') : en ? 'Claim' : '领取'}
                   {!__PUBLIC_DEMO__ && <ArrowUpRight size={18} />}
@@ -296,7 +297,7 @@ function Sources({ data, en }) {
 function App() {
   const [en, setEn] = useSaved('lang'),
     [sources, setSources] = useState(false),
-    [dialog, show] = useState(null)
+    [selection, show] = useState(null)
   const [data, setData] = useState(seed),
     [now, tick] = useState(Date.now),
     [offline, fail] = useState(false)
@@ -323,6 +324,20 @@ function App() {
     return () => clearInterval(timer)
   }, [])
   const items = visible(data.items, now)
+  const dialog = resolveDialog(selection, items)
+  const deadline = dialog?.expires
+  useEffect(() => {
+    if (!deadline) return
+    // Wake the detail view at expiry, including after a suspended tab resumes.
+    const refresh = () => tick(Date.now())
+    const remaining = Date.parse(deadline) - Date.now()
+    const timer = remaining <= 60000 ? setTimeout(refresh, Math.max(0, remaining)) : null
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      clearTimeout(timer)
+      document.removeEventListener('visibilitychange', refresh)
+    }
+  }, [deadline, now])
   const stale = !data.at || now - Date.parse(data.at) > 7200000
   return (
     <>
@@ -358,7 +373,13 @@ function App() {
           )}
         </footer>
       </main>
-      {dialog === 'privacy' ? (
+      {dialog === 'unavailable' ? (
+        <Modal title={en ? 'Offer unavailable' : '福利暂不可用'} onClose={() => show(null)}>
+          <p>{en
+            ? 'This offer has expired or is missing from the latest scan. Close this window to choose another offer.'
+            : '这项福利已到期，或最新扫描未找到它。关闭窗口后可查看其他福利。'}</p>
+        </Modal>
+      ) : dialog === 'privacy' ? (
         <Modal title={en ? 'Anonymous counts' : '匿名访问统计'} onClose={() => show(null)}>
           <p>{en
             ? 'This site counts visible tab sessions and first interactions. A browser timestamp limits trial counting to once in 14 days. These totals are estimates, not verified people.'

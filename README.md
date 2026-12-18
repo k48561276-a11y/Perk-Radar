@@ -23,7 +23,7 @@ Perk Radar — An open-source AI benefits tracker for free AI models, API credit
 
 **第一次参与开源？**　可以从[新手任务](https://github.com/k48561276-a11y/Perk-Radar/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)中选一个问题，或先[反馈网页版的使用体验](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=feedback.yml)。[从 Fork 到第一次 PR](CONTRIBUTING.md#first-pr) 提供了完整步骤。
 
-**v1.1.0**　免费模型筛选已支持 Kilo Gateway。浏览器收藏格式异常时也能打开看板。[查看更新与离线体验包](https://github.com/k48561276-a11y/Perk-Radar/releases/tag/v1.1.0)
+**v1.1.1**　停留在详情页时，已到期的福利会移除领取入口。本地监控刷新时，详情同步最新的领取条件和链接，未找到的条目暂停显示入口。[查看更新与离线体验包](https://github.com/k48561276-a11y/Perk-Radar/releases/tag/v1.1.1)
 
 ## 提醒与隐私
 

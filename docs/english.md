@@ -1,5 +1,7 @@
 # Perk Radar · Find AI credits and free models
 
+An open offer loses its claim link when its listed deadline passes. With local monitoring enabled, the dialog also refreshes its terms and URL when a scan changes them. If the offer disappears from a scan, its link stays hidden until it returns.
+
 [中文说明](../README.md) · [Download the offline demo](https://github.com/k48561276-a11y/Perk-Radar/raw/refs/heads/main/docs/Perk-Radar.zip) · [Report an offer](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=offer.yml)
 
 **[Open the demo](https://k48561276-a11y.github.io/Perk-Radar/)** and choose **EN** at the top right. Try searching for a provider, filtering by requirement and bookmarking a result. Open a row to see eligibility and the official link. For offline use, unzip the download and open **Perk-Radar.html**. Both versions show a snapshot and keep bookmarks in your browser. Run the tracker locally for hourly updates.
