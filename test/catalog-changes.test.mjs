@@ -1,0 +1,52 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { offers } from '../catalog.mjs'
+import { update } from '../events.mjs'
+
+const at = Date.parse('2026-12-18T08:00:00Z')
+const items = offers.slice(0, 18).map(x => ({ ...x, expires: null }))
+const baseline = update({}, [], items, at)
+
+test('rechecking 18 unchanged offers is silent', () => {
+  const reviewed = items.map(x => ({ ...x, reviewed: '2026-12-19' }))
+  assert.equal(update(baseline, [], reviewed, at + 1000).notices.length, 0)
+})
+
+test('editing one benefit without bumping the date sends one notice, once', () => {
+  const next = items.map((x, i) => i === 4 ? { ...x, benefit: ['新额度', 'New quota'] } : x)
+  const result = update(baseline, [], next, at + 1)
+  assert.equal(result.notices.length, 1)
+  assert.equal(result.notices[0].url, items[4].url)
+  assert.match(result.notices[0].title, /新额度/)
+  assert.equal(update(result, [], next, at + 2).notices.length, 0)
+  assert.equal(update(result, [], items, at + 3).notices.length, 1)
+})
+
+test('rules, English text, claim links and deadlines are material changes', () => {
+  const original = items[0]
+  for (const patch of [
+    { rule: ['凭学生证', 'Students only'] }, { name: [original.name[0], 'Renamed'] },
+    { url: 'https://example.org/claim' }, { source: 'https://example.org/policy' },
+    { expires: '2027-03-15T00:00:00Z' }, { type: 'paid' },
+  ]) {
+    assert.equal(update(baseline, [], [{ ...original, ...patch }], at + 5).notices.length, 1)
+  }
+})
+
+test('legacy keys migrate silently and a genuinely new offer still alerts', () => {
+  const legacy = { at: new Date(at).toISOString(), seen: items.map(x => x.id + ':2026-12-15') }
+  const next = [...items, { ...items[0], id: 'qwen-extra', url: 'https://example.org/new' }]
+  const migrated = update(legacy, [], next, at + 1)
+  assert.deepEqual(migrated.notices.map(x => x.url), ['https://example.org/new'])
+  assert.equal(update(migrated, [], next, at + 2).notices.length, 0)
+})
+
+test('expiry reminders remain independent of content changes and rechecks', () => {
+  const one = { ...items[0], expires: new Date(at + 47 * 3600000).toISOString() }
+  const first = update({}, [], [one], at)
+  assert.equal(first.notices.length, 1)
+  const edit = update(first, [], [{ ...one, type: 'quota' }], at + 1)
+  assert.equal(edit.notices.length, 1)
+  assert.match(edit.notices[0].title, /福利更新/)
+  assert.equal(update(edit, [], [one], at + 48 * 3600000).notices.length, 0)
+})

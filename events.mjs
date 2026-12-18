@@ -1,8 +1,27 @@
 import { soon, visible } from './catalog.mjs'
+import { createHash } from 'node:crypto'
+
+// Compare with the most recent version, so a rollback is a real change too.
+function offerDigest({ name, benefit, type, expires, url, source, rule }) {
+  const terms = [name, benefit, type, expires, url, source, rule]
+  return createHash('sha256').update(JSON.stringify(terms)).digest('hex')
+}
 
 export function update(prev, feeds, offers, now = Date.now()) {
   const stamp = new Date(now).toISOString()
   const seen = new Set(prev.seen)
+  const previous = new Map(Object.entries(prev.offerDigests ?? {}))
+  // v1.0.0 recorded only id:review-date. Seed known rows without a burst on upgrade.
+  if (!prev.offerDigests) {
+    for (const key of seen) {
+      const legacy = /^(.+):\d{4}-\d{2}-\d{2}$/.exec(key)
+      if (legacy) {
+        previous.set(legacy[1], null)
+        seen.delete(key)
+      }
+    }
+  }
+  const digests = new Map()
   const notices = []
   const discovered = []
   function record(id, title, url, baseline = false) {
@@ -12,8 +31,17 @@ export function update(prev, feeds, offers, now = Date.now()) {
     return true
   }
   for (const item of visible(offers, now)) {
-    const code = item.id + ':' + item.reviewed
-    record(code, '福利更新 · ' + item.name[0] + ' ' + item.benefit[0], item.url, !prev.at)
+    const digest = offerDigest(item)
+    const old = previous.get(item.id)
+    digests.set(item.id, digest)
+    if (prev.at && old !== null && digest !== old) {
+      notices.push({
+        id: 'offer:' + item.id + ':' + digest,
+        title: '福利更新 · ' + item.name[0] + ' ' + item.benefit[0],
+        url: item.url,
+        at: stamp,
+      })
+    }
     if (soon(item, now, 2))
       record(
         'ends:' + item.id + ':' + item.expires,
@@ -48,6 +76,7 @@ export function update(prev, feeds, offers, now = Date.now()) {
     at: stamp,
     feeds,
     seen: [...seen],
+    offerDigests: Object.fromEntries(digests),
     notices,
     news: [...discovered, ...(prev.news || [])]
       .filter((x) => now - Date.parse(x.at) < 14 * 86400000)
