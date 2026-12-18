@@ -1,0 +1,24 @@
+name: 福利更正或推荐 · Offer correction or suggestion
+description: 分享官方来源，说明资格、费用或截止时间的变化。Share public terms only.
+title: "[Offer] "
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: 平台和活动 · Provider and offer
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 官方链接 · Official URL
+      description: 请勿发送邀请码、个人链接或凭据。No referrals, private links or credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: terms
+    attributes:
+      label: 领取条件或更正内容 · Eligibility or correction
+      description: 请注明地区、验证、续费、截止日期及时区。Include region, verification, renewal, deadline and timezone if known.
+    validations:
+      required: true

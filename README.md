@@ -1,8 +1,22 @@
 # Perk Radar · AI 福利雷达
 
-查找 AI 会员试用、开发者额度、任务奖励和订阅优惠。先看领取条件，再前往官方入口。支持中英文、收藏和到期筛选，程序不会自动注册、代领或付款。
+**哪些 AI 模型可以免费用？哪些试用需要学生认证或会自动续费？** 在一个中英文看板里筛选免费模型、订阅折扣、API 额度和任务奖励，查看领取条件，再去官方页面操作。
 
-**English** · A local, bilingual tracker for AI subscriptions, free models and developer credits. Browse offers, check eligibility and follow official links. No account or API key is needed to run the tracker. You may still need one to redeem an offer.
+**[下载免安装体验包](https://github.com/k48561276-a11y/AI-/raw/refs/heads/main/docs/Perk-Radar.zip)** · [English guide](docs/english.md) · [开启每小时监控](#quick-start) · [反馈失效福利](https://github.com/k48561276-a11y/AI-/issues/new?template=offer.yml)
+
+**Free AI models, API credits and subscription offers.** Filter by eligibility, bookmark offers and check official terms. Runs locally without a platform account or API key.
+
+[![AI 福利雷达实际截图，包含福利、领取条件、日期与官方入口](docs/dashboard.webp)](https://github.com/k48561276-a11y/AI-/raw/refs/heads/main/docs/Perk-Radar.zip)
+
+**快速体验**　解压后用浏览器打开 `Perk-Radar.html`。搜索 `OpenAI`、切换到「学生认证」或收藏一条福利。体验包是 2026-12-18 的离线快照，不在后台联网检查。活动可能随时变更。
+
+| 你想做什么 | 从哪里开始 |
+| --- | --- |
+| 直接查找免费大模型 | [OpenRouter 免费模型目录](https://openrouter.ai/collections/free-models) · 注意 `:free` 后缀及每日限额 |
+| 查开源维护者福利 | [Codex for Open Source](https://openai.com/form/codex-for-oss/) · 需要审核 |
+| 看 AI 编程工具优惠 | [Qoder 国际版首月优惠](https://docs.qoder.com/zh/events/december-first-purchase) · 限首次付费，结算前核对续费价格 |
+
+如果这个工具帮你发现了有用的福利，可以点右上角 **Star** 收藏项目。欢迎提交官方来源或更正过期信息。
 
 ## Quick start
 
