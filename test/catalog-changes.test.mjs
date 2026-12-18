@@ -7,6 +7,16 @@ const at = Date.parse('2026-12-18T08:00:00Z')
 const items = offers.slice(0, 18).map(x => ({ ...x, expires: null }))
 const baseline = update({}, [], items, at)
 
+test('a paid promotion and a free allowance can share a provider and claim URL', () => {
+  const free = { ...items[0], id: 'daily', type: 'quota' }
+  const paid = { ...free, id: 'night', type: 'paid', benefit: ['夜间折扣', 'Night discount'] }
+  const original = update({}, [], [free], at)
+  const active = update(original, [], [paid, free], at + 1)
+  assert.equal(active.notices.length, 1)
+  assert.match(active.notices[0].title, /夜间折扣/)
+  assert.deepEqual(update(active, [], [free, paid], at + 2).notices, [])
+})
+
 test('a new trial announces the claim page once without inventing a shared expiry', () => {
   const trial = {
     ...items[0], id: 'desktop-trial', type: 'new', expires: null,
