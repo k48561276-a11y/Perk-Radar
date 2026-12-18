@@ -7,6 +7,16 @@ const at = Date.parse('2026-12-18T08:00:00Z')
 const items = offers.slice(0, 18).map(x => ({ ...x, expires: null }))
 const baseline = update({}, [], items, at)
 
+test('offers sharing a deadline each receive one reminder even after reordering', () => {
+  const expires = new Date(at + 3 * 86400000).toISOString()
+  const pair = items.slice(0, 2).map(item => ({ ...item, expires }))
+  const dayBefore = at + 2 * 86400000
+  const original = update({}, [], pair, at)
+  const reminders = update(original, [], pair, dayBefore)
+  assert.deepEqual(reminders.notices.map(n => n.url), pair.map(item => item.url))
+  assert.deepEqual(update(reminders, [], [...pair].reverse(), dayBefore + 1).notices, [])
+})
+
 test('a paid promotion and a free allowance can share a provider and claim URL', () => {
   const free = { ...items[0], id: 'daily', type: 'quota' }
   const paid = { ...free, id: 'night', type: 'paid', benefit: ['夜间折扣', 'Night discount'] }

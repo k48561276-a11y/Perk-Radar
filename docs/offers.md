@@ -61,6 +61,7 @@
 | [JetBrains AI Pro](<https://www.jetbrains.com/ai-ides/>) | 一个月 AI Pro 试用 | 通过支持的 IDE 检查账户试用资格。启用前核实后续付费条件和额度。 | 见活动页 | [2026-12-18](<https://www.jetbrains.com/ai-ides/>) |
 | [Devin Free](<https://devin.ai/pricing>) | 代码智能体轻量额度及 Tab 补全 | 选择 Free，模型选择和智能体额度受限，行内编辑与 Tab 补全另计。 | 见活动页 | [2026-12-18](<https://devin.ai/pricing>) |
 | [智谱 ZCode](<https://zcode.z.ai/cn/docs/install>) | 新用户免费 5 天，每天 800 万 Token | 新用户登录桌面端，在模型设置中打开 Start Plan。每天 GLM-5.4 300 万、GLM-5.3-Flash 500 万 Token。仅限体验期，实际额度以账号页面为准。 | 见活动页 | [2026-12-18](<https://zcode.z.ai/cn/docs/configuration>) |
+| [Google Vids 视频生成](<https://vids.new/>) | 活动期间可免费生成最多 25 个 AI 视频 | 用个人 Google 或 Google Workspace 账号登录 Vids。公告未说明额度是否按月重置，也未标明截止时区。以账号显示的剩余额度为准。 | 2027-01-31 | [2026-12-18](<https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/>) |
 | [秒悟 Meoo 免费版](<https://meoo.com/>) | 每日登录 500 积分，新人首月另有 5,000 积分 | 个人 Free 用户每天首次登录获赠 500 积分，赠分 7 天内有效。5,000 积分仅限新用户首月。积分在秒悟内使用。 | 见活动页 | [2026-12-18](<https://docs.meoo.com/pricing>) |
 | [秒悟 Meoo 个人订阅](<https://meoo.com/pricing?tab=subscription>) | 首月 Lite 25 元、Pro 39 元、Max 125 元 | 新用户首购连续包月。常规月价分别为 29、59、179 元。付款前确认首月价格和自动续费条款。 | 见活动页 | [2026-12-18](<https://docs.meoo.com/pricing>) |
 | [秒悟 Meoo 夜间优惠](<https://meoo.com/>) | 北京时间 22:00 至次日 08:00 指定千问模型 2 至 4 折 | 仅限 Lite、Pro、Max 订阅用户在网页对话构建中使用。Qwen-3.7-Max 计 2 折，其余指定型号计 4 折，按发起时间自动扣分。免费版、CLI 和 AI 服务不参与。 | 见活动页 | [2026-12-18](<https://docs.meoo.com/night-plan>) |
