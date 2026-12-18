@@ -1,15 +1,18 @@
-## v1.1.1 · 已打开的福利详情随有效期和监控结果更新
+## v1.2.0 · 免费模型监控和截止提醒
 
-- 旧版中，即使福利已从列表中消失，打开的详情框仍会保留旧的领取入口。新版在已知期限到达时移除入口，并显示不可用提示。
-- 本机监控刷新后，详情框按同一条目的 ID 取回最新条件和链接。模型从最新结果中消失时，旧入口会隐藏。此时也可能是来源暂时不可用。
-- 新增 4 项回归测试。网页版和离线版只能依据快照中的已知期限判断到期，无法自动发现平台临时调价或下架。
+- 新增 OpenRouter Decisions 和 Vercel AI Gateway 两个模型目录。搜索 `Decisions API` 查看分类与评分模型，或搜索 `Vercel` 查看该平台入口。使用前请确认模型用途、限速和数据保留政策。请勿上传密钥、私人对话或未经脱敏的日志。
+- 修复临近截止的活动在同一次扫描里发出两条提醒的问题。现在一条消息同时标明福利更新和 48 小时内截止。只更新核对日期不会触发提醒。
+- [中英文清单](https://github.com/k48561276-a11y/Perk-Radar/blob/main/docs/offers.md)新增 10 项福利，分别列出认证要求、收费条件及截止日。发布时共 75 项已核对的福利。动态模型入口另计，同一模型可能由不同平台提供。
+- 新增 6 项自动化测试，覆盖不同目录中重复出现的模型、非零单价、临时断网、截止时间变更和提醒合并。
 
-[打开网页版](https://k48561276-a11y.github.io/Perk-Radar/) 或下载下方的 `Perk-Radar.zip`，解压打开 `Perk-Radar.html`。两者都是快照。模型价格和资格可能变化，使用前请在平台确认完整型号与费用。部分免费服务会记录请求，请勿上传敏感内容。
+[在线体验](https://k48561276-a11y.github.io/Perk-Radar/)或下载下方的 `Perk-Radar.zip`，解压后打开 `Perk-Radar.html`。网页和离线包都是快照，已知到期时间过后会隐藏对应条目，平台临时变价请以官方页面为准。
 
-[本地每小时监控](https://github.com/k48561276-a11y/Perk-Radar#quick-start)升级时保留原有 `.state` 和 `.env`。请勿将这两个文件或目录上传。
+需要[每小时检查](https://github.com/k48561276-a11y/Perk-Radar#quick-start)请下载源码，在本地安装依赖并启动服务。升级时保留自己的 `.env` 和 `.state`，不要上传。新增目录在第一次成功扫描时建立基线，后续才提醒新上架的模型。
 
 ## English
 
-An open dialog used to keep its old claim link after an offer expired or disappeared from the list. This fix removes that link at the recorded deadline. In local monitoring mode, the dialog also follows the latest terms and URL for the selected offer and hides its link if a scan no longer returns it.
+This release adds the OpenRouter Decisions and Vercel AI Gateway catalogs. Search for `Decisions API` to find classifiers and scoring models. Check the exact route, pricing and data retention terms before using a model. Keep private data out of prompts.
 
-The web demo and offline file are snapshots. They can enforce known deadlines, but cannot detect an unannounced price change or withdrawal. Check the provider's terms before claiming.
+A newly discovered or edited offer that enters its final 48 hours during the same scan now sends one combined alert. The bilingual guide adds ten offers. Its 75 reviewed listings at release exclude dynamic model routes.
+
+The web and offline demos are snapshots. Use the source package to run hourly checks and keep your existing local configuration and state private. The first successful scan of a new source establishes a baseline.

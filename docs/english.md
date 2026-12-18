@@ -10,7 +10,7 @@ Can you find Cloudflare, bookmark it and find it again in **Saved**? [Tell us ho
 
 ## Alerts and privacy
 
-Version 1.0.1 compares the latest offer terms with the previous scan. Date-only reviews stay silent. Keep your local state on upgrade. Previously seen entries receive a new baseline because the earlier format stored only review dates.
+The tracker compares each offer with its previous terms. Date-only reviews stay silent. If an update and the first reminder for the final 48 hours fall in the same scan, one notification covers both. Different offers sharing a URL still alert separately. Keep your local state on upgrade.
 
 GitHub Pages, the offline archive and the local server send no trial counts. The [alternate demo](https://perk-radar.k48561276.chatgpt.site) uses [daily aggregates](https://perk-radar.k48561276.chatgpt.site/stats.json) for visible tab sessions and trial interactions. A local timestamp limits interaction counting to once in 14 days per browser. Clearing storage or switching devices changes these estimates. The counter keeps no IP addresses, user IDs, bookmarks or search text. It honors Do Not Track and Global Privacy Control.
 
@@ -30,7 +30,9 @@ Open [the dashboard](http://127.0.0.1:4173/) and select **EN**. Keep the process
 ## What gets tracked?
 
 - Reviewed offers link to the provider. Check regional availability, verification, overage and renewal terms before claiming. This tool does not register accounts or redeem benefits.
-- Free model entries come from OpenRouter and Kilo Gateway. Both require zero text input, output and listed request fees. Use the exact free model ID shown in the details. Kilo also lists Auto Free, a router. Avoid sensitive prompts. A failed provider is hidden until its next successful scan. Rate limits, provider availability and optional add-ons may change.
+- OpenRouter and Kilo Gateway require zero input, output and listed request fees. Kilo also lists Auto Free, a router. [Vercel AI Gateway](https://ai-gateway.vercel.sh/v1/models) lists language and evaluation models here only if all reported prices are zero. Each provider route is listed separately. Check the exact model ID, limits and add-on fees. Some providers retain inputs and outputs. Avoid sensitive data.
+- Search for `Decisions API` to find classification and scoring models from the [OpenRouter Decisions catalog](https://openrouter.ai/api/v1/models?output_modalities=decisions). These models use the [Decisions API](https://openrouter.ai/blog/decisions-api-v1/) and return structured judgments. For chat, check the supported outputs on the model page.
+- The first successful scan of a new source sets a baseline. A failed provider is hidden until the next successful scan. A listing that disappears and later returns will trigger a new alert.
 - News feeds include OpenAI, Google Gemini, Anthropic, GitHub Changelog, Vercel, Qoder and Qwen Work. Headline matches appear as leads under **Sources** after the first successful scan. They may be false positives.
 - The dashboard hides expired offers. Times use UTC+8 for deadlines. **Next 7 days** sorts by expiry. Bookmarks stay in your browser.
 

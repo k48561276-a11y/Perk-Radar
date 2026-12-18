@@ -23,11 +23,11 @@ Perk Radar — An open-source AI benefits tracker for free AI models, API credit
 
 **第一次参与开源？**　可以从[新手任务](https://github.com/k48561276-a11y/Perk-Radar/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)中选一个问题，或先[反馈网页版的使用体验](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=feedback.yml)。[从 Fork 到第一次 PR](CONTRIBUTING.md#first-pr) 提供了完整步骤。
 
-**v1.1.1**　停留在详情页时，已到期的福利会移除领取入口。本地监控刷新时，详情同步最新的领取条件和链接，未找到的条目暂停显示入口。[查看更新与离线体验包](https://github.com/k48561276-a11y/Perk-Radar/releases/tag/v1.1.1)
+**v1.2.0**　想评估智能体的执行记录？搜索 `Decisions API`，可查看分类与评分模型的免费入口。新福利首次出现时若已进入最后 48 小时，更新和截止提示会合为一条。[查看版本和离线体验包](https://github.com/k48561276-a11y/Perk-Radar/releases)
 
 ## 提醒与隐私
 
-自 v1.0.1 起，提醒会比较福利内容、领取条件、官方链接和截止时间。只修改核对日期时保持安静。升级无需清空 `.state`，旧版未保存条款，首次运行会为已知条目建立基线。新条目及独立的 48 小时截止提醒仍会发出。
+提醒会比较福利内容、领取条件、官方链接和截止时间。只修改核对日期时保持安静。升级时保留 `.state`。同一次检查中，若某项福利既有更新又首次触发 48 小时提醒，只发一条并标明两个原因。不同福利即使共用入口也会分别提醒。
 
 GitHub Pages 版、离线版和本地服务不发送试用统计。[备用演示](https://perk-radar.k48561276.chatgpt.site)只记录[每日汇总](https://perk-radar.k48561276.chatgpt.site/stats.json)。浏览器按标签页会话记录一次访问，首次试用互动通过本地时间戳在 14 天内去重。清理浏览器数据或更换设备会影响结果，这些计数不能证明实际人数。计数器不保存 IP、搜索词、收藏或用户标识，尊重浏览器 DNT 与 GPC 设置。
 
@@ -54,10 +54,12 @@ Run the commands above, then open the local dashboard. The server binds to loopb
 
 ## 如何判断信息是否有用
 
-- **福利看板**展示 [逐项核对的活动](catalog.mjs) 和从 OpenRouter、Kilo Gateway 获取的免费模型。点击一行查看来源和核对日期。所有截止日期按北京时间显示，未标明精确时间的日期按当日结束处理。免费试用可能自动续费，API 超额可能计费。
+- **福利看板**展示[逐项核对的活动](catalog.mjs)和从 OpenRouter、Kilo Gateway、Vercel AI Gateway 获取的免费模型入口。点击一行查看来源和核对日期。截止日期按北京时间显示，未标明精确时间的日期按当日结束处理。免费试用可能自动续费，API 超额可能计费。
 - **即将到期**列出未来七天内到期的活动，进入最后 48 小时会产生一次提醒。**已收藏**保存在当前浏览器，切换设备不会同步。
 - **监控来源**显示抓取结果与新增待核实公告。订阅源有 OpenAI、Google Gemini、GitHub Changelog、Vercel、Anthropic、Qoder 和千问办公。按公告标题筛选，可能漏报或误报。只保留最近 14 天最多 60 条新线索。历史公告不当作新福利。
-- OpenRouter 只展示 `:free` 版本。Kilo Gateway 还识别 `-free` 版本和自动路由 `kilo-auto/free`。两者均核对文本输入、输出和已列出的单次请求价格为零。请选择条目中注明的完整型号，部分免费服务可能记录请求，勿提交敏感信息。不同平台的同名模型分开显示。限速、可用性和附加费用以平台为准。若一个模型从免费目录消失，随后又出现，会收到一次重新上架提醒。检查失败时隐藏相关条目，恢复后与上次成功读取的目录比较。
+- **分类与评分**使用 [OpenRouter Decisions 独立目录](https://openrouter.ai/api/v1/models?output_modalities=decisions)。搜索 `Decisions API` 可找到这些返回判断结果的模型。[接口说明](https://openrouter.ai/blog/decisions-api-v1/)列出了适用场景。Vercel 的评估模型也会标明用途。
+- OpenRouter 只展示 `:free` 版本。Kilo 还识别 `-free` 和 `kilo-auto/free`。两者均核对输入、输出和已列出的单次请求价格为零。[Vercel 模型目录](https://ai-gateway.vercel.sh/v1/models)只收录输入、输出及其他已列价格全部为零的语言与评估模型。不同平台的同一模型可以有不同条款，分开列为入口。请先核对用途、模型全名和限额，部分平台会保留输入输出，勿提交敏感信息。
+- 模型从免费目录消失后再次出现时，会有一次重新上架提醒。抓取失败期间隐藏相关条目，恢复后与上次成功读取的目录比较。新增来源首次成功读取只建立基线。
 - 程序不会自动核实个人资格、库存或所有活动页面。部分套餐只对特定地区、学生或新账号开放。不能保证覆盖所有厂商。发现过期请[提交问题](https://github.com/k48561276-a11y/Perk-Radar/issues/new)并附官方链接。
 
 ## Notifications

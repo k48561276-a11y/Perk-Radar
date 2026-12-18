@@ -90,6 +90,34 @@ test('legacy keys migrate silently and a genuinely new offer still alerts', () =
   assert.equal(update(migrated, [], next, at + 2).notices.length, 0)
 })
 
+test('a new offer or edit first seen within 48 hours carries both reasons in one alert', () => {
+  const expires = new Date(at + 48 * 3600000).toISOString()
+  const next = { ...items[0], expires }
+  for (const prior of [update({}, [], [], at - 1), baseline]) {
+    const first = update(prior, [], [next], at)
+    assert.equal(first.notices.length, 1)
+    assert.match(first.notices[0].title, /福利更新/)
+    assert.match(first.notices[0].title, /48 小时内截止/)
+    assert.equal(first.notices[0].url, next.url)
+    assert.deepEqual(update(first, [], [next], at + 1000).notices, [])
+
+    const edited = { ...next, rule: ['仅限新用户', 'New users only'] }
+    const changed = update(first, [], [edited], at + 2000)
+    assert.equal(changed.notices.length, 1)
+    assert.doesNotMatch(changed.notices[0].title, /48 小时内截止/)
+  }
+})
+
+test('a rescheduled deadline can trigger a fresh reminder without duplicating the edit', () => {
+  const offer = { ...items[0], expires: new Date(at + 3600000).toISOString() }
+  const first = update({}, [], [offer], at)
+  const extended = { ...offer, expires: new Date(at + 2 * 3600000).toISOString() }
+  const moved = update(first, [], [extended], at + 1)
+  assert.equal(moved.notices.length, 1)
+  assert.match(moved.notices[0].title, /48 小时内截止/)
+  assert.deepEqual(update(moved, [], [extended], at + 2).notices, [])
+})
+
 test('expiry reminders remain independent of content changes and rechecks', () => {
   const one = { ...items[0], expires: new Date(at + 47 * 3600000).toISOString() }
   const first = update({}, [], [one], at)

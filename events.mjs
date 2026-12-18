@@ -24,30 +24,36 @@ export function update(prev, feeds, offers, now = Date.now()) {
   const digests = new Map()
   const notices = []
   const discovered = []
-  function record(id, title, url, baseline = false) {
+  function record(id, title, url, silent = false) {
     if (seen.has(id)) return false
     seen.add(id)
-    if (!baseline) notices.push({ id, title, url, at: stamp })
+    if (!silent) notices.push({ id, title, url, at: stamp })
     return true
+  }
+  // A new listing or changed offer can carry its first deadline warning in the same alert.
+  function deadline(item, summary, combined) {
+    return soon(item, now, 2) && record(
+      'ends:' + item.id + ':' + item.expires,
+      '48 小时内截止 · ' + summary,
+      item.url,
+      combined,
+    )
   }
   for (const item of visible(offers, now)) {
     const digest = offerDigest(item)
     const old = previous.get(item.id)
     digests.set(item.id, digest)
-    if (prev.at && old !== null && digest !== old) {
+    const changed = Boolean(prev.at && old !== null && digest !== old)
+    const summary = item.name[0] + ' ' + item.benefit[0]
+    const reminder = deadline(item, summary, changed)
+    if (changed) {
       notices.push({
         id: 'offer:' + item.id + ':' + digest,
-        title: '福利更新 · ' + item.name[0] + ' ' + item.benefit[0],
+        title: (reminder ? '福利更新 · 48 小时内截止 · ' : '福利更新 · ') + summary,
         url: item.url,
         at: stamp,
       })
     }
-    if (soon(item, now, 2))
-      record(
-        'ends:' + item.id + ':' + item.expires,
-        '48 小时内截止 · ' + item.name[0] + ' ' + item.benefit[0],
-        item.url,
-      )
   }
   for (const feed of feeds.filter((x) => x.ok)) {
     const previous = prev.feeds?.find((x) => x.url === feed.url)
@@ -55,18 +61,20 @@ export function update(prev, feeds, offers, now = Date.now()) {
     // A failed read retains the last successful list. An outage is not a delisting.
     const model = feed.kind === 'models'
     const listed = model && !baseline ? new Set(previous.items.map((x) => x.id)) : null
-    for (const item of feed.items) {
+    for (const item of model ? visible(feed.items, now) : feed.items) {
+      const ending = model && deadline(item, item.name[0], listed && !listed.has(item.id))
+      const suffix = ending ? ' · 48 小时内截止' : ''
       if (listed) {
         if (listed.has(item.id)) continue
         listed.add(item.id)
         if (seen.has(item.id)) {
-          const title = '免费模型重新上架 · ' + item.name[0]
+          const title = '免费模型重新上架 · ' + item.name[0] + suffix
           notices.push({ id: item.id, title, url: item.url, at: stamp })
           continue
         }
       }
       const title = model
-        ? '新增免费模型 · ' + item.name[0]
+        ? '新增免费模型 · ' + item.name[0] + suffix
         : '公告待核实 · ' + feed.name + ' · ' + item.title
       if (record(item.id, title, item.url, baseline) && !baseline && !model)
         discovered.push({ ...item, at: stamp })

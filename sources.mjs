@@ -1,5 +1,8 @@
 import { parseDocument, DomUtils as dom } from 'htmlparser2'
 
+const decisionsUrl = 'https://openrouter.ai/api/v1/models?output_modalities=decisions'
+const gatewayUrl = 'https://ai-gateway.vercel.sh/v1/models'
+
 export const feeds = [
   ['OpenRouter', 'https://openrouter.ai/api/v1/models', 'models'],
   ['OpenAI', 'https://openai.com/news/rss.xml', 'rss'],
@@ -10,6 +13,8 @@ export const feeds = [
   ['Qoder', 'https://docs.qoder.com/llms.txt', 'docs'],
   ['Qwen Work', 'https://docs.qwenwork.cn/llms.txt', 'docs'],
   ['Kilo Gateway', 'https://kilo.ai/api/gateway/models', 'models'],
+  ['OpenRouter Decisions', decisionsUrl, 'models'],
+  ['Vercel AI Gateway', gatewayUrl, 'models'],
 ].map(([name, url, kind]) => ({ name, url, kind }))
 
 const key =
@@ -35,16 +40,53 @@ function official(link, base) {
   }
 }
 
+// Do not round a tiny nonzero price string down to zero.
+const zero = (v) => v === 0 || (typeof v === 'string' && /^0(?:\.0+)?(?:e[+-]?\d+)?$/i.test(v.trim()))
+
+function gatewayModels(rows) {
+  const result = new Map()
+  for (const row of rows) {
+    const { id, name, pricing, type } = row || {}
+    if (typeof id !== 'string' || id.length > 300 || !/^[\w-][\w.-]*\/[\w-][\w.-]*$/.test(id)) continue
+    if (id.includes('..') || !['language', 'evaluation'].includes(type)) continue
+    // Gateway IDs need not end in :free. Exclude requests with any additional listed fee.
+    if (!zero(pricing?.input) || !zero(pricing?.output) || !Object.values(pricing).every(zero)) continue
+    const label = 'Vercel · ' + (typeof name === 'string' && strip(name) || id)
+    const raven = id === 'langchain/raven-1'
+    result.set(id, {
+      id: 'vercel:' + id,
+      name: [label, label],
+      url: 'https://vercel.com/ai-gateway/models/' + id,
+      source: raven ? 'https://vercel.com/changelog/raven-1-now-available-on-ai-gateway-for-free' : gatewayUrl,
+      ...(raven ? { expires: '2026-12-31T23:59:59+08:00' } : {}),
+      type: 'free',
+      benefit: type === 'evaluation'
+        ? ['免费评估与分类', 'Free evaluations and classification']
+        : ['基础调用免费 · 请核对用途', 'Free base usage · check capabilities'],
+      rule: [
+        '在 Vercel AI Gateway 核对 ' + id + ' 的价格和功能。供应商可能保留输入输出或用于训练，切勿发送敏感信息。额外功能可能收费。',
+        'Check rates and capabilities for ' + id + ' on Vercel AI Gateway. Providers may retain inputs and outputs or use them for training. Avoid sensitive data. Add-ons may cost extra.',
+      ],
+    })
+  }
+  if (!result.size) throw Error('No free variants found')
+  return [...result.values()]
+}
+
 export function freeModels(raw, feed = feeds[0]) {
   const { data } = JSON.parse(raw)
   if (!Array.isArray(data) || !data.length) throw Error('No catalog')
+  if (feed.url === gatewayUrl) return gatewayModels(data)
   const kilo = feed.name === 'Kilo Gateway'
-  // Do not round a tiny nonzero price string down to zero.
-  const zero = (v) => v === 0 || (typeof v === 'string' && /^0(?:\.0+)?(?:e[+-]?\d+)?$/i.test(v.trim()))
+  const decisions = feed.url === decisionsUrl
   const unique = new Map()
   for (const row of data) {
     const { id, name, pricing: p } = row || {}
     if (typeof id !== 'string' || id.length > 300) continue
+    // Route judgments through their own catalog even if they also appear in the default list.
+    const outputs = row.architecture?.output_modalities
+    const judgment = Array.isArray(outputs) && outputs.includes('decisions')
+    if (!kilo && decisions !== judgment) continue
     const standard = /^[\w.-]+(?:\/[\w.-]+)*:free$/.test(id)
     const alternate = kilo && (id === 'kilo-auto/free' || /^[\w.-]+\/[\w.-]+-free$/.test(id))
     if (!standard && !alternate) continue
@@ -72,8 +114,13 @@ export function freeModels(raw, feed = feeds[0]) {
     url: 'https://openrouter.ai/' + id,
     source: feed.url,
     type: 'free',
-    benefit: ['免费模型 · 按平台限速', 'Free model · rate limits apply'],
-    rule: [
+    benefit: decisions
+      ? ['免费判断与评分 · 有限流', 'Free evaluations · rate limits apply']
+      : ['免费模型 · 按平台限速', 'Free model · rate limits apply'],
+    rule: decisions ? [
+      '在 OpenRouter Decisions API 中选择 ' + id + ' 做分类或评分。该接口不生成聊天回复。仅核对基础调用价格，其他功能可能收费。勿上传敏感记录。',
+      'Use ' + id + ' with the OpenRouter Decisions API for classification or scoring. It does not produce chat replies. Add-ons may cost extra. Avoid sensitive data.',
+    ] : [
       '登录 OpenRouter 选用 :free 版本，仅核对了文本输入输出价格。留意限流和附加功能费用。',
       'Use the :free variant. Text input and output checked. Rate limits and add-on charges may apply.',
     ],
