@@ -4,13 +4,13 @@
 
 Perk Radar — An open-source AI benefits tracker for free AI models, API credits, student offers, subscription discounts and expiration alerts.
 
-**[打开在线演示](https://perk-radar.k48561276.chatgpt.site)** · [直接看福利清单](docs/offers.md) · [下载离线体验包](https://github.com/k48561276-a11y/Perk-Radar/raw/refs/heads/main/docs/Perk-Radar.zip) · [版本发布](https://github.com/k48561276-a11y/Perk-Radar/releases) · [English guide](docs/english.md) · [开启每小时监控](#quick-start)
+**[打开在线演示](https://k48561276-a11y.github.io/Perk-Radar/)** · [直接看福利清单](docs/offers.md) · [下载离线体验包](https://github.com/k48561276-a11y/Perk-Radar/raw/refs/heads/main/docs/Perk-Radar.zip) · [版本发布](https://github.com/k48561276-a11y/Perk-Radar/releases) · [English guide](docs/english.md) · [开启每小时监控](#quick-start)
 
 **[Browse AI offers in English](docs/offers-en.md)** · Check eligibility, costs and deadlines on your phone. [Try the dashboard](docs/english.md) to filter and save offers locally without an API key.
 
-[![打开 AI 福利雷达在线演示，查找福利、领取条件、日期与官方入口](docs/dashboard.webp)](https://perk-radar.k48561276.chatgpt.site)
+[![打开 AI 福利雷达在线演示，查找福利、领取条件、日期与官方入口](docs/dashboard.webp)](https://k48561276-a11y.github.io/Perk-Radar/)
 
-**快速体验**　打开[在线演示](https://perk-radar.k48561276.chatgpt.site)，或解压离线包并用浏览器打开 `Perk-Radar.html`。试试搜索 `OpenAI`、切换到「学生认证」或收藏一条福利。演示和离线包都展示快照，收藏保存在当前浏览器。需要每小时检查时，请在自己的电脑上运行下方命令。
+**快速体验**　打开[在线演示](https://k48561276-a11y.github.io/Perk-Radar/)，或解压离线包并用浏览器打开 `Perk-Radar.html`。试试搜索 `OpenAI`、切换到「学生认证」或收藏一条福利。演示和离线包都展示快照，收藏保存在当前浏览器。需要每小时检查时，请在自己的电脑上运行下方命令。
 
 | 你想做什么 | 从哪里开始 |
 | --- | --- |
@@ -25,7 +25,7 @@ Perk Radar — An open-source AI benefits tracker for free AI models, API credit
 
 v1.0.1 会比较福利内容、领取条件、官方链接和截止时间。只修改核对日期时保持安静。升级无需清空 `.state`，旧版未保存条款，首次运行会为已知条目建立基线。新条目及独立的 48 小时截止提醒仍会发出。
 
-在线演示只记录[每日汇总](https://perk-radar.k48561276.chatgpt.site/stats.json)。浏览器按标签页会话记录一次访问，首次试用互动通过本地时间戳在 14 天内去重。清理浏览器数据或更换设备会影响结果，这些计数不能证明实际人数。计数器不保存 IP、搜索词、收藏或用户标识，尊重浏览器 DNT 与 GPC 设置。离线版和本地服务不发送统计。
+GitHub Pages 版、离线版和本地服务不发送试用统计。[备用演示](https://perk-radar.k48561276.chatgpt.site)只记录[每日汇总](https://perk-radar.k48561276.chatgpt.site/stats.json)。浏览器按标签页会话记录一次访问，首次试用互动通过本地时间戳在 14 天内去重。清理浏览器数据或更换设备会影响结果，这些计数不能证明实际人数。计数器不保存 IP、搜索词、收藏或用户标识，尊重浏览器 DNT 与 GPC 设置。
 
 ## Quick start
 

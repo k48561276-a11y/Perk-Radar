@@ -8,7 +8,9 @@ Start with a reproducible example. Search for an existing issue or PR before ope
 2. Add the offer to `catalog.mjs` with a stable ID and both languages. Use an explicit offset for a known deadline. Leave it null if no end date is published. Update the review date only after checking the terms.
 3. Run `node scripts/guide.mjs` to refresh both `docs/offers.md` and `docs/offers-en.md`. Verify with `node scripts/guide.mjs --check`, then run `npm test` and `npm start`. Check the claim dialog, source URL and expiration filter. Never publish a screenshot containing a signed-in account.
 
-To reproduce the public demo locally, run `npm run scan` followed by `npm run build -- --demo`. Serve only `dist/demo.html` as the static index. It embeds the catalog and last scan's free models, excludes announcement leads and diagnostics, and does not poll the local API. Inspect the embedded snapshot before publishing. Never include your environment file or local scan state.
+To refresh the [GitHub Pages demo](https://k48561276-a11y.github.io/Perk-Radar/), run `npm run scan` and `npm run build -- --pages`. Inspect `dist/pages.html` and copy only that file to `docs/index.html`. Pages serves `main` from `/docs`. Keep the canonical URL, sitemap and ownership file scoped to this project path. The page is a static snapshot and sends no trial counts.
+
+For the separate demo with aggregate counts, use `npm run build -- --demo` and serve `dist/demo.html` with the worker in `site/worker.mjs`. Both builds embed the catalog and the last scan's free models. They exclude announcement leads and diagnostics. Keep environment files and local scan state out of both deployments.
 
 ## Add a feed
 
