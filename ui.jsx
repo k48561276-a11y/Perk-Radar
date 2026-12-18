@@ -26,7 +26,7 @@ const kinds = {
   paid: ['付费优惠', 'Paid deal'],
 }
 const seed = JSON.parse(document.getElementById('seed').textContent)
-const live = location.protocol.startsWith('http')
+const live = !__PUBLIC_DEMO__ && location.protocol.startsWith('http')
 function stored(key, def) {
   try {
     return JSON.parse(localStorage.getItem('perks.v1.' + key)) ?? def
@@ -47,7 +47,7 @@ function External({ href, children, ...props }) {
   return (
     <a target="_blank" rel="noopener noreferrer" href={href} {...props}>
       {children}
-      <ArrowUpRight size={18} />
+      {!__PUBLIC_DEMO__ && <ArrowUpRight size={18} />}
     </a>
   )
 }
@@ -240,7 +240,7 @@ function Offers({ items, en, show, now }) {
               <div className="actions">
                 <button className="claim" onClick={() => show(x)}>
                   {x.type === 'paid' ? (en ? 'View' : '查看') : en ? 'Claim' : '领取'}
-                  <ArrowUpRight size={18} />
+                  {!__PUBLIC_DEMO__ && <ArrowUpRight size={18} />}
                 </button>
                 <button
                   className="bookmark"
@@ -348,7 +348,7 @@ function App() {
           {en
             ? 'Dates in Beijing time · Check eligibility, remaining stock and renewal terms on the official site.'
             : '截止日期按北京时间显示 · 资格、库存及续费以官方页面为准。'}{' '}
-          <External href={repo + '/issues/new?template=feedback.yml'}>
+          <External href={repo + (__PUBLIC_DEMO__ ? '/issues/1' : '/issues/new?template=feedback.yml')}>
             {en ? 'Send feedback' : '反馈体验'}
           </External>{' '}
           {data.sources.some((s) => !s.ok) && (
@@ -360,6 +360,13 @@ function App() {
       </main>
       {dialog === 'subscribe' ? (
         <Modal title={en ? 'Alert settings' : '订阅提醒'} onClose={() => show(null)}>
+          {__PUBLIC_DEMO__ && (
+            <p>
+              {en
+                ? 'This demo shows a snapshot. Bookmarks stay in this browser. For hourly alerts, run the tracker locally.'
+                : '这里展示的是快照。收藏只保存在当前浏览器，开启每小时提醒需要在本机运行。'}
+            </p>
+          )}
           <p>
             {en
               ? 'Run npm start on a computer that stays on. New free models, possible deals and deadlines within 48 hours are reported hourly.'

@@ -2,7 +2,7 @@
 
 [中文说明](../README.md) · [Download the offline demo](https://github.com/k48561276-a11y/Perk-Radar/raw/refs/heads/main/docs/Perk-Radar.zip) · [Report an offer](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=offer.yml)
 
-Unzip the demo, open **Perk-Radar.html** in your browser and choose **EN** in the top right. Try searching for a provider, filtering by requirement and bookmarking a result. Open a row to see eligibility and the official link. The demo contains a snapshot taken on 18 December 2026. It does not make background requests.
+**[Open the demo](https://perk-radar.k48561276.chatgpt.site)** and choose **EN** at the top right. Try searching for a provider, filtering by requirement and bookmarking a result. Open a row to see eligibility and the official link. For offline use, unzip the download and open **Perk-Radar.html**. Both versions show a snapshot and keep bookmarks in your browser. Run the tracker locally for hourly updates.
 
 Can you find Cloudflare, bookmark it and find it again in **Saved**? [Tell us how it went](https://github.com/k48561276-a11y/Perk-Radar/issues/1). On mobile, browse the offers in [English](offers-en.md) or [Chinese](offers.md) without a download. [Release downloads](https://github.com/k48561276-a11y/Perk-Radar/releases) include checksums for the demo.
 

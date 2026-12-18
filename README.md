@@ -2,13 +2,13 @@
 
 **哪些 AI 模型可以免费用？哪些试用需要学生认证或会自动续费？** 在一个中英文看板里筛选免费模型、订阅折扣、API 额度和任务奖励，查看领取条件，再去官方页面操作。
 
-**[直接看福利清单](docs/offers.md)** · **[下载免安装体验包](https://github.com/k48561276-a11y/Perk-Radar/raw/refs/heads/main/docs/Perk-Radar.zip)** · [版本发布](https://github.com/k48561276-a11y/Perk-Radar/releases) · [English guide](docs/english.md) · [开启每小时监控](#quick-start)
+**[打开在线演示](https://perk-radar.k48561276.chatgpt.site)** · [直接看福利清单](docs/offers.md) · [下载离线体验包](https://github.com/k48561276-a11y/Perk-Radar/raw/refs/heads/main/docs/Perk-Radar.zip) · [版本发布](https://github.com/k48561276-a11y/Perk-Radar/releases) · [English guide](docs/english.md) · [开启每小时监控](#quick-start)
 
 **[Browse AI offers in English](docs/offers-en.md)** · Check eligibility, costs and deadlines on your phone. [Try the dashboard](docs/english.md) to filter and save offers locally without an API key.
 
-[![AI 福利雷达实际截图，包含福利、领取条件、日期与官方入口](docs/dashboard.webp)](https://github.com/k48561276-a11y/Perk-Radar/raw/refs/heads/main/docs/Perk-Radar.zip)
+[![打开 AI 福利雷达在线演示，查找福利、领取条件、日期与官方入口](docs/dashboard.webp)](https://perk-radar.k48561276.chatgpt.site)
 
-**快速体验**　解压后用浏览器打开 `Perk-Radar.html`。搜索 `OpenAI`、切换到「学生认证」或收藏一条福利。体验包是 2026-12-18 的离线快照，不在后台联网检查。活动可能随时变更。
+**快速体验**　打开[在线演示](https://perk-radar.k48561276.chatgpt.site)，或解压离线包并用浏览器打开 `Perk-Radar.html`。试试搜索 `OpenAI`、切换到「学生认证」或收藏一条福利。演示和离线包都展示快照，收藏保存在当前浏览器。需要每小时检查时，请在自己的电脑上运行下方命令。
 
 | 你想做什么 | 从哪里开始 |
 | --- | --- |
