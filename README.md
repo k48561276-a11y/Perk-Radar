@@ -4,7 +4,7 @@
 
 **[直接看福利清单](docs/offers.md)** · **[下载免安装体验包](https://github.com/k48561276-a11y/Perk-Radar/raw/refs/heads/main/docs/Perk-Radar.zip)** · [版本发布](https://github.com/k48561276-a11y/Perk-Radar/releases) · [English guide](docs/english.md) · [开启每小时监控](#quick-start)
 
-**Free AI models, API credits and subscription offers.** Filter by eligibility, bookmark offers and check official terms. Runs locally without a platform account or API key.
+**[Browse AI offers in English](docs/offers-en.md)** · Check eligibility, costs and deadlines on your phone. [Try the dashboard](docs/english.md) to filter and save offers locally without an API key.
 
 [![AI 福利雷达实际截图，包含福利、领取条件、日期与官方入口](docs/dashboard.webp)](https://github.com/k48561276-a11y/Perk-Radar/raw/refs/heads/main/docs/Perk-Radar.zip)
 
@@ -17,7 +17,7 @@
 | 查开源维护者福利 | [Codex for Open Source](https://openai.com/form/codex-for-oss/) · 需要审核 |
 | 看 AI 编程工具优惠 | [Qoder 国际版首月优惠](https://docs.qoder.com/zh/events/december-first-purchase) · 限首次付费，结算前核对续费价格 |
 
-**邀请你试用一分钟**　搜一次 Cloudflare，收藏一条福利，在「已收藏」里找回它。[告诉我们哪一步最难用](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=feedback.yml)或[报告福利变更](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=offer.yml)。如果它帮到了你，可以点右上角 **Star** 收藏项目。
+**邀请你试用一分钟**　搜一次 Cloudflare，收藏一条福利，在「已收藏」里找回它。欢迎[在试用帖里说说哪一步最难用](https://github.com/k48561276-a11y/Perk-Radar/issues/1)或[报告福利变更](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=offer.yml)。如果它帮到了你，可以点右上角 **Star** 收藏项目，或把[扫码分享卡](docs/share.png)发给需要的朋友。
 
 ## Quick start
 

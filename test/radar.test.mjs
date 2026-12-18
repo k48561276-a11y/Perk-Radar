@@ -21,7 +21,9 @@ const gift = headlines(feed, doc('Free trial'))
 test('catalog IDs, official URLs and explicit dates', () => {
   assert.equal(new Set(offers.map((x) => x.id)).size, offers.length)
   for (const x of offers) {
-    assert.ok(x.name[0] && x.name[1] && x.rule[0] && x.rule[1])
+    for (const pair of [x.name, x.benefit, x.rule]) {
+      assert.ok(pair[0]?.trim() && pair[1]?.trim(), 'Missing translation for ' + x.id)
+    }
     for (const url of [x.url, x.source]) assert.equal(new URL(url).protocol, 'https:')
     if (x.expires) assert.ok(Number.isFinite(Date.parse(x.expires)))
   }

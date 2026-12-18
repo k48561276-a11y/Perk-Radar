@@ -2,7 +2,7 @@
 
 点平台名进入官方页面，点核对日期查原文。截止日按北京时间列出。活动可能提前结束，领取前请核对地区、实名、续费和超额扣费规则。
 
-[下载免安装看板](Perk-Radar.zip) · [开启每小时监控](../README.md#quick-start) · [反馈失效信息](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=offer.yml)
+[English](offers-en.md) · [下载免安装看板](Perk-Radar.zip) · [开启每小时监控](../README.md#quick-start) · [反馈失效信息](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=offer.yml)
 
 | 官方入口 | 可用权益 | 资格和费用 | 截止日期 | 核对日期 |
 | --- | --- | --- | --- | --- |
