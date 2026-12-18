@@ -12,6 +12,7 @@ import {
   ChevronDown,
 } from 'lucide-react'
 import { visible, soon } from './catalog.mjs'
+import { readPreference } from './preferences.mjs'
 import { countUsage } from './site/metrics.mjs'
 
 const repo = 'https://github.com/k48561276-a11y/Perk-Radar'
@@ -29,15 +30,8 @@ const kinds = {
 }
 const seed = JSON.parse(document.getElementById('seed').textContent)
 const live = !__PUBLIC_DEMO__ && location.protocol.startsWith('http')
-function stored(key, def) {
-  try {
-    return JSON.parse(localStorage.getItem('perks.v1.' + key)) ?? def
-  } catch {
-    return def
-  }
-}
-function useSaved(key, def) {
-  const [value, set] = useState(() => stored(key, def))
+function useSaved(key) {
+  const [value, set] = useState(() => readPreference(key))
   useEffect(() => {
     try {
       localStorage.setItem('perks.v1.' + key, JSON.stringify(value))
@@ -155,7 +149,7 @@ function Offers({ items, en, show, now }) {
   const [tab, change] = useState(0),
     [kind, filter] = useState('all'),
     [query, search] = useState('')
-  const [saved, save] = useSaved('saved', [])
+  const [saved, save] = useSaved('saved')
   const featured = items[0]?.id === 'qwen' && tab === 0 && kind === 'all' && !query
   const rows = items.filter(
     (x) =>
@@ -300,7 +294,7 @@ function Sources({ data, en }) {
   )
 }
 function App() {
-  const [en, setEn] = useSaved('lang', 0),
+  const [en, setEn] = useSaved('lang'),
     [sources, setSources] = useState(false),
     [dialog, show] = useState(null)
   const [data, setData] = useState(seed),

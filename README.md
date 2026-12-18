@@ -23,9 +23,11 @@ Perk Radar — An open-source AI benefits tracker for free AI models, API credit
 
 **第一次参与开源？**　可以从[新手任务](https://github.com/k48561276-a11y/Perk-Radar/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)中选一个问题，或先[反馈网页版的使用体验](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=feedback.yml)。[从 Fork 到第一次 PR](CONTRIBUTING.md#first-pr) 提供了完整步骤。
 
+**v1.1.0**　免费模型筛选已支持 Kilo Gateway。浏览器收藏格式异常时也能打开看板。[查看更新与离线体验包](https://github.com/k48561276-a11y/Perk-Radar/releases/tag/v1.1.0)
+
 ## 提醒与隐私
 
-v1.0.1 会比较福利内容、领取条件、官方链接和截止时间。只修改核对日期时保持安静。升级无需清空 `.state`，旧版未保存条款，首次运行会为已知条目建立基线。新条目及独立的 48 小时截止提醒仍会发出。
+自 v1.0.1 起，提醒会比较福利内容、领取条件、官方链接和截止时间。只修改核对日期时保持安静。升级无需清空 `.state`，旧版未保存条款，首次运行会为已知条目建立基线。新条目及独立的 48 小时截止提醒仍会发出。
 
 GitHub Pages 版、离线版和本地服务不发送试用统计。[备用演示](https://perk-radar.k48561276.chatgpt.site)只记录[每日汇总](https://perk-radar.k48561276.chatgpt.site/stats.json)。浏览器按标签页会话记录一次访问，首次试用互动通过本地时间戳在 14 天内去重。清理浏览器数据或更换设备会影响结果，这些计数不能证明实际人数。计数器不保存 IP、搜索词、收藏或用户标识，尊重浏览器 DNT 与 GPC 设置。
 
