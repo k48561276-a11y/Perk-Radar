@@ -2,12 +2,14 @@ import { build } from 'vite'
 import { mkdir, readFile, writeFile, rename } from 'node:fs/promises'
 import { loadState } from './scan.mjs'
 import { snapshot } from './events.mjs'
-import { offers } from './catalog.mjs'
+import { offers, visible } from './catalog.mjs'
+import { head, initialPage } from './site/preview.mjs'
 
 const state = await loadState()
 const data = snapshot(state.at ? state : { feeds: [], news: [], at: null }, offers)
-const demo = process.argv.includes('--demo')
-const output = demo ? 'dist/demo' : 'dist/index'
+const pages = process.argv.includes('--pages')
+const demo = pages || process.argv.includes('--demo')
+const output = pages ? 'dist/pages' : demo ? 'dist/demo' : 'dist/index'
 if (demo) {
   // The public snapshot excludes unreviewed leads and diagnostic details.
   data.news = []
@@ -16,7 +18,11 @@ if (demo) {
   }))
 }
 const result = await build({
-  define: { 'process.env.NODE_ENV': '"production"', __PUBLIC_DEMO__: JSON.stringify(demo) },
+  define: {
+    'process.env.NODE_ENV': '"production"',
+    __PUBLIC_DEMO__: JSON.stringify(demo),
+    __COUNT_USAGE__: JSON.stringify(demo && !pages),
+  },
   build: {
     lib: { entry: 'ui.jsx', formats: ['iife'], name: 'PerkRadar' },
     write: false,
@@ -38,11 +44,13 @@ const html =
   notices.join('\n').replaceAll('--', '- -') +
   ' -->' +
   '<meta name="viewport" content="width=device-width,initial-scale=1">' +
-  '<meta name="description" content="查找 AI 免费模型、API 额度、学生优惠和订阅折扣，先看资格和费用，再去官方页面。Explore AI credits, free models and discounts.">' +
-  '<title>Perk Radar · AI 福利雷达</title><link rel="icon" href="data:,">' +
+  (demo ? head(pages ? 'https://k48561276-a11y.github.io/Perk-Radar' : undefined) :
+    '<title>Perk Radar · AI 福利雷达</title>') +
+  '<link rel="icon" href="data:,">' +
   '<style>' +
   (await readFile('ui.css', 'utf8')) +
-  '</style></head><body><div id="root"></div>' +
+  '</style></head><body><div id="root">' +
+  (demo ? initialPage(visible(offers)) : '') + '</div>' +
   '<script id="seed" type="application/json">' +
   JSON.stringify(data).replaceAll('<', '\\u003c') +
   '</script>' +

@@ -12,12 +12,14 @@ import {
   ChevronDown,
 } from 'lucide-react'
 import { visible, soon } from './catalog.mjs'
+import { countUsage } from './site/metrics.mjs'
 
 const repo = 'https://github.com/k48561276-a11y/Perk-Radar'
 const kinds = {
   all: ['全部条件', 'All requirements'],
   free: ['免费模型', 'Free model'],
   quota: ['免费额度', 'Free quota'],
+  plan: ['免费方案', 'Free plan'],
   task: ['完成任务', 'Task'],
   new: ['新用户', 'New user'],
   student: ['学生认证', 'Student'],
@@ -160,7 +162,7 @@ function Offers({ items, en, show, now }) {
       (!featured || x.id !== 'qwen') &&
       (tab === 0 || (tab === 1 ? soon(x, now) : saved.includes(x.id))) &&
       (kind === 'all' || x.type === kind) &&
-      [...x.name, ...x.benefit].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
+      [...x.name, ...x.benefit, ...x.rule].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
   )
   if (tab === 1) rows.sort((a, b) => Date.parse(a.expires) - Date.parse(b.expires))
   const prompt = en ? 'Search platforms or offers' : '搜索平台或福利'
@@ -239,7 +241,8 @@ function Offers({ items, en, show, now }) {
               </span>
               <div className="actions">
                 <button className="claim" onClick={() => show(x)}>
-                  {x.type === 'paid' ? (en ? 'View' : '查看') : en ? 'Claim' : '领取'}
+                  {['paid', 'plan', 'apply', 'student'].includes(x.type)
+                    ? (en ? 'View' : '查看') : en ? 'Claim' : '领取'}
                   {!__PUBLIC_DEMO__ && <ArrowUpRight size={18} />}
                 </button>
                 <button
@@ -351,6 +354,9 @@ function App() {
           <External href={repo + (__PUBLIC_DEMO__ ? '/issues/1' : '/issues/new?template=feedback.yml')}>
             {en ? 'Send feedback' : '反馈体验'}
           </External>{' '}
+          {__COUNT_USAGE__ && (
+            <button onClick={() => show('privacy')}>{en ? 'Anonymous counts' : '匿名访问统计'}</button>
+          )}
           {data.sources.some((s) => !s.ok) && (
             <button onClick={() => setSources(true)}>
               {en ? 'Some checks failed' : '部分来源检查失败'}
@@ -358,7 +364,17 @@ function App() {
           )}
         </footer>
       </main>
-      {dialog === 'subscribe' ? (
+      {dialog === 'privacy' ? (
+        <Modal title={en ? 'Anonymous counts' : '匿名访问统计'} onClose={() => show(null)}>
+          <p>{en
+            ? 'This site counts visible tab sessions and first interactions. A browser timestamp limits trial counting to once in 14 days. These totals are estimates, not verified people.'
+            : '站点按标签页会话统计访问。首次搜索、筛选、查看或收藏计为试用，浏览器用本地时间戳在 14 天内去重。统计值仅作估计，不能证明实际人数。'}</p>
+          <p>{en
+            ? 'The counter stores daily totals only. It receives no visitor ID, search text or bookmarks. Global Privacy Control and Do Not Track disable counting.'
+            : '计数器仅保存每天的总数，不记录访客标识、搜索词或收藏。浏览器开启 GPC 或“请勿追踪”时不计数。'}</p>
+          <External className="cta" href="/stats.json">{en ? 'View totals' : '查看汇总数据'}</External>
+        </Modal>
+      ) : dialog === 'subscribe' ? (
         <Modal title={en ? 'Alert settings' : '订阅提醒'} onClose={() => show(null)}>
           {__PUBLIC_DEMO__ && (
             <p>
@@ -411,3 +427,4 @@ function App() {
   )
 }
 createRoot(document.getElementById('root')).render(<App />)
+if (__COUNT_USAGE__) countUsage()

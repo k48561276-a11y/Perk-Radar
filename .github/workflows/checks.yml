@@ -24,6 +24,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-fund
       - run: npm test
       - run: npm run build
+      - run: npm run build -- --demo
       - name: Check demo integrity
         working-directory: docs
         run: |
@@ -35,7 +36,7 @@ jobs:
     if: >-
       github.repository_id == '1501676282' &&
       github.ref == 'refs/heads/main' &&
-      ((github.event_name == 'push' && github.event.head_commit.message == 'release: Perk Radar v1.0.0') ||
+      ((github.event_name == 'push' && github.event.head_commit.message == 'release: Perk Radar v1.0.1') ||
        github.event_name == 'workflow_dispatch')
     permissions:
       contents: write
@@ -46,17 +47,17 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Publish v1.0.0 with the checked offline demo
+      - name: Publish v1.0.1 with the checked offline demo
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if gh release view v1.0.0 >/dev/null 2>&1; then
+          if gh release view v1.0.1 >/dev/null 2>&1; then
             echo "Release already exists. Leaving it unchanged."
             exit 0
           fi
-          test "$(node -p "require('./package.json').version")" = 1.0.0
+          test "$(node -p "require('./package.json').version")" = 1.0.1
           (cd docs && sha256sum -c SHA256SUMS.txt)
-          gh release create v1.0.0 docs/Perk-Radar.zip docs/SHA256SUMS.txt \
-            --target "$GITHUB_SHA" --title 'Perk Radar v1.0.0 · AI 福利雷达' \
+          gh release create v1.0.1 docs/Perk-Radar.zip docs/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --title 'Perk Radar v1.0.1 · AI 福利雷达' \
             --notes-file RELEASE.md

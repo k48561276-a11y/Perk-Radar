@@ -24,5 +24,42 @@
 | [Kimi 开放平台](<https://platform.kimi.com/>) | 新用户 15 元 API 代金券 | 中国大陆手机号新注册并完成实名后自动发放，3 个月有效。不可用于 Kimi K3。用完后会扣充值余额。 | 见活动页 | [2026-12-18](<https://www.kimi.com/help/kimi-api/api-free-trial>) |
 | [千问办公个人订阅](<https://qwenwork.cn/app>) | 标准模式文字任务不限量 | 限付费个人订阅，选择标准模式自动生效。图片、音视频等任务仍可能消耗积分。免费版及企业版不参加。 | 见活动页 | [2026-12-18](<https://help.aliyun.com/zh/qwenwork/cn-activity-standard>) |
 | [火山方舟个人版](<https://www.volcengine.com/activity/codingplan>) | DeepSeek V4.1 Flash 额度抵扣 3 折 | Agent Plan 和 Coding Plan 个人版指定模型自动生效。Kimi K3.1 Pro 按 5 折、GLM-5.4 按 8 折抵扣。订阅价格不变。 | 2027-01-31 | [2026-12-18](<https://console.volcengine.com/ark/region%3Acn-beijing/docs/coding-plan-personal-model-discount>) |
+| [GitHub Copilot Free](<https://github.com/features/copilot/plans>) | 每月 2,000 次代码补全 | 个人 GitHub 账号可启用，免绑卡。聊天和高级模型另有限制。 | 见活动页 | [2026-12-18](<https://github.com/features/copilot/plans>) |
+| [GitHub Copilot Student](<https://github.com/education/students>) | 学生免费使用 Copilot 功能 | 须通过 GitHub 学生认证，按官方学生方案启用，受额度和模型限制。 | 见活动页 | [2026-12-18](<https://docs.github.com/en/copilot/get-started/plans>) |
+| [Cursor](<https://cursor.com/download>) | 免费使用基础 AI 编程工具 | 可从免费方案开始。校园活动优惠另有条件，未承诺赠送 Pro。 | 见活动页 | [2026-12-18](<https://cursor.com/students>) |
+| [ChatGPT Free](<https://chatgpt.com/>) | 免费对话及有限工具使用 | 选择 Free，消息和工具用量受限。开发者 API 单独计费。 | 见活动页 | [2026-12-18](<https://chatgpt.com/pricing/>) |
+| [Claude Free](<https://claude.ai/>) | 免费对话与写作辅助 | 适用于支持地区。使用上限取决于模型和对话长度，不附带 API 余额。 | 见活动页 | [2026-12-18](<https://claude.com/pricing>) |
+| [Perplexity Free](<https://www.perplexity.ai/>) | 免费 AI 检索，附引用来源 | 基础模型有使用上限。专业搜索与高级模型按账号方案限制。 | 见活动页 | [2026-12-18](<https://www.perplexity.ai/enterprise/pricing>) |
+| [Gemini API](<https://aistudio.google.com/>) | 指定模型免费输入和输出 | 在支持地区用 AI Studio 建立项目，核对模型的 Free 栏。免费层内容可能用于改进产品，勿上传敏感信息。 | 见活动页 | [2026-12-18](<https://ai.google.dev/gemini-api/docs/pricing>) |
+| [Cohere API](<https://dashboard.cohere.com/>) | 试用密钥每月最多调用 1,000 次 | 申请 Trial 密钥，各接口另设频率上限。生产用途需按官方条件升级。 | 见活动页 | [2026-12-18](<https://docs.cohere.com/docs/rate-limits>) |
+| [Tavily Search](<https://app.tavily.com/>) | 每月 1,000 个 API 积分 | 免费方案无需绑卡。检索模式和内容提取的积分消耗不同。 | 见活动页 | [2026-12-18](<https://www.tavily.com/pricing>) |
+| [Firecrawl](<https://www.firecrawl.dev/pricing>) | 每月 1,000 个网页采集积分 | 免费方案免绑卡，同时最多两个请求。检索与网页抓取用量不同。 | 见活动页 | [2026-12-18](<https://www.firecrawl.dev/pricing>) |
+| [Exa Search](<https://dashboard.exa.ai/>) | Starter 每月恢复至 10 美元余额 | 注册后在控制台创建密钥，每月一日重置，不累积。充值前确认使用的套餐。 | 见活动页 | [2026-12-18](<https://exa.ai/pricing>) |
+| [ElevenLabs](<https://elevenlabs.io/pricing>) | 每月 10,000 个语音积分 | 选择 Free，不同语音模型消耗不同。商用前请核对授权。 | 见活动页 | [2026-12-18](<https://elevenlabs.io/pricing>) |
+| [Lovable Free](<https://lovable.dev/pricing>) | 免费体验 AI 应用搭建与发布 | 无需绑卡，使用免费赠送额度。自定义域名、额外用量和发布权限按方案区分。 | 见活动页 | [2026-12-18](<https://lovable.dev/pricing>) |
+| [Vercel v0](<https://v0.app/pricing>) | 每天最多 7 条生成消息 | 选择免费方案，可连接 GitHub。部署后的 Vercel 资源按各自额度计算。 | 见活动页 | [2026-12-18](<https://v0.app/pricing>) |
+| [Bolt.new](<https://bolt.new/pricing>) | 每月 100 万个生成 Token | 免费版每日上限 30 万 Token。较大的项目会加快额度消耗。 | 见活动页 | [2026-12-18](<https://bolt.new/pricing>) |
+| [Pinecone Starter](<https://app.pinecone.io/>) | 免费向量数据库起步方案 | 适合试验检索增强生成，索引、存储和请求容量受限。扩容需核对计费。 | 见活动页 | [2026-12-18](<https://www.pinecone.io/pricing/>) |
+| [Qdrant Cloud](<https://cloud.qdrant.io/>) | 免费单节点及部分模型推理 | 选择免费层，含 1 GB 内存和 4 GB 磁盘。免费推理仅限指定托管模型。 | 见活动页 | [2026-12-18](<https://qdrant.tech/pricing/>) |
+| [LangSmith](<https://smith.langchain.com/>) | 每月最多 5,000 条基础追踪 | 开发者方案限一个席位，超量可能按用量收费。只提交已脱敏的调试数据。 | 见活动页 | [2026-12-18](<https://www.langchain.com/pricing>) |
+| [Hugging Face Spaces](<https://huggingface.co/new-space>) | 免费托管静态 AI 演示 | 创建时选 Static，用于网页演示。运行 Gradio、Docker 或模型推理另有要求。 | 见活动页 | [2026-12-18](<https://huggingface.co/docs/hub/spaces-overview>) |
+| [Google Cloud](<https://cloud.google.com/free>) | 新客户 300 美元试用金 | 在支持地区申请，可能需验证付款方式。请检查可用服务和试用期限，升级后按用量付费。 | 见活动页 | [2026-12-18](<https://cloud.google.com/free>) |
+| [Azure for Students](<https://azure.microsoft.com/en-us/free/students/>) | 学生 100 美元云额度 | 用学校邮箱验证资格，无需信用卡。保持学生身份可按年重新验证，模型可用性依地区和配额而定。 | 见活动页 | [2026-12-18](<https://azure.microsoft.com/en-us/free/students/>) |
+| [Google Cloud AI Startups](<https://cloud.google.com/startup/ai>) | 最高 35 万美元云抵扣额度 | 面向符合融资与历史用量条件的 AI 初创公司，分阶段审核与抵扣。上限不代表实际获批金额。 | 见活动页 | [2026-12-18](<https://cloud.google.com/startup/ai>) |
+| [Microsoft for Startups](<https://www.microsoft.com/en-us/startups>) | 最高 15 万美元 Azure 资助 | 企业申请后按资格和用量逐步解锁。不是个人免费会员，需核对到期后计费。 | 见活动页 | [2026-12-18](<https://www.microsoft.com/en-us/startups>) |
+| [Deepgram](<https://console.deepgram.com/>) | 200 美元语音 API 体验金 | 注册按量付费方案可获得初始额度，无需绑卡。用完后继续使用按价目表计费。 | 见活动页 | [2026-12-18](<https://deepgram.com/pricing>) |
+| [Speechmatics](<https://portal.speechmatics.com/>) | 100 美元语音服务体验金 | 通过官方控制台注册使用。语种、模型和数据授权设置可能影响价格。 | 见活动页 | [2026-12-18](<https://www.speechmatics.com/pricing>) |
+| [HeyGen Free](<https://www.heygen.com/pricing>) | 每月生成 3 条带水印视频 | 每条最长 1 分钟，去水印及高级功能按付费方案提供。 | 见活动页 | [2026-12-18](<https://www.heygen.com/pricing>) |
+| [Figma Starter](<https://www.figma.com/pricing/>) | 每日 150 个 AI 积分，每月上限 500 | Starter 免费版，受工作区 AI 设置影响。每日额度不能突破月上限。 | 见活动页 | [2026-12-18](<https://www.figma.com/pricing/>) |
+| [Grammarly Free](<https://www.grammarly.com/plans>) | 100 次 AI 文本生成提示 | 选择 Free 并登录使用，在账号中核对剩余次数和重置时间。 | 见活动页 | [2026-12-18](<https://www.grammarly.com/plans>) |
+| [Runway Free](<https://runwayml.com/pricing>) | 一次性 125 个创作积分 | 仅发放一次，不按月补充。不同视频生成模型和时长消耗不同。 | 见活动页 | [2026-12-18](<https://runwayml.com/pricing>) |
+| [Figma Education](<https://www.figma.com/education/>) | 学生及教师免费使用专业设计功能 | 学校、学生或教师须按教育类别验证。AI 权限和积分另查教育方案。 | 见活动页 | [2026-12-18](<https://www.figma.com/education/>) |
+| [Adobe Firefly Free](<https://firefly.adobe.com/>) | 每日有限次数的图片及视频生成 | 登录 Adobe 账号选择免费方案，次数和可用模型有限，高级功能可能收费。 | 见活动页 | [2026-12-18](<https://www.adobe.com/products/firefly/plans.html>) |
+| [AWS Free Tier](<https://aws.amazon.com/free/>) | 新账号 100 美元，完成任务最高再得 100 美元 | 限符合条件的新客户。免费方案最长六个月，额度提前用完会停止。按服务核对模型可用性。 | 见活动页 | [2026-12-18](<https://aws.amazon.com/free/>) |
+| [Claude 非营利组织计划](<https://claude.com/solutions/nonprofits>) | Claude Team 公益机构折扣 | 机构须核验非营利资格。2 至 150 席可在线办理，大型机构需联系团队。仍为付费服务。 | 见活动页 | [2026-12-18](<https://www.anthropic.com/nonprofits>) |
+| [Canva Nonprofits](<https://www.canva.com/canva-for-nonprofits/>) | 合资格组织免费使用专业设计工具 | 限审核通过的注册非营利组织。请单独核对 AI 工具可用范围及次数。 | 见活动页 | [2026-12-18](<https://www.canva.com/canva-for-nonprofits/>) |
+| [JetBrains AI Pro](<https://www.jetbrains.com/ai-ides/>) | 一个月 AI Pro 试用 | 通过支持的 IDE 检查账户试用资格。启用前核实后续付费条件和额度。 | 见活动页 | [2026-12-18](<https://www.jetbrains.com/ai-ides/>) |
+| [Devin Free](<https://devin.ai/pricing>) | 代码智能体轻量额度及 Tab 补全 | 选择 Free，模型选择和智能体额度受限，行内编辑与 Tab 补全另计。 | 见活动页 | [2026-12-18](<https://devin.ai/pricing>) |
+| [Synthesia Basic](<https://www.synthesia.io/pricing>) | 每月 500 个视频制作积分 | 选择 Basic，制作和配音共享套餐限制。部分促销视频权益可能提前结束。 | 见活动页 | [2026-12-18](<https://www.synthesia.io/pricing>) |
 
 这份清单由维护者更新。免费模型的实时价格请到 [OpenRouter](https://openrouter.ai/collections/free-models) 核对。欢迎提交新的官方活动。

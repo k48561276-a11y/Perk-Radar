@@ -1,6 +1,8 @@
 # Perk Radar · AI 福利雷达
 
-**哪些 AI 模型可以免费用？哪些试用需要学生认证或会自动续费？** 在一个中英文看板里筛选免费模型、订阅折扣、API 额度和任务奖励，查看领取条件，再去官方页面操作。
+**查 AI 福利，先看领取条件。** 这里可以查 ChatGPT、Gemini、Claude 和 GitHub Copilot 的免费方案、学生优惠、API 额度及订阅折扣。点开条目即可查看资格、续费规则和官方链接。
+
+Perk Radar — An open-source AI benefits tracker for free AI models, API credits, student offers, subscription discounts and expiration alerts.
 
 **[打开在线演示](https://perk-radar.k48561276.chatgpt.site)** · [直接看福利清单](docs/offers.md) · [下载离线体验包](https://github.com/k48561276-a11y/Perk-Radar/raw/refs/heads/main/docs/Perk-Radar.zip) · [版本发布](https://github.com/k48561276-a11y/Perk-Radar/releases) · [English guide](docs/english.md) · [开启每小时监控](#quick-start)
 
@@ -18,6 +20,12 @@
 | 看 AI 编程工具优惠 | [Qoder 国际版首月优惠](https://docs.qoder.com/zh/events/december-first-purchase) · 限首次付费，结算前核对续费价格 |
 
 **邀请你试用一分钟**　搜一次 Cloudflare，收藏一条福利，在「已收藏」里找回它。欢迎[在试用帖里说说哪一步最难用](https://github.com/k48561276-a11y/Perk-Radar/issues/1)或[报告福利变更](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=offer.yml)。如果它帮到了你，可以点右上角 **Star** 收藏项目，或把[扫码分享卡](docs/share.png)发给需要的朋友。
+
+## 提醒与隐私
+
+v1.0.1 会比较福利内容、领取条件、官方链接和截止时间。只修改核对日期时保持安静。升级无需清空 `.state`，旧版未保存条款，首次运行会为已知条目建立基线。新条目及独立的 48 小时截止提醒仍会发出。
+
+在线演示只记录[每日汇总](https://perk-radar.k48561276.chatgpt.site/stats.json)。浏览器按标签页会话记录一次访问，首次试用互动通过本地时间戳在 14 天内去重。清理浏览器数据或更换设备会影响结果，这些计数不能证明实际人数。计数器不保存 IP、搜索词、收藏或用户标识，尊重浏览器 DNT 与 GPC 设置。离线版和本地服务不发送统计。
 
 ## Quick start
 
