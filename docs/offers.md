@@ -81,5 +81,11 @@
 | [秒悟 Meoo 个人订阅](<https://meoo.com/pricing?tab=subscription>) | 首月 Lite 25 元、Pro 39 元、Max 125 元 | 新用户首购连续包月。常规月价分别为 29、59、179 元。付款前确认首月价格和自动续费条款。 | 见活动页 | [2026-12-18](<https://docs.meoo.com/pricing>) |
 | [秒悟 Meoo 夜间优惠](<https://meoo.com/>) | 北京时间 22:00 至次日 08:00 指定千问模型 2 至 4 折 | 仅限 Lite、Pro、Max 订阅用户在网页对话构建中使用。Qwen-3.7-Max 计 2 折，其余指定型号计 4 折，按发起时间自动扣分。免费版、CLI 和 AI 服务不参与。 | 见活动页 | [2026-12-18](<https://docs.meoo.com/night-plan>) |
 | [Synthesia Basic](<https://www.synthesia.io/pricing>) | 每月 500 个视频制作积分 | 选择 Basic，制作和配音共享套餐限制。部分促销视频权益可能提前结束。 | 见活动页 | [2026-12-18](<https://www.synthesia.io/pricing>) |
+| [CodeRouter 新用户试用](<https://www.coderouter.io/login>) | 免绑卡试用 7 天，含 1 美元额度 | 每个邮箱一次。可选绑卡后总额度提高至 5 美元，每张卡限一次。仅限智能路由支持的试用模型，不含 Claude Opus 和仅可手动指定的模型。 | 见活动页 | [2026-12-19](<https://www.coderouter.io/pricing>) |
+| [CodeRouter · TokenWatt 千问](<https://www.coderouter.io/models>) | 5 个指定模型合计每天免费 100 次 | 需手动指定 tokenwatt-qwen3.8-27b 等模型。每账号限单并发，北京时间每天 08:00 重置。试用用户也可用。Direct 预付模式超额或活动结束后按标价扣款。 | 2027-01-06 08:00 | [2026-12-19](<https://www.coderouter.io/docs/integrations>) |
+| [GitHub Copilot Fusion](<https://docs.github.com/en/copilot/concepts/models/copilot-fusion>) | 付费套餐使用 Fusion 的模型费用七折 | 在模型选择器中选择 Copilot Fusion。仅适用于付费 Copilot 套餐的模型用量，订阅月费不打折。官网标明截止日，未注明时区。 | 2026-12-31 | [2026-12-19](<https://docs.github.com/en/copilot/concepts/models/copilot-fusion>) |
+| [GitHub Copilot 自动代码评审](<https://github.com/settings/copilot>) | 符合条件的 Adaptive 自动评审用量七折 | 按实际付费方资格自动减免。仅适用于 Adaptive 自动评审，手动请求不适用。美西时间 12 月 31 日结束后设置仍保留，后续评审按原价计费。 | 2027-01-01 16:00 | [2026-12-19](<https://docs.github.com/en/site-policy/promotional-discount-terms/copilot-code-review-holiday-promotion-2026>) |
+| [ElevenLabs Starter 首月优惠](<https://elevenlabs.io/pricing>) | 月付首月 1 美元，之后每月 6 美元 | 选择 Starter 月付并核实首月价格。官网标明 12 月 29 日结束，未注明时区。实际资格和税费以结算页为准。 | 2026-12-29 | [2026-12-19](<https://elevenlabs.io/pricing>) |
+| [Synthesia Starter 节日优惠](<https://www.synthesia.io/pricing>) | 月付首月 9 美元，之后每月 19 美元 | 仅限新客户或免费版升级，须在截止前完成付款。仅首个账期优惠，之后按原价续费。美元月付示例，地区价格以结算页为准。 | 2026-12-21 18:00 | [2026-12-19](<https://www.synthesia.io/pricing>) |
 
 这份清单由维护者更新。免费模型的实时价格请到 [OpenRouter](https://openrouter.ai/collections/free-models)、[Kilo](https://kilo.ai/docs/getting-started/using-kilo-for-free) 和 [Vercel](https://vercel.com/ai-gateway/models) 核对。欢迎提交新的官方活动。

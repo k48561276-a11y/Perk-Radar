@@ -12,6 +12,8 @@ Can you find Cloudflare, bookmark it and find it again in **Saved**? [Tell us ho
 
 The tracker compares each offer with its previous terms. Date-only reviews stay silent. If an update and the first reminder for the final 48 hours fall in the same scan, one notification covers both. Different offers sharing a URL still alert separately. Keep your local state on upgrade.
 
+Deadlines use Beijing time (UTC+8). A date without a time runs through the day. A timed promotion disappears at its cutoff. For example, 10:00 GMT appears as 18:00 in the guide and the dashboard.
+
 GitHub Pages, the offline archive and the local server send no trial counts. The [alternate demo](https://perk-radar.k48561276.chatgpt.site) uses [daily aggregates](https://perk-radar.k48561276.chatgpt.site/stats.json) for visible tab sessions and trial interactions. A local timestamp limits interaction counting to once in 14 days per browser. Clearing storage or switching devices changes these estimates. The counter keeps no IP addresses, user IDs, bookmarks or search text. It honors Do Not Track and Global Privacy Control.
 
 ## Run the hourly tracker

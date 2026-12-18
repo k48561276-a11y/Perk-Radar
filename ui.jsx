@@ -11,7 +11,7 @@ import {
   X,
   ChevronDown,
 } from 'lucide-react'
-import { visible, soon } from './catalog.mjs'
+import { deadlineLabel, visible, soon } from './catalog.mjs'
 import { resolveDialog } from './offer-dialog.mjs'
 import { readPreference } from './preferences.mjs'
 import { countUsage } from './site/metrics.mjs'
@@ -229,7 +229,7 @@ function Offers({ items, en, show, now }) {
                       month: 'short',
                       day: 'numeric',
                       timeZone: 'Asia/Shanghai',
-                    })
+                    }) + deadlineLabel(x.expires).slice(10)
                   : en
                     ? 'Unspecified'
                     : '未公布'}
@@ -420,7 +420,7 @@ function App() {
             {dialog.expires && (
               <p>
                 {en ? 'Deadline (UTC+8) ' : '截止（北京时间）'}
-                {dialog.expires.slice(0, 10)}
+                {deadlineLabel(dialog.expires)}
               </p>
             )}
             <p>

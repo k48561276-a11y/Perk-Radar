@@ -1,5 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises'
-import { offers, visible } from '../catalog.mjs'
+import { deadlineLabel, offers, visible } from '../catalog.mjs'
 
 const escape = (value) => value.replaceAll('|', '&#124;').replaceAll('\n', ' ')
 const link = (label, url) => '[' + escape(label) + '](<' + url + '>)'
@@ -27,7 +27,7 @@ const guides = [
 
 for (const [lang, guide] of guides.entries()) {
   const rows = current.map((item) => {
-    const deadline = item.expires ? item.expires.slice(0, 10) : guide.unknown
+    const deadline = item.expires ? deadlineLabel(item.expires) : guide.unknown
     return '| ' + [
       link(item.name[lang], item.url),
       escape(item.benefit[lang]),

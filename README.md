@@ -54,7 +54,7 @@ Run the commands above, then open the local dashboard. The server binds to loopb
 
 ## 如何判断信息是否有用
 
-- **福利看板**展示[逐项核对的活动](catalog.mjs)和从 OpenRouter、Kilo Gateway、Vercel AI Gateway 获取的免费模型入口。点击一行查看来源和核对日期。截止日期按北京时间显示，未标明精确时间的日期按当日结束处理。免费试用可能自动续费，API 超额可能计费。
+- **福利看板**展示[逐项核对的活动](catalog.mjs)和从 OpenRouter、Kilo Gateway、Vercel AI Gateway 获取的免费模型入口。点击一行查看来源和核对日期。截止时间按北京时间显示。只公布日期的活动按当日结束处理。公布了具体时间的活动会在对应时刻下架，例如 10:00 GMT 截止的活动在北京时间 18:00 下架。免费试用可能自动续费，API 超额可能计费。
 - **即将到期**列出未来七天内到期的活动，进入最后 48 小时会产生一次提醒。**已收藏**保存在当前浏览器，切换设备不会同步。
 - **监控来源**显示抓取结果与新增待核实公告。订阅源有 OpenAI、Google Gemini、GitHub Changelog、Vercel、Anthropic、Qoder 和千问办公。按公告标题筛选，可能漏报或误报。只保留最近 14 天最多 60 条新线索。历史公告不当作新福利。
 - **分类与评分**使用 [OpenRouter Decisions 独立目录](https://openrouter.ai/api/v1/models?output_modalities=decisions)。搜索 `Decisions API` 可找到这些返回判断结果的模型。[接口说明](https://openrouter.ai/blog/decisions-api-v1/)列出了适用场景。Vercel 的评估模型也会标明用途。
