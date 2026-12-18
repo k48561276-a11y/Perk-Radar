@@ -28,7 +28,7 @@ Open [the dashboard](http://127.0.0.1:4173/) and select **EN**. Keep the process
 ## What gets tracked?
 
 - Reviewed offers link to the provider. Check regional availability, verification, overage and renewal terms before claiming. This tool does not register accounts or redeem benefits.
-- Free model entries use the OpenRouter catalog. We check text prices and listed request fees. Rate limits, provider availability and optional add-ons may change.
+- Free model entries come from OpenRouter and Kilo Gateway. Both require zero text input, output and listed request fees. Use the exact free model ID shown in the details. Kilo also lists Auto Free, a router. Avoid sensitive prompts. A failed provider is hidden until its next successful scan. Rate limits, provider availability and optional add-ons may change.
 - News feeds include OpenAI, Google Gemini, Anthropic, GitHub Changelog, Vercel, Qoder and Qwen Work. Headline matches appear as leads under **Sources** after the first successful scan. They may be false positives.
 - The dashboard hides expired offers. Times use UTC+8 for deadlines. **Next 7 days** sorts by expiry. Bookmarks stay in your browser.
 

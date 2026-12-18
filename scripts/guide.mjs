@@ -12,7 +12,7 @@ const guides = [
     nav: '[English](offers-en.md) · [下载免安装看板](Perk-Radar.zip) · [开启每小时监控](../README.md#quick-start) · [反馈失效信息](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=offer.yml)',
     header: '| 官方入口 | 可用权益 | 资格和费用 | 截止日期 | 核对日期 |',
     unknown: '见活动页',
-    footer: '这份清单由维护者更新。免费模型的实时价格请到 [OpenRouter](https://openrouter.ai/collections/free-models) 核对。欢迎提交新的官方活动。',
+    footer: '这份清单由维护者更新。免费模型的实时价格请到 [OpenRouter](https://openrouter.ai/collections/free-models) 和 [Kilo](https://kilo.ai/docs/getting-started/using-kilo-for-free) 核对。欢迎提交新的官方活动。',
   },
   {
     file: 'offers-en.md',
@@ -21,7 +21,7 @@ const guides = [
     nav: '[中文](offers.md) · [Download the offline demo](Perk-Radar.zip) · [Run hourly checks](english.md#run-the-hourly-tracker) · [Report a change](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=offer.yml)',
     header: '| Provider | Offer | Eligibility and costs | Deadline | Reviewed |',
     unknown: 'Check terms',
-    footer: 'This list is maintained by hand. Check [OpenRouter](https://openrouter.ai/collections/free-models) for current free models. [Tell us what was hard to find](https://github.com/k48561276-a11y/Perk-Radar/issues/1).',
+    footer: 'This list is maintained by hand. Check [OpenRouter](https://openrouter.ai/collections/free-models) and [Kilo](https://kilo.ai/docs/getting-started/using-kilo-for-free) for current free models. [Tell us what was hard to find](https://github.com/k48561276-a11y/Perk-Radar/issues/1).',
   },
 ]
 

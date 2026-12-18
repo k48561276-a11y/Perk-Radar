@@ -9,6 +9,7 @@ export const feeds = [
   ['Anthropic', 'https://www.anthropic.com/news', 'news'],
   ['Qoder', 'https://docs.qoder.com/llms.txt', 'docs'],
   ['Qwen Work', 'https://docs.qwenwork.cn/llms.txt', 'docs'],
+  ['Kilo Gateway', 'https://kilo.ai/api/gateway/models', 'models'],
 ].map(([name, url, kind]) => ({ name, url, kind }))
 
 const key =
@@ -34,26 +35,42 @@ function official(link, base) {
   }
 }
 
-export function freeModels(raw) {
+export function freeModels(raw, feed = feeds[0]) {
   const { data } = JSON.parse(raw)
   if (!Array.isArray(data) || !data.length) throw Error('No catalog')
-  const zero = (v) =>
-    (typeof v === 'number' || typeof v === 'string') && String(v).trim() !== '' && Number(v) === 0
+  const kilo = feed.name === 'Kilo Gateway'
+  // Do not round a tiny nonzero price string down to zero.
+  const zero = (v) => v === 0 || (typeof v === 'string' && /^0(?:\.0+)?(?:e[+-]?\d+)?$/i.test(v.trim()))
   const unique = new Map()
   for (const row of data) {
     const { id, name, pricing: p } = row || {}
-    if (typeof id !== 'string' || id.length > 300 || !/^[\w.-]+(?:\/[\w.-]+)*:free$/.test(id)) continue
+    if (typeof id !== 'string' || id.length > 300) continue
+    const standard = /^[\w.-]+(?:\/[\w.-]+)*:free$/.test(id)
+    const alternate = kilo && (id === 'kilo-auto/free' || /^[\w.-]+\/[\w.-]+-free$/.test(id))
+    if (!standard && !alternate) continue
     if (id.includes('..') || !zero(p?.prompt) || !zero(p?.completion)) continue
     if (p.request != null && !zero(p.request)) continue
     if (!unique.has(id)) unique.set(id, { id, name: typeof name === 'string' ? strip(name) : id })
   }
   const result = [...unique.values()]
   if (!result.length) throw Error('No free variants found')
+  if (kilo) return result.map(({ name, id }) => ({
+    id: 'kilo:' + id,
+    name: ['Kilo · ' + (name || id), 'Kilo · ' + (name || id)],
+    url: 'https://kilo.ai/docs/getting-started/using-kilo-for-free',
+    source: feed.url,
+    type: 'free',
+    benefit: ['免费文本调用 · 请核对型号', 'Free text usage · verify model ID'],
+    rule: [
+      '在 Kilo Gateway 中选择 ' + id + '，确认显示免费。可能限速，附加功能可能收费。请勿发送敏感内容。',
+      'Select ' + id + ' in Kilo Gateway and verify the free label. Limits and add-on charges may apply. Avoid sensitive data.',
+    ],
+  }))
   return result.map(({ name, id }) => ({
     id: 'model:' + id,
     name: [name || id, name || id],
     url: 'https://openrouter.ai/' + id,
-    source: feeds[0].url,
+    source: feed.url,
     type: 'free',
     benefit: ['免费模型 · 按平台限速', 'Free model · rate limits apply'],
     rule: [
@@ -113,7 +130,7 @@ async function download(url) {
 export async function readSource(feed, previous, load = download) {
   try {
     const raw = await load(feed.url)
-    const items = feed.kind === 'models' ? freeModels(raw) : headlines(feed, raw)
+    const items = feed.kind === 'models' ? freeModels(raw, feed) : headlines(feed, raw)
     return { ...feed, items, lastOK: new Date().toISOString(), ok: true }
   } catch (error) {
     return {

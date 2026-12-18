@@ -85,7 +85,7 @@ export function update(prev, feeds, offers, now = Date.now()) {
 }
 
 export function snapshot(state, offers) {
-  const models = state.feeds.find((x) => x.kind === 'models' && x.ok)?.items || []
+  const models = state.feeds.flatMap((x) => x.kind === 'models' && x.ok ? x.items : [])
   return {
     at: state.at,
     items: [...offers, ...models],

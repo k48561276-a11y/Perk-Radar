@@ -14,7 +14,7 @@ Perk Radar — An open-source AI benefits tracker for free AI models, API credit
 
 | 你想做什么 | 从哪里开始 |
 | --- | --- |
-| 直接查找免费大模型 | [OpenRouter 免费模型目录](https://openrouter.ai/collections/free-models) · 注意 `:free` 后缀及每日限额 |
+| 直接查找免费大模型 | [OpenRouter 免费模型目录](https://openrouter.ai/collections/free-models) · [Kilo 免费版选择说明](https://kilo.ai/docs/getting-started/using-kilo-for-free) |
 | 领取每日推理额度 | [Cloudflare Workers AI](https://dash.cloudflare.com/?to=/:account/ai/workers-ai) · [免费额度及计费规则](https://developers.cloudflare.com/workers-ai/platform/pricing/) |
 | 查开源维护者福利 | [Codex for Open Source](https://openai.com/form/codex-for-oss/) · 需要审核 |
 | 看 AI 编程工具优惠 | [Qoder 国际版首月优惠](https://docs.qoder.com/zh/events/december-first-purchase) · 限首次付费，结算前核对续费价格 |
@@ -52,10 +52,10 @@ Run the commands above, then open the local dashboard. The server binds to loopb
 
 ## 如何判断信息是否有用
 
-- **福利看板**展示 [逐项核对的活动](catalog.mjs) 和从 OpenRouter 获取的免费模型。点击一行查看来源和核对日期。所有截止日期按北京时间显示，未标明精确时间的日期按当日结束处理。免费试用可能自动续费，API 超额可能计费。
+- **福利看板**展示 [逐项核对的活动](catalog.mjs) 和从 OpenRouter、Kilo Gateway 获取的免费模型。点击一行查看来源和核对日期。所有截止日期按北京时间显示，未标明精确时间的日期按当日结束处理。免费试用可能自动续费，API 超额可能计费。
 - **即将到期**列出未来七天内到期的活动，进入最后 48 小时会产生一次提醒。**已收藏**保存在当前浏览器，切换设备不会同步。
 - **监控来源**显示抓取结果与新增待核实公告。订阅源有 OpenAI、Google Gemini、GitHub Changelog、Vercel、Anthropic、Qoder 和千问办公。按公告标题筛选，可能漏报或误报。只保留最近 14 天最多 60 条新线索。历史公告不当作新福利。
-- OpenRouter 只展示模型 ID 以 `:free` 结尾、文本输入输出和已列出的请求价格为零的条目。限速、可用性和附加费用以平台为准。若一个模型从免费目录消失，随后又出现，会收到一次重新上架提醒。检查失败时隐藏相关条目，恢复后与上次成功读取的目录比较。
+- OpenRouter 只展示 `:free` 版本。Kilo Gateway 还识别 `-free` 版本和自动路由 `kilo-auto/free`。两者均核对文本输入、输出和已列出的单次请求价格为零。请选择条目中注明的完整型号，部分免费服务可能记录请求，勿提交敏感信息。不同平台的同名模型分开显示。限速、可用性和附加费用以平台为准。若一个模型从免费目录消失，随后又出现，会收到一次重新上架提醒。检查失败时隐藏相关条目，恢复后与上次成功读取的目录比较。
 - 程序不会自动核实个人资格、库存或所有活动页面。部分套餐只对特定地区、学生或新账号开放。不能保证覆盖所有厂商。发现过期请[提交问题](https://github.com/k48561276-a11y/Perk-Radar/issues/new)并附官方链接。
 
 ## Notifications

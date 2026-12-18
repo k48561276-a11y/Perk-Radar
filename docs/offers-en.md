@@ -62,4 +62,4 @@ Select a provider to open its official page or a review date to check the source
 | [Devin Free](<https://devin.ai/pricing>) | Light agent quota and Tab completions | Select Free. Agent usage and models are limited. Inline edits and Tab completions have separate allowances. | Check terms | [2026-12-18](<https://devin.ai/pricing>) |
 | [Synthesia Basic](<https://www.synthesia.io/pricing>) | 500 video credits per month | Choose Basic. Check production and dubbing allowances. Promotional video benefits can change. | Check terms | [2026-12-18](<https://www.synthesia.io/pricing>) |
 
-This list is maintained by hand. Check [OpenRouter](https://openrouter.ai/collections/free-models) for current free models. [Tell us what was hard to find](https://github.com/k48561276-a11y/Perk-Radar/issues/1).
+This list is maintained by hand. Check [OpenRouter](https://openrouter.ai/collections/free-models) and [Kilo](https://kilo.ai/docs/getting-started/using-kilo-for-free) for current free models. [Tell us what was hard to find](https://github.com/k48561276-a11y/Perk-Radar/issues/1).

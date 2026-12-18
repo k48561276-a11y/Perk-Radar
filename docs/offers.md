@@ -62,4 +62,4 @@
 | [Devin Free](<https://devin.ai/pricing>) | 代码智能体轻量额度及 Tab 补全 | 选择 Free，模型选择和智能体额度受限，行内编辑与 Tab 补全另计。 | 见活动页 | [2026-12-18](<https://devin.ai/pricing>) |
 | [Synthesia Basic](<https://www.synthesia.io/pricing>) | 每月 500 个视频制作积分 | 选择 Basic，制作和配音共享套餐限制。部分促销视频权益可能提前结束。 | 见活动页 | [2026-12-18](<https://www.synthesia.io/pricing>) |
 
-这份清单由维护者更新。免费模型的实时价格请到 [OpenRouter](https://openrouter.ai/collections/free-models) 核对。欢迎提交新的官方活动。
+这份清单由维护者更新。免费模型的实时价格请到 [OpenRouter](https://openrouter.ai/collections/free-models) 和 [Kilo](https://kilo.ai/docs/getting-started/using-kilo-for-free) 核对。欢迎提交新的官方活动。
