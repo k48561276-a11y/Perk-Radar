@@ -151,6 +151,7 @@ function Offers({ items, en, show, now }) {
     [kind, filter] = useState('all'),
     [query, search] = useState('')
   const [saved, save] = useSaved('saved')
+  const searchInput = useRef(null)
   const featured = items[0]?.id === 'qwen' && tab === 0 && kind === 'all' && !query
   const rows = items.filter(
     (x) =>
@@ -188,6 +189,7 @@ function Offers({ items, en, show, now }) {
           <label>
             <Search size={19} />
             <input
+              ref={searchInput}
               aria-label={prompt}
               type="search"
               placeholder={prompt}
@@ -196,6 +198,15 @@ function Offers({ items, en, show, now }) {
             />
           </label>
         </div>
+        {(query || kind !== 'all') && (
+          <button type="button" className="claim" onClick={() => {
+            search('')
+            filter('all')
+            searchInput.current?.focus()
+          }}>
+            {en ? 'Clear filters' : '清除筛选'}
+          </button>
+        )}
       </div>
       <div className="list">
         <div className="row head">
