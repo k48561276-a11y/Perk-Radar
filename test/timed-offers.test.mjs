@@ -29,3 +29,25 @@ test('timed offers preserve the UTC day reset and the end of US Pacific billing'
   assert.equal(Date.parse(deadlines.get('copilot-adaptive')), Date.parse('2027-01-01T00:00:00-08:00'))
   assert.equal(deadlines.get('coderouter-trial'), null)
 })
+
+test('winter offers close at the stated local time across the new year', () => {
+  const dates = [
+    ['tokenplan-dec', '2026-12-31T12:00:00+08:00', '2026-12-31 12:00'],
+    ['skydive-holiday', '2027-01-02T10:00:00-08:00', '2027-01-03 02:00'],
+    ['vercel-holiday', '2027-01-03T23:59:00-08:00', '2027-01-04 15:59'],
+  ]
+  for (const [id, cutoff, display] of dates) {
+    const item = catalog.offers.find(x => x.id === id)
+    const end = Date.parse(cutoff)
+    assert.equal(catalog.deadlineLabel(item.expires), display, id)
+    assert.deepEqual(catalog.visible([item], end - 1), [item], id)
+    assert.deepEqual(catalog.visible([item], end), [], id)
+  }
+})
+
+test('the end of a daily challenge does not expire separate sign-up rewards', () => {
+  const rewards = catalog.offers.filter(x => x.id.startsWith('raccoon-'))
+  const after = Date.parse('2027-01-11T00:00:00+08:00')
+  assert.equal(catalog.visible(rewards, after - 2000).length, 2)
+  assert.deepEqual(catalog.visible(rewards, after).map(x => x.id), ['raccoon-new'])
+})
