@@ -36,7 +36,7 @@ Open [the dashboard](http://127.0.0.1:4173/) and select **EN**. Keep the process
 - Search for `Decisions API` to find classification and scoring models from the [OpenRouter Decisions catalog](https://openrouter.ai/api/v1/models?output_modalities=decisions). These models use the [Decisions API](https://openrouter.ai/blog/decisions-api-v1/) and return structured judgments. For chat, check the supported outputs on the model page.
 - The first successful scan of a new source sets a baseline. A failed provider is hidden until the next successful scan. A listing that disappears and later returns will trigger a new alert.
 - News feeds include OpenAI, Google Gemini, Anthropic, GitHub Changelog, Vercel, Qoder and Qwen Work. Headline matches appear as leads under **Sources** after the first successful scan. They may be false positives.
-- The dashboard hides expired offers. Times use UTC+8 for deadlines. **Next 7 days** sorts by expiry. Bookmarks stay in your browser.
+- The dashboard hides expired offers. Times use UTC+8 for deadlines. **Next 7 days** sorts by expiry. Bookmarks and language sync across tabs on the same site in one browser. With storage blocked, changes last only on the current page. Nothing syncs across devices.
 
 ## Notifications and privacy
 

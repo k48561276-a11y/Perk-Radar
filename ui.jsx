@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 import { deadlineLabel, visible, soon } from './catalog.mjs'
 import { resolveDialog } from './offer-dialog.mjs'
-import { readPreference } from './preferences.mjs'
+import { readPreference, watchPreference, changeBookmark } from './preferences.mjs'
 import { countUsage } from './site/metrics.mjs'
 
 const repo = 'https://github.com/k48561276-a11y/Perk-Radar'
@@ -33,12 +33,24 @@ const seed = JSON.parse(document.getElementById('seed').textContent)
 const live = !__PUBLIC_DEMO__ && location.protocol.startsWith('http')
 function useSaved(key) {
   const [value, set] = useState(() => readPreference(key))
-  useEffect(() => {
+  const localOnly = useRef(false)
+  useEffect(() => watchPreference(key, (next) => {
+    localOnly.current = false
+    set(next)
+  }), [key])
+  function persist(next) {
+    set(next)
     try {
-      localStorage.setItem('perks.v1.' + key, JSON.stringify(value))
-    } catch {}
-  }, [key, value])
-  return [value, set]
+      localStorage.setItem('perks.v1.' + key, JSON.stringify(next))
+      localOnly.current = false
+    } catch {
+      localOnly.current = true
+    }
+  }
+  if (key === 'saved') {
+    return [value, (id, add) => persist(changeBookmark(id, add, value, localOnly.current ? null : undefined))]
+  }
+  return [value, persist]
 }
 function External({ href, children, ...props }) {
   return (
@@ -137,9 +149,7 @@ function Banner({ item, en, saved, save }) {
         className="bookmark featured"
         aria-label={(en ? 'Save ' : '收藏 ') + item.name[en]}
         aria-pressed={saved.includes(item.id)}
-        onClick={() =>
-          save(saved.includes(item.id) ? saved.filter((id) => id !== item.id) : [...saved, item.id])
-        }
+        onClick={() => save(item.id, !saved.includes(item.id))}
       >
         <Bookmark size={20} fill={saved.includes(item.id) ? 'currentColor' : 'none'} />
       </button>
@@ -255,7 +265,7 @@ function Offers({ items, en, show, now }) {
                   className="bookmark"
                   aria-label={(en ? 'Save ' : '收藏 ') + label}
                   aria-pressed={marked}
-                  onClick={() => save(marked ? saved.filter((id) => id !== x.id) : [...saved, x.id])}
+                  onClick={() => save(x.id, !marked)}
                 >
                   <Bookmark size={22} fill={marked ? 'currentColor' : 'none'} />
                 </button>
