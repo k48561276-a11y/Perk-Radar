@@ -36,6 +36,24 @@ test('expiry at the boundary and 48 hour reminder', () => {
   assert.equal(state.notices.length, 1)
   assert.equal(update(state, [], [item], now + 1).notices.length, 0)
 })
+test('default expiry window includes exactly seven days regardless of timezone', () => {
+  const boundary = { expires: '2026-12-25T16:00:00.000Z' }
+  const offset = { expires: '2026-12-26T00:00:00.000+08:00' }
+  const outside = { expires: '2026-12-25T16:00:00.001Z' }
+
+  assert.equal(Date.parse(offset.expires), Date.parse(boundary.expires))
+  assert.equal(soon(boundary, now), true)
+  assert.equal(soon(offset, now), true)
+  assert.equal(soon(outside, now), false)
+})
+test('offers without deadlines stay visible and expired offers do not', () => {
+  const open = { expires: null }
+  const expired = { expires: new Date(now).toISOString() }
+
+  assert.deepEqual(visible([open, expired], now), [open])
+  assert.equal(soon(open, now), false)
+  assert.equal(soon(expired, now), false)
+})
 test('RSS skips off-site, unsafe URLs and non-offer titles', () => {
   assert.equal(gift[0].url, 'https://example.com/gift')
   for (const target of [
