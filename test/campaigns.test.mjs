@@ -12,6 +12,9 @@ test('campaign windows use the source time zone, including cross-day expiry', ()
     ['trae-invite', '2026-11-12T16:00Z', '2026-12-22T13:00Z', '2026-12-22 21:00'],
     ['pixai-christmas', '2026-12-18T03:00Z', '2026-12-31T14:59Z', '2026-12-31 22:59'],
     ['claude-duet-dec', null, '2027-01-09T07:59Z', '2027-01-09 15:59'],
+    ['moss-live', null, '2026-12-21T07:00Z', '2026-12-21 15:00'],
+    ['openart-holiday', '2026-12-17T18:00Z', '2027-01-01T07:59Z', '2027-01-01 15:59'],
+    ['xfyun-first', '2026-11-16T16:00Z', '2026-12-31T15:59Z', '2026-12-31 23:59'],
   ]) {
     const x = find(id)
     assert.ok(x, id)
@@ -29,6 +32,24 @@ test('campaign windows use the source time zone, including cross-day expiry', ()
     assert.deepEqual(visible([x], cutoff), [])
     assert.deepEqual(rank([x], 'all', cutoff), [])
   }
+})
+
+test('free credits stay visible after an annual sale without inheriting its renewal terms', () => {
+  const credits = find('openart-free')
+  const sale = find('openart-holiday')
+  const client = find('autoclaw-new')
+  const api = find('moss-live')
+  const offer = find('xfyun-first')
+  assert.equal(terms(sale).renewal, 'auto')
+  assert.equal(terms(credits).renewal, null)
+  assert.equal(offer.type, 'paid')
+  const now = Date.parse('2026-12-20T05:00Z')
+  assert.deepEqual(rank([credits, sale, client, api, offer], 'api', now), [api])
+  const cut = Date.parse(sale.expires)
+  const both = [credits, sale]
+  assert.deepEqual(visible(both, cut), [credits])
+  assert.equal((feed({ items: both }, cut - 1).match(/<item>/g) || []).length, 2)
+  assert.equal((feed({ items: both }, cut).match(/<item>/g) || []).length, 1)
 })
 
 test('TRAE sign-in, invitation and model discounts remain distinct when sharing an entry URL', () => {

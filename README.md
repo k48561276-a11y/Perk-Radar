@@ -126,4 +126,6 @@ flowchart LR
 
 ## 贡献者与社区
 
-感谢 [shiwng](https://github.com/shiwng) 提交 [7 天边界测试](https://github.com/k48561276-a11y/Perk-Radar/pull/4)和[清空筛选按钮](https://github.com/k48561276-a11y/Perk-Radar/pull/5)。[完整贡献记录](https://github.com/k48561276-a11y/Perk-Radar/graphs/contributors) · [社区任务](COMMUNITY.md) · [路线图](ROADMAP.md) · [安全政策](SECURITY.md) · [行为准则](CODE_OF_CONDUCT.md)
+感谢 [shiwng](https://github.com/shiwng) 提交 [7 天边界测试](https://github.com/k48561276-a11y/Perk-Radar/pull/4)和[清空筛选按钮](https://github.com/k48561276-a11y/Perk-Radar/pull/5)。感谢 [ADAMAMZAR](https://github.com/ADAMAMZAR) 补充[洛杉矶夏令时切换测试](https://github.com/k48561276-a11y/Perk-Radar/pull/12)。
+
+[完整贡献记录](https://github.com/k48561276-a11y/Perk-Radar/graphs/contributors) · [社区任务](COMMUNITY.md) · [路线图](ROADMAP.md) · [安全政策](SECURITY.md) · [行为准则](CODE_OF_CONDUCT.md)
