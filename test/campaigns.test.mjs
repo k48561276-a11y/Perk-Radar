@@ -13,6 +13,8 @@ test('campaign windows use the source time zone, including cross-day expiry', ()
     ['pixai-christmas', '2026-12-18T03:00Z', '2026-12-31T14:59Z', '2026-12-31 22:59'],
     ['claude-duet-dec', null, '2027-01-09T07:59Z', '2027-01-09 15:59'],
     ['moss-live', null, '2026-12-21T07:00Z', '2026-12-21 15:00'],
+    ['storeel-creator', '2026-12-11T08:00Z', '2026-12-26T08:00Z', '2026-12-26 16:00'],
+    ['storeel-annual', '2026-12-11T08:00Z', '2026-12-26T08:00Z', '2026-12-26 16:00'],
     ['openart-holiday', '2026-12-17T18:00Z', '2027-01-01T07:59Z', '2027-01-01 15:59'],
     ['xfyun-first', '2026-11-16T16:00Z', '2026-12-31T15:59Z', '2026-12-31 23:59'],
   ]) {
@@ -31,6 +33,27 @@ test('campaign windows use the source time zone, including cross-day expiry', ()
     assert.deepEqual(visible([x], cutoff - 1), [x])
     assert.deepEqual(visible([x], cutoff), [])
     assert.deepEqual(rank([x], 'all', cutoff), [])
+  }
+})
+
+test('Gemini Agent limits the rollout to adult personal accounts in four markets', () => {
+  const agent = find('gemini-agent')
+  assert.ok(agent)
+  assert.equal(terms(agent).age, 'adult')
+  for (const market of ['US', 'CA', 'AU', 'KR']) assert.ok(matchesRegion(agent, market))
+  for (const market of ['CN', 'GB', 'unknown']) assert.ok(!matchesRegion(agent, market))
+})
+
+test('API access stays separate from paid invitations, public posting tasks and annual sales', () => {
+  const api = ['dtmaas-new', 'modelscope-daily', 'nim-prototype'].map(find)
+  const other = ['kimi-companion', 'storeel-creator', 'storeel-annual'].map(find)
+  assert.ok([...api, ...other].every(Boolean))
+  assert.deepEqual(other.map((x) => x.type), ['paid', 'task', 'paid'])
+  assert.equal(other[0].expires, null, 'the prize expiry is not an application deadline')
+  const during = Date.parse('2026-12-20T01:00Z')
+  for (const key of ['api', 'developer']) {
+    const results = rank([...api, ...other], key, during)
+    assert.deepEqual(new Set(results), new Set(api))
   }
 })
 

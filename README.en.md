@@ -7,6 +7,8 @@
 
 Compare a student plan, a developer credit and a paid trial without signing in. Each reviewed listing links to its provider. Search for Cloudflare, save the result, then open **Saved** to check the source and generate a QR card on your own device.
 
+Try [Gemini Agent](https://k48561276-a11y.github.io/Perk-Radar/en/offers/gemini-agent/) to see the rollout countries and age requirement. The region filter shows only listings that explicitly cover the selected market. Clear it to include offers with unspecified coverage.
+
 ![Search, save and share a listing](docs/walkthrough.gif)
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fk48561276-a11y%2FPerk-Radar) · [Docker and Pages](DEPLOY.md) · [Public data & adapters](API.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md)

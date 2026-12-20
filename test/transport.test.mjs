@@ -24,6 +24,51 @@ test('retry transient reads, cache validators and reuse 304 without announcing e
   assert.deepEqual(update(update({}, [a], []), [b], []).notices, [])
   assert.equal((await readSource(feed, null, async () => ({ cached: true }))).ok, false)
 })
+function interrupted() {
+  return new Response(new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode('incomplete body'))
+    },
+    pull(controller) {
+      controller.error(new Error('connection closed, private details'))
+    },
+  }))
+}
+
+test('a stream interrupted after headers retries with an empty buffer and the same attempt budget', async () => {
+  const responses = [new Response(null, { status: 503 }), interrupted(), new Response(xml)]
+  const waits = []
+  const page = await requestText(feed.url, null, {
+    request: async () => responses.shift(),
+    pause: async (ms) => waits.push(ms),
+  })
+  assert.equal(page.raw, xml)
+  assert.deepEqual(waits, [800, 1600])
+})
+
+test('exhausted stream retries retain the last good catalog and do not retry oversized bodies', async () => {
+  const before = await readSource(feed, null, async () => xml)
+  for (const [make, expected, reason] of [
+    [interrupted, 3, 'Network unavailable'],
+    [() => new Response(new Uint8Array(5000001)), 1, 'Response too large'],
+  ]) {
+    let attempts = 0
+    const next = await readSource(feed, before, (url, prev) => requestText(url, prev, {
+      request: async () => {
+        attempts++
+        return make()
+      },
+      pause: async () => {},
+    }))
+    assert.equal(attempts, expected)
+    assert.equal(next.ok, false)
+    assert.equal(next.reason, reason)
+    assert.deepEqual(next.items, before.items)
+    assert.equal(next.lastOK, before.lastOK)
+    assert.ok(!JSON.stringify(next).includes('private details'))
+  }
+})
+
 test('respect rate limits and isolate adapter failures without storing secrets', async () => {
   let calls = 0
   const row = await readSource(feed, null, (url, prev) =>

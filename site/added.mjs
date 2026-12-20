@@ -1,5 +1,12 @@
 // First inclusion at import (git log --reverse for existing records). Independent of later reviews.
 export const added = {
+  "dtmaas-new": "2026-12-20T14:32:35+08:00",
+  "modelscope-daily": "2026-12-20T14:32:35+08:00",
+  "nim-prototype": "2026-12-20T14:32:35+08:00",
+  "gemini-agent": "2026-12-20T14:32:35+08:00",
+  "kimi-companion": "2026-12-20T14:32:35+08:00",
+  "storeel-creator": "2026-12-20T14:32:35+08:00",
+  "storeel-annual": "2026-12-20T14:32:35+08:00",
   "moss-live": "2026-12-20T12:48:15+08:00",
   "autoclaw-new": "2026-12-20T12:48:15+08:00",
   "openart-free": "2026-12-20T12:48:15+08:00",
