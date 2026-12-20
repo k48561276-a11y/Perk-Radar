@@ -8,10 +8,15 @@ const includes = (list, id) => list.split(' ').includes(id)
 const api =
   'qiniu-conatus stability-welcome assemblyai-trial dtmaas-new modelscope-daily nim-prototype moss-live tokenhub spark bailian workers-ai kimi-new-api gemini-api cohere-trial tavily firecrawl exa deepgram speechmatics groq-free sambacloud-free tokenwatt-qwen vercel-parallel-fast voyage-credits ark-trial coderouter-trial'
 const dev =
-  'freebuff-code xfyun-first oss codex scnet copilot-free copilot-student cursor-free pinecone qdrant langsmith hf-static gcloud-trial azure-student gcloud-startup ms-startups aws-start jetbrains-ai devin-free zcode-start trae-team trae-review trae-daily trae-invite trae-offpeak codearts-new codearts-student codearts-upgrade qoder-trial v0-free bolt lovable coderabbit-oss claude-oss greptile-oss replit-holiday workbuddy-free adp-monthly adp-docs'
+  'zed-pro-trial zed-student kiro-free kiro-pro-trial kiro-student kiro-referral kiro-startups ark-minimax-m4 freebuff-code xfyun-first oss codex scnet copilot-free copilot-student cursor-free pinecone qdrant langsmith hf-static gcloud-trial azure-student gcloud-startup ms-startups aws-start jetbrains-ai devin-free zcode-start trae-team trae-review trae-daily trae-invite trae-offpeak codearts-new codearts-student codearts-upgrade qoder-trial v0-free bolt lovable coderabbit-oss claude-oss greptile-oss replit-holiday workbuddy-free adp-monthly adp-docs'
 const china =
   'tokenhub kimi-new-api bailian trae-team trae-review trae-daily trae-invite trae-offpeak siliconflow-xing siliconflow-id qwen-shop workbuddy-free adp-bundle'
-const renewal = 'openart-holiday gemini qwen-intro chatgpt-veterans google-career-pro vercel-holiday pixel11-pro chromebook-ai-pro'
+const excludedMarkets = {
+  'pixel11-pro': ['CN'],
+  'kiro-startups': 'AR BY BR CN HK MO TW CU FR DE IR IT MX KP PL RU ES SY AE'.split(' '),
+  'kiro-referral': 'AR AU BR FR DE HK ID IT MY MX PL PH ES TH VN SG RU CU IR KP SY BY AE'.split(' '),
+}
+const renewal = 'kiro-pro-trial openart-holiday gemini qwen-intro chatgpt-veterans google-career-pro vercel-holiday pixel11-pro chromebook-ai-pro'
 const slots = {
   US: ['gemini', 'chatgpt-veterans', 'chatgpt-adobe'],
   'US CA': ['codex'],
@@ -28,8 +33,8 @@ export function terms(x) {
         .split(' ') ?? [])
   return {
     regions,
-    excluded: id === 'pixel11-pro' ? ['CN'] : [],
-    age: ['claude-oss', 'gemini-agent', 'chromebook-ai-pro'].includes(id) ? 'adult' : null,
+    excluded: Object.hasOwn(excludedMarkets, id) ? excludedMarkets[id] : [],
+    age: ['claude-oss', 'gemini-agent', 'chromebook-ai-pro', 'zed-student', 'kiro-student', 'kiro-startups', 'kiro-referral'].includes(id) ? 'adult' : null,
     starts: x.starts ?? (id === 'siliconflow-xing' ? '2026-12-16' : null),
     renewal: includes(renewal, id) ? 'auto' : null,
     eligibility: x.rule,

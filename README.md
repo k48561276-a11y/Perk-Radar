@@ -20,6 +20,8 @@ Try [free AI tools and developer offers](https://k48561276-a11y.github.io/Perk-R
 
 [WorkBuddy 国际站签到](https://k48561276-a11y.github.io/Perk-Radar/offers/workbuddy-checkin/)要在桌面端手动领取，和[国内版每月积分](https://k48561276-a11y.github.io/Perk-Radar/offers/workbuddy-free/)分开列出。[ChatGPT 的 Adobe 任务](https://k48561276-a11y.github.io/Perk-Radar/offers/chatgpt-adobe/)仅限符合条件的美国个人订阅者，安装或连接前先确认活动入口。
 
+试用编程助手前先看扣费条件。[Zed Pro](https://k48561276-a11y.github.io/Perk-Radar/offers/zed-pro-trial/) 无需绑卡，5 美元额度用完或 14 天到期即结束。[Kiro Pro](https://k48561276-a11y.github.io/Perk-Radar/offers/kiro-pro-trial/) 首次升级只免当月剩余时间，需绑卡，次月 1 日开始收费。学生可另查[学校验证条件](https://k48561276-a11y.github.io/Perk-Radar/offers/kiro-student/)。
+
 **一分钟看懂**　搜索 Cloudflare，收藏福利，查看条款并生成二维码分享卡。
 
 打开[分享链接示例](https://k48561276-a11y.github.io/Perk-Radar/?offer=leonardo-daily)可直接查看福利详情。关闭详情后刷新会回到列表。换一项福利再复制地址，朋友打开的就是新条目。本地看板也支持带参数的链接，分享给别人时请使用在线版。
