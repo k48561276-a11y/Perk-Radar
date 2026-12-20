@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useEffect, useMemo, useState, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Radar, Globe, RefreshCw, ArrowUpRight, Bell, Search, Bookmark, X, ChevronDown } from 'lucide-react'
 import { deadlineLabel, visible, soon } from './catalog.mjs'
@@ -274,7 +274,11 @@ function Offers({ items, en, lang, show, now, counts, zone, setZone, money, setM
         : sort === 'ending'
           ? 'soon'
           : 'rankNote'
-  const regions = new Intl.DisplayNames([locales[lang]], { type: 'region' })
+  const regionOptions = useMemo(() => {
+    const names = new Intl.DisplayNames([locales[lang]], { type: 'region' })
+    const order = new Intl.Collator(locales[lang])
+    return markets.map((code) => [code, names.of(code)]).sort((a, b) => order.compare(a[1], b[1]))
+  }, [lang])
   return (
     <>
       {featured && <Banner item={items[0]} {...{ en, lang, saved, save, show }} />}
@@ -354,7 +358,7 @@ function Offers({ items, en, lang, show, now, counts, zone, setZone, money, setM
             change={region}
             options={[
               ['', t('region')],
-              ...markets.map((x) => [x, regions.of(x)]),
+              ...regionOptions,
               ['unknown', t('unknown')],
             ]}
           />

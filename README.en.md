@@ -9,6 +9,8 @@ Compare a student plan, a developer credit and a paid trial without signing in. 
 
 Try [Gemini Agent](https://k48561276-a11y.github.io/Perk-Radar/en/offers/gemini-agent/) to see the rollout countries and age requirement. The region filter shows only listings that explicitly cover the selected market. Clear it to include offers with unspecified coverage.
 
+[Qiniu Conatus Free](https://k48561276-a11y.github.io/Perk-Radar/en/offers/qiniu-conatus/) requires identity verification. The API list covers callable services. For in-app credits such as Leonardo.Ai’s daily allowance, browse all offers. Markets are sorted in your selected language. The [Chromebook Plus trial](https://k48561276-a11y.github.io/Perk-Radar/en/offers/chromebook-ai-pro/) lists 38 markets. Check device eligibility and monthly renewal before claiming.
+
 ![Search, save and share a listing](docs/walkthrough.gif)
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fk48561276-a11y%2FPerk-Radar) · [Docker and Pages](DEPLOY.md) · [Public data & adapters](API.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md)

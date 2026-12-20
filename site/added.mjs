@@ -1,5 +1,11 @@
 // First inclusion at import (git log --reverse for existing records). Independent of later reviews.
 export const added = {
+  "qiniu-conatus": "2026-12-20T17:46:03+08:00",
+  "freebuff-code": "2026-12-20T17:46:03+08:00",
+  "stability-welcome": "2026-12-20T17:46:03+08:00",
+  "assemblyai-trial": "2026-12-20T17:46:03+08:00",
+  "leonardo-daily": "2026-12-20T17:46:03+08:00",
+  "chromebook-ai-pro": "2026-12-20T17:46:03+08:00",
   "dtmaas-new": "2026-12-20T14:32:35+08:00",
   "modelscope-daily": "2026-12-20T14:32:35+08:00",
   "nim-prototype": "2026-12-20T14:32:35+08:00",
