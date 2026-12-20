@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add six offers including Qiniu Conatus Free and a Chromebook Plus trial. Sort region names in the selected language and distinguish app tokens from API credits.
 - Retry interrupted response bodies within the existing three-attempt limit. Discard partial data and keep the previous snapshot if all attempts fail.
 - Add developer credits from Ant Digital, ModelScope and NVIDIA, the Gemini Agent rollout, a Kimi referral draw and two separate StoReel campaigns. Include Australia and South Korea in the market filter.
 - List the MOSS-Live promotion, AutoClaw welcome tokens and iFlytek first-order coupon. Keep OpenArt signup credits separate from its auto-renewing annual offer.

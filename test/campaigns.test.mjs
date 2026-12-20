@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { offers, visible, deadlineLabel } from '../catalog.mjs'
 import { feed } from '../feed.mjs'
 import { update } from '../events.mjs'
-import { matchesRegion, rank, terms } from '../discovery.mjs'
+import { markets, matchesRegion, rank, terms } from '../discovery.mjs'
 
 const find = (id) => offers.find((item) => item.id === id)
 
@@ -15,6 +15,8 @@ test('campaign windows use the source time zone, including cross-day expiry', ()
     ['moss-live', null, '2026-12-21T07:00Z', '2026-12-21 15:00'],
     ['storeel-creator', '2026-12-11T08:00Z', '2026-12-26T08:00Z', '2026-12-26 16:00'],
     ['storeel-annual', '2026-12-11T08:00Z', '2026-12-26T08:00Z', '2026-12-26 16:00'],
+    ['qiniu-conatus', '2026-10-23T16:00Z', '2026-12-31T15:59Z', '2026-12-31 23:59'],
+    ['chromebook-ai-pro', null, '2027-02-01T07:59Z', '2027-02-01 15:59'],
     ['openart-holiday', '2026-12-17T18:00Z', '2027-01-01T07:59Z', '2027-01-01 15:59'],
     ['xfyun-first', '2026-11-16T16:00Z', '2026-12-31T15:59Z', '2026-12-31 23:59'],
   ]) {
@@ -55,6 +57,33 @@ test('API access stays separate from paid invitations, public posting tasks and 
     const results = rank([...api, ...other], key, during)
     assert.deepEqual(new Set(results), new Set(api))
   }
+})
+
+test('Chromebook trial markets are selectable and distinct from the Gemini Agent rollout', () => {
+  const trial = find('chromebook-ai-pro')
+  assert.ok(trial)
+  const { age, renewal, regions } = terms(trial)
+  assert.equal(age, 'adult')
+  assert.equal(renewal, 'auto')
+  assert.equal(new Set(regions).size, 38)
+  assert.ok(regions.every((region) => markets.includes(region)))
+  assert.equal(new Set(markets).size, markets.length)
+  for (const region of ['AU', 'US', 'GB', 'BR', 'JP', 'TW']) assert.ok(matchesRegion(trial, region))
+  for (const region of ['CN', 'KR', 'unknown']) assert.ok(!matchesRegion(trial, region))
+  assert.ok(matchesRegion(find('gemini-agent'), 'KR'))
+})
+
+test('developer tools and daily creative tokens stay out of the free API list', () => {
+  const api = ['qiniu-conatus', 'stability-welcome', 'assemblyai-trial'].map(find)
+  const code = find('freebuff-code')
+  const sample = [...api, code, find('leonardo-daily'), find('chromebook-ai-pro')]
+  assert.ok(sample.every(Boolean))
+  const now = Date.parse('2026-12-20T00:00Z')
+  assert.deepEqual(new Set(rank(sample, 'api', now)), new Set(api))
+  assert.deepEqual(new Set(rank(sample, 'developer', now)), new Set([...api, code]))
+  assert.equal(api[0].type, 'verify')
+  assert.equal(terms(api[0]).renewal, null)
+  assert.ok(!rank(sample, 'api', Date.parse(api[0].expires)).includes(api[0]))
 })
 
 test('free credits stay visible after an annual sale without inheriting its renewal terms', () => {

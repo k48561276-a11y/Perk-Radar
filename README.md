@@ -12,6 +12,8 @@
 
 例如，搜索 [Gemini Agent](https://k48561276-a11y.github.io/Perk-Radar/offers/gemini-agent/) 可以查看首批开放地区和年龄要求。地区筛选只显示条款明确覆盖该地区的项目，清空筛选即可查看全部。
 
+[七牛云 Conatus Free](https://k48561276-a11y.github.io/Perk-Radar/offers/qiniu-conatus/) 需要实名认证。API 列表只列可调用的接口额度，Leonardo.Ai 的每日创作额度可在全部福利中找到。地区名称按界面语言排序，[Chromebook Plus 试用](https://k48561276-a11y.github.io/Perk-Radar/offers/chromebook-ai-pro/) 按条款列出 38 个地区，领取前请核对设备资格和自动续费规则。
+
 Try [free AI tools and developer offers](https://k48561276-a11y.github.io/Perk-Radar/en/), compare eligibility and open the original terms. [English guide](README.en.md) · [Live catalog](docs/offers-en.md)
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fk48561276-a11y%2FPerk-Radar)　[Docker、Pages 和自托管](DEPLOY.md) · [JSON 接口](API.md) · [变更记录](CHANGELOG.md)
