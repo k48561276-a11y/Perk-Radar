@@ -89,7 +89,7 @@ function Digest({ rows, lang, title }) {
     </button>
   )
 }
-const kinds = ['all', 'free', 'quota', 'plan', 'task', 'new', 'student', 'apply', 'verify', 'paid']
+const kinds = ['all', 'free', 'quota', 'plan', 'task', 'new', 'student', 'apply', 'verify', 'paid', 'discount']
 const seed = JSON.parse(document.getElementById('seed').textContent)
 const live = !__PUBLIC_DEMO__ && location.protocol.startsWith('http')
 function useSaved(key) {
@@ -403,7 +403,7 @@ function Offers({ items, en, lang, show, now, counts, zone, setZone, money, setM
               </span>
               <div className="actions">
                 <button className="claim" onClick={() => show({ id: x.id })}>
-                  {['paid', 'plan', 'apply', 'student'].includes(x.type) ? t('view') : t('claim')}
+                  {['paid', 'plan', 'apply', 'student', 'discount'].includes(x.type) ? t('view') : t('claim')}
                   {!__PUBLIC_DEMO__ && <ArrowUpRight size={18} />}
                 </button>
                 <button

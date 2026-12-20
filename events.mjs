@@ -2,8 +2,10 @@ import { soon, visible } from './catalog.mjs'
 import { createHash } from 'node:crypto'
 
 // Compare with the most recent version, so a rollback is a real change too.
-function offerDigest({ name, benefit, type, expires, url, source, rule }) {
+function offerDigest({ name, benefit, type, expires, url, source, rule, starts }) {
   const terms = [name, benefit, type, expires, url, source, rule]
+  // Preserve existing hashes when no start time was supplied.
+  if (starts) terms.push(starts)
   return createHash('sha256').update(JSON.stringify(terms)).digest('hex')
 }
 
