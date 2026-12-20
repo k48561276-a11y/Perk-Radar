@@ -124,5 +124,10 @@
 | [PixAI 圣诞创作活动](<https://pixai.art/event/christmas-2026>) | 每日礼盒和 1 次免费配方生成，发布并分享贺卡得 3 万积分 | 进入活动页打开礼盒，圣诞配方每天免费生成一次。当天首次分享配方作品另得 3000 分。贺卡奖励限一次。年费五折需付费，结账前核实续费条件。 | 2026-12-31 22:59 | [2026-12-20](<https://blog.pixai.art/en/pixai-christmas-starlight-steps-off-screen/>) |
 | [Claude Duet 十二月赠额](<https://claude.ai/duet>) | 合格付费账号每周可获 500 美元 Duet 专用额度 | 限支持账单地区的合格个人或 Team 付费账号。打开 Duet 后先查网页设置中的用量。部分账号每 24 小时限 75 美元，每周清零，不能叠加 11 月 23 日活动。仅抵扣指定 Duet 功能，超限后消耗套餐，已开启额外用量时可能收费。 | 2027-01-09 15:59 | [2026-12-20](<https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer>) |
 | [Mistral Vibe 免费版](<https://chat.mistral.ai/>) | 限量对话、搜索、编程和基础图片生成 | 新账号的个人组织默认为免费模式。在网页或移动端使用，具体上限以账号显示为准。免费模式不含 API 额度。 | 见活动页 | [2026-12-20](<https://docs.mistral.ai/admin/billing-usage/subscriptions>) |
+| [MOSS-Live 1.1 实时 API](<https://platform.moss.cn/app/playground>) | 实时语音、视频会话及会话内网页搜索限免 | 选择 Live 1.1。官方预计 12 月 21 日 15:00 结束，未注明时区，本站按北京时间展示。持续调用前请复核价格并及时停用。 | 2026-12-21 15:00 | [2026-12-20](<https://platform.moss.cn/docs/models/moss-live-1.1>) |
+| [智谱 AutoClaw 新用户](<https://autoclaw.zhipuai.cn/download/>) | 新用户注册可领 2 亿 tokens | 从官网安装客户端，首次注册后查看站内发放和有效期。官方未说明可转为通用 API 余额。 | 见活动页 | [2026-12-20](<https://autoclaw.zhipuai.cn/>) |
+| [OpenArt 新用户](<https://openart.ai/>) | 新账号免费 40 积分，免绑卡 | 创建个人账号查看赠送积分。试用结束后仍有每日免费额度，数量以账号为准。年付优惠另列。 | 见活动页 | [2026-12-20](<https://openart.ai/promotions/holiday-sale/>) |
+| [OpenArt 年末年付优惠](<https://openart.ai/promotions/holiday-sale/>) | 个人年付首年节省 10% 至 37%，次年原价续费 | 仅限购买或升级符合条件的个人年付套餐。Starter 省 10%，Plus 省 25%，Pro 省 35%，Wonder 省 37%。结账自动应用，截止时间为美国太平洋时间 12 月 31 日 23:59。 | 2027-01-01 15:59 | [2026-12-20](<https://openart.ai/promotions/holiday-sale/>) |
+| [讯飞开放平台首单券](<https://www.xfyun.cn/activities/promotion>) | 新客首单六折，最高减 1,000 元 | 在活动页查看新客券，每账号限一次。系统自动选择首单券与活动折扣中更优惠的一项，不能同时使用预存卡。 | 2026-12-31 23:59 | [2026-12-20](<https://www.xfyun.cn/activities/promotion>) |
 
 这份清单由维护者更新。免费模型的实时价格请到 [OpenRouter](https://openrouter.ai/collections/free-models)、[Kilo](https://kilo.ai/docs/getting-started/using-kilo-for-free) 和 [Vercel](https://vercel.com/ai-gateway/models) 核对。欢迎提交新的官方活动。

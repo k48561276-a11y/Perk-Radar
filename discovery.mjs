@@ -6,12 +6,12 @@ export const repo = 'https://github.com/k48561276-a11y/Perk-Radar'
 export const day = 86400000
 const includes = (list, id) => list.split(' ').includes(id)
 const api =
-  'tokenhub spark bailian workers-ai kimi-new-api gemini-api cohere-trial tavily firecrawl exa deepgram speechmatics groq-free sambacloud-free tokenwatt-qwen vercel-parallel-fast voyage-credits ark-trial coderouter-trial'
+  'moss-live tokenhub spark bailian workers-ai kimi-new-api gemini-api cohere-trial tavily firecrawl exa deepgram speechmatics groq-free sambacloud-free tokenwatt-qwen vercel-parallel-fast voyage-credits ark-trial coderouter-trial'
 const dev =
-  'oss codex scnet copilot-free copilot-student cursor-free pinecone qdrant langsmith hf-static gcloud-trial azure-student gcloud-startup ms-startups aws-start jetbrains-ai devin-free zcode-start trae-team trae-review trae-daily trae-invite trae-offpeak codearts-new codearts-student codearts-upgrade qoder-trial v0-free bolt lovable coderabbit-oss claude-oss greptile-oss replit-holiday workbuddy-free adp-monthly adp-docs'
+  'xfyun-first oss codex scnet copilot-free copilot-student cursor-free pinecone qdrant langsmith hf-static gcloud-trial azure-student gcloud-startup ms-startups aws-start jetbrains-ai devin-free zcode-start trae-team trae-review trae-daily trae-invite trae-offpeak codearts-new codearts-student codearts-upgrade qoder-trial v0-free bolt lovable coderabbit-oss claude-oss greptile-oss replit-holiday workbuddy-free adp-monthly adp-docs'
 const china =
   'tokenhub kimi-new-api bailian trae-team trae-review trae-daily trae-invite trae-offpeak siliconflow-xing siliconflow-id qwen-shop workbuddy-free adp-bundle'
-const renewal = 'gemini qwen-intro chatgpt-veterans google-career-pro vercel-holiday pixel11-pro'
+const renewal = 'openart-holiday gemini qwen-intro chatgpt-veterans google-career-pro vercel-holiday pixel11-pro'
 const slots = {
   US: ['gemini', 'chatgpt-veterans'],
   'US CA': ['codex'],

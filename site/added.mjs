@@ -1,5 +1,10 @@
 // First inclusion at import (git log --reverse for existing records). Independent of later reviews.
 export const added = {
+  "moss-live": "2026-12-20T12:48:15+08:00",
+  "autoclaw-new": "2026-12-20T12:48:15+08:00",
+  "openart-free": "2026-12-20T12:48:15+08:00",
+  "openart-holiday": "2026-12-20T12:48:15+08:00",
+  "xfyun-first": "2026-12-20T12:48:15+08:00",
   "trae-daily": "2026-12-20T11:10:00+08:00",
   "trae-invite": "2026-12-20T11:10:00+08:00",
   "trae-offpeak": "2026-12-20T11:10:00+08:00",

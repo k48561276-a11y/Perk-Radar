@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- List the MOSS-Live promotion, AutoClaw welcome tokens and iFlytek first-order coupon. Keep OpenArt signup credits separate from its auto-renewing annual offer.
+- Thanks to [ADAMAMZAR](https://github.com/ADAMAMZAR) for [testing the spring clock change in Los Angeles](https://github.com/k48561276-a11y/Perk-Radar/pull/12) with an alternating UTC control.
+
 - Separate automatic usage discounts from tasks. Add TRAE check-ins, invitations and model discounts, PixAI holiday rewards, Claude Duet credits and Mistral Vibe Free. Start-time corrections now update alerts and RSS once, and rankings use the same eligibility window as the main list.
 
 - Share an individual offer by link or a locally generated QR card. Browse the daily digest, sortable API and student lists and a seven-day personal history.

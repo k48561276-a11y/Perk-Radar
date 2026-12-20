@@ -59,4 +59,4 @@ By default, notifications go to your terminal. Copy `.env.example` to `.env` loc
 
 ## Contribute
 
-Read the [community guide and contributor credits](COMMUNITY.md), [conduct policy](CODE_OF_CONDUCT.md) and [security policy](SECURITY.md). The project uses [GPL v2](LICENSE). See the [architecture](README.md#架构) and [contributors](https://github.com/k48561276-a11y/Perk-Radar/graphs/contributors).
+Thanks to [ADAMAMZAR](https://github.com/ADAMAMZAR) for [testing the Los Angeles spring clock change](https://github.com/k48561276-a11y/Perk-Radar/pull/12). Read the [community guide and contributor credits](COMMUNITY.md), [conduct policy](CODE_OF_CONDUCT.md) and [security policy](SECURITY.md). The project uses [GPL v2](LICENSE). See the [architecture](README.md#架构) and [contributors](https://github.com/k48561276-a11y/Perk-Radar/graphs/contributors).

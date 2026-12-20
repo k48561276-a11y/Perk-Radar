@@ -17,4 +17,4 @@ Please check [open starter tasks](https://github.com/k48561276-a11y/Perk-Radar/i
 
 ## Contributors · 真实贡献者
 
-[k48561276-a11y](https://github.com/k48561276-a11y/Perk-Radar/commits/main/) maintains the project. [shiwng](https://github.com/shiwng) contributed the [seven-day window regression](https://github.com/k48561276-a11y/Perk-Radar/pull/4) and the [clear filters action](https://github.com/k48561276-a11y/Perk-Radar/pull/5). See the [live contributors list](https://github.com/k48561276-a11y/Perk-Radar/graphs/contributors).
+[k48561276-a11y](https://github.com/k48561276-a11y/Perk-Radar/commits/main/) maintains the project. [shiwng](https://github.com/shiwng) contributed the [seven-day window regression](https://github.com/k48561276-a11y/Perk-Radar/pull/4) and the [clear filters action](https://github.com/k48561276-a11y/Perk-Radar/pull/5). [ADAMAMZAR](https://github.com/ADAMAMZAR) added [a regression test for the Los Angeles spring clock change](https://github.com/k48561276-a11y/Perk-Radar/pull/12). See the [live contributors list](https://github.com/k48561276-a11y/Perk-Radar/graphs/contributors).
