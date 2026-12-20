@@ -1,0 +1,18 @@
+# Changelog · 更新日志
+
+## Unreleased
+
+- Share an individual offer by link or a locally generated QR card. Browse the daily digest, sortable API and student lists and a seven-day personal history.
+- Added eight interface languages, market filters, timezone selection and dated currency estimates. Source terms remain Chinese and English.
+- Added English and Chinese static detail pages, alternate language links, RSS, JSON, packaging checks, container configuration and a static deployment preset.
+- Added conditional requests, request pacing, cooldowns, transient retries, an optional JSON webhook and changes to explicitly supplied API prompt limits.
+- Added Grok and Suno. Updated the Volcengine entry to remind readers to check the individual Doubao model.
+- Fixed the script-free deadline display and cross-tab bookmarks. Thanks to [shiwng](https://github.com/shiwng) for the [seven-day test](https://github.com/k48561276-a11y/Perk-Radar/pull/4) and [clear filters control](https://github.com/k48561276-a11y/Perk-Radar/pull/5).
+
+## [1.2.0](https://github.com/k48561276-a11y/Perk-Radar/releases/tag/v1.2.0)
+
+OpenRouter Decisions and Vercel AI Gateway, with consolidated deadline and revision notifications.
+
+## Earlier versions
+
+See the original release notes and checksums for [1.1.1](https://github.com/k48561276-a11y/Perk-Radar/releases/tag/v1.1.1), [1.1.0](https://github.com/k48561276-a11y/Perk-Radar/releases/tag/v1.1.0), [1.0.1](https://github.com/k48561276-a11y/Perk-Radar/releases/tag/v1.0.1) and [1.0.0](https://github.com/k48561276-a11y/Perk-Radar/releases/tag/v1.0.0).

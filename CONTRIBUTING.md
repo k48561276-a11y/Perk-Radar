@@ -38,15 +38,9 @@ npm test
 2. Add the offer to `catalog.mjs` with a stable ID and both languages. Use a Beijing calendar date for the deadline or `null` if no end date is published. The last field of each row is the date you checked that offer's terms (`YYYY-MM-DD`). Leave other rows' dates unchanged.
 3. Run `node scripts/guide.mjs` to refresh both `docs/offers.md` and `docs/offers-en.md`. Verify with `node scripts/guide.mjs --check`, then run `npm test` and `npm start`. Check the claim dialog, source URL and expiration filter. Never publish a screenshot containing a signed-in account.
 
-To refresh the [GitHub Pages demo](https://k48561276-a11y.github.io/Perk-Radar/), run `npm run scan` and `npm run build -- --pages`. Inspect `dist/pages.html` and copy only that file to `docs/index.html`. Pages serves `main` from `/docs`. Keep the canonical URL, sitemap and ownership file scoped to this project path. The page is a static snapshot and sends no trial counts.
+To refresh the public build, follow [the deployment checklist](DEPLOY.md). The complete site includes detail pages, assets and feeds. Do not replace just docs/index.html. Use a trusted build with no private material and verify generated links.
 
-When the published page changes substantially, set `<lastmod>` in `docs/sitemap.xml` to the date of that update. Leave it unchanged for routine scans. Keep the links in `docs/llms.txt` in sync if either catalog moves.
-
-For the separate demo with aggregate counts, use `npm run build -- --demo` and serve `dist/demo.html` with the worker in `site/worker.mjs`. Both builds embed the catalog and the last scan's free models. They exclude announcement leads and diagnostics. Keep environment files and local scan state out of both deployments.
-
-## Add a feed
-
-Use a public HTTPS feed with a small response and follow its access terms. Add a parser and offline fixtures for normal, malformed, empty and duplicated results. Limit outbound links to the publisher. Headlines are only candidates until the terms are reviewed.
+See [adapters](API.md) for provider fixtures. In site/added.mjs, keep the original inclusion timestamp when editing existing terms. Record a new row's first inclusion with an explicit offset. New rules for age, market and renewal in discovery.mjs require primary evidence. For translations keep every locale.mjs row in the same language order. Verify a phone width and one desktop width, and attach a redacted image if helpful. Avoid commitments to perks or approvals.
 
 ## 提交前
 
@@ -54,3 +48,5 @@ Use a public HTTPS feed with a small response and follow its access terms. Add a
 - 不提交密钥、真实通知地址、带追踪参数的链接或本机状态。无需为验证而购买会员。
 - 针对桌面和窄屏验证影响到的界面。新增数据源要验证异常时不会把整段历史当作新活动。
 - 欢迎标明使用的 AI 辅助工具。提交者需确认实际内容和许可。
+
+[社区与任务 · Community](COMMUNITY.md) · [行为准则 · Conduct](CODE_OF_CONDUCT.md) · [安全报告 · Security](SECURITY.md)

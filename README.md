@@ -1,14 +1,28 @@
 # Perk Radar · AI 福利雷达
 
-**查 AI 福利，先看领取条件。** 这里可以查 ChatGPT、Gemini、Claude 和 GitHub Copilot 的免费方案、学生优惠、API 额度及订阅折扣。点开条目即可查看资格、续费规则和官方链接。
+[![Perk Radar · 查找 AI 免费额度和学生优惠](docs/cover.png)](https://k48561276-a11y.github.io/Perk-Radar/)
 
-Perk Radar — An open-source AI benefits tracker for free AI models, API credits, student offers, subscription discounts and expiration alerts.
+[![Checks](https://github.com/k48561276-a11y/Perk-Radar/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/k48561276-a11y/Perk-Radar/actions/workflows/checks.yml)
+[![Release](https://img.shields.io/github/v/release/k48561276-a11y/Perk-Radar)](https://github.com/k48561276-a11y/Perk-Radar/releases/latest)
+[![Licence](https://img.shields.io/github/license/k48561276-a11y/Perk-Radar)](LICENSE)
 
-**[打开在线演示](https://k48561276-a11y.github.io/Perk-Radar/)** · [直接看福利清单](docs/offers.md) · [下载离线体验包](https://github.com/k48561276-a11y/Perk-Radar/raw/refs/heads/main/docs/Perk-Radar.zip) · [版本发布](https://github.com/k48561276-a11y/Perk-Radar/releases) · [English guide](docs/english.md) · [开启每小时监控](#quick-start)
+**[在线体验](https://k48561276-a11y.github.io/Perk-Radar/) · [English](README.en.md) · [离线包](https://k48561276-a11y.github.io/Perk-Radar/Perk-Radar.zip) · [中文清单](docs/offers.md) · [RSS 订阅](https://k48561276-a11y.github.io/Perk-Radar/feed.xml) · [社区交流](https://github.com/k48561276-a11y/Perk-Radar/discussions)**
 
-**[Browse AI offers in English](docs/offers-en.md)** · Check eligibility, costs and deadlines on your phone. [Try the dashboard](docs/english.md) to filter and save offers locally without an API key.
+查 AI 福利时，先看能否申请、何时截止、是否自动续费。Perk Radar 汇总免费 API 额度、学生优惠、订阅折扣和开发者福利，附申请入口与官方依据。打开即可使用，无需 Star、登录或提供密钥。
 
-[![打开 AI 福利雷达在线演示，查找福利、领取条件、日期与官方入口](docs/dashboard.webp)](https://k48561276-a11y.github.io/Perk-Radar/)
+Try [free AI tools and developer offers](https://k48561276-a11y.github.io/Perk-Radar/en/), compare eligibility and open the original terms. [English guide](README.en.md) · [Live catalog](docs/offers-en.md)
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fk48561276-a11y%2FPerk-Radar)　[Docker、Pages 和自托管](DEPLOY.md) · [JSON 接口](API.md) · [变更记录](CHANGELOG.md)
+
+**一分钟看懂**　搜索 Cloudflare，收藏福利，查看条款并生成二维码分享卡。
+
+[![录制自实际界面的搜索、收藏、详情与分享流程](docs/walkthrough.gif)](https://k48561276-a11y.github.io/Perk-Radar/)
+
+<details><summary>展开桌面截图</summary>
+
+![福利雷达的真实界面](docs/dashboard.webp)
+
+</details>
 
 **快速体验**　打开[在线演示](https://k48561276-a11y.github.io/Perk-Radar/)，或解压离线包并用浏览器打开 `Perk-Radar.html`。试试搜索 `OpenAI`、切换到「学生认证」或收藏一条福利。演示和离线包都展示快照，收藏保存在当前浏览器。需要每小时检查时，请在自己的电脑上运行下方命令。
 
@@ -54,7 +68,7 @@ Run the commands above, then open the local dashboard. The server binds to loopb
 
 ## 如何判断信息是否有用
 
-- **福利看板**展示[逐项核对的活动](catalog.mjs)和从 OpenRouter、Kilo Gateway、Vercel AI Gateway 获取的免费模型入口。点击一行查看来源和核对日期。截止时间按北京时间显示。只公布日期的活动按当日结束处理。公布了具体时间的活动会在对应时刻下架，例如 10:00 GMT 截止的活动在北京时间 18:00 下架。免费试用可能自动续费，API 超额可能计费。
+- **福利看板**展示[逐项核对的活动](catalog.mjs)和从 OpenRouter、Kilo Gateway、Vercel AI Gateway 获取的免费模型入口。点击一行查看来源和核对日期。默认北京时间，可切换时区。只公布日期的活动按当日结束处理。公布了具体时间的活动会在对应时刻下架，例如 10:00 GMT 截止的活动在北京时间 18:00 下架。免费试用可能自动续费，API 超额可能计费。
 - **即将到期**列出未来七天内到期的活动，进入最后 48 小时会产生一次提醒。**已收藏**和语言设置会在同一浏览器、同一站点的标签页间同步。禁用本地存储时仅在当前页面有效，换设备不会同步。
 - **监控来源**显示抓取结果与新增待核实公告。订阅源有 OpenAI、Google Gemini、GitHub Changelog、Vercel、Anthropic、Qoder 和千问办公。按公告标题筛选，可能漏报或误报。只保留最近 14 天最多 60 条新线索。历史公告不当作新福利。
 - **分类与评分**使用 [OpenRouter Decisions 独立目录](https://openrouter.ai/api/v1/models?output_modalities=decisions)。搜索 `Decisions API` 可找到这些返回判断结果的模型。[接口说明](https://openrouter.ai/blog/decisions-api-v1/)列出了适用场景。Vercel 的评估模型也会标明用途。
@@ -64,17 +78,52 @@ Run the commands above, then open the local dashboard. The server binds to loopb
 
 ## Notifications
 
-默认仅在终端记录。需要额外推送时，将 `.env.example` 复制为同目录的 `.env`，配置一项或两项并重启。请勿把实际凭证发到 GitHub。
+默认仅在终端记录。需要额外推送时，将 `.env.example` 复制为同目录的 `.env`，按需配置并重启。请勿把实际凭证发到 GitHub。
 
 | 渠道 | 设置 |
 | --- | --- |
 | 邮箱 | 设置 `SMTP_HOST`、`SMTP_PORT`、`SMTP_USER`、`SMTP_PASSWORD` 和 `MAIL_TO`。465 使用 TLS，其他端口要求 STARTTLS。建议使用专用授权码。 |
+| 通用 Webhook | 设置 RADAR_WEBHOOK 为自有 HTTPS 接收地址，接收 text 字段。 |
 | 企业微信群机器人 | 将机器人的完整 HTTPS 地址填入 `WECOM_WEBHOOK`，只发到该群。不支持个人微信。 |
 
 Configured channels receive new matching announcements, new free models, catalog revisions and deadline reminders. Sends are opt-in. Failed deliveries are kept for retry. The local `.state/` directory stores source history and pending messages. Do not upload this directory. Running multiple instances against one directory is not supported.
+
+## 浏览、排行与分享
+
+- 选择「最新收录」「开发者」「免费 API」或「学生认证」。同组先展示最新收录的项目，再按英文名称排序。动态入口另计。地区筛选只列有明确依据的市场，不等同于个人资格。
+- 「今日汇总」使用北京时间计算当日新增和 24 小时内到期的项目。「本机周榜」仅按本浏览器最近七个自然日主动打开详情的次数排行，最多保留 2,000 次，可清空或导出。没有全站热度数据。
+- 点开详情，可分享链接、在设备上生成带二维码的 PNG、查看原条款或反馈更正。浏览器界面有简体中文、繁体中文、英语、日语、韩语、法语、西班牙语和德语。领取细则保留中英双语。
+- 货币选择器仅换算明确带美元或人民币标记的金额。[欧洲央行参考汇率](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html)过期七天后隐藏估值。实际结算价以供应商为准。
+
+## 架构
+
+```mermaid
+flowchart LR
+  A[公开价格和公告] --> B[来源适配器]
+  B --> C[扫描和差异比较]
+  D[人工核对的双语条款] --> C
+  C --> E[(本地状态和重试队列)]
+  E --> F[RSS / SMTP / Webhook]
+  C --> G[本地看板]
+  D --> H[静态构建]
+  E -->|仅公开模型和来源白名单| H
+  H --> I[Pages / Vercel / 离线包]
+```
+
+## 常见问题
+
+**为什么有的字段写待核实？** 官方没有公布，或尚未找到足以确认该字段的证据。请以官方页面和个人账户提示为准。
+
+**公开页面每小时刷新吗？** 公开版展示构建时的快照。保持本地服务运行才会每小时扫描。网页会隐藏已知过期活动，旧的静态内容须待重新构建才会更新。
+
+**为什么没有全站热门榜？** 主站不上传浏览行为。可以查看个人周榜。下载次数、浏览器会话、网页请求和真实用户人数相互独立。
 
 ## Contributing
 
 欢迎修正活动、改进翻译和增加来源。请阅读 [贡献指南](CONTRIBUTING.md)，保留官方原始链接和测试结果。请勿上传优惠邀请码、个人凭证或非公开数据。
 
 本项目沿用仓库的 [GNU GPL v2](LICENSE)。初版使用 Codex 辅助开发。
+
+## 贡献者与社区
+
+感谢 [shiwng](https://github.com/shiwng) 提交 [7 天边界测试](https://github.com/k48561276-a11y/Perk-Radar/pull/4)和[清空筛选按钮](https://github.com/k48561276-a11y/Perk-Radar/pull/5)。[完整贡献记录](https://github.com/k48561276-a11y/Perk-Radar/graphs/contributors) · [社区任务](COMMUNITY.md) · [路线图](ROADMAP.md) · [安全政策](SECURITY.md) · [行为准则](CODE_OF_CONDUCT.md)

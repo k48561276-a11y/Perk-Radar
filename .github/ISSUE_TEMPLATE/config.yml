@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Discuss an idea · 社区建议
+    url: https://github.com/k48561276-a11y/Perk-Radar/discussions/categories/ideas
+    about: Share a concrete use case before opening a large feature request.
+  - name: Security · 安全报告
+    url: https://github.com/k48561276-a11y/Perk-Radar/security/policy
+    about: Do not post sensitive technical details publicly.

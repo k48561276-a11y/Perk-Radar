@@ -1,0 +1,6 @@
+.env*
+.state/
+.git/
+node_modules/
+dist/
+*.log

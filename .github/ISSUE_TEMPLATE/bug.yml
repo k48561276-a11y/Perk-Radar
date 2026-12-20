@@ -1,0 +1,26 @@
+name: Reproducible bug · 故障复现
+description: Report a reproducible problem without posting logs or secrets.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Public report. Do not share secrets, account data or security reports. 请勿贴出账号、密钥或安全问题细节。
+  - type: input
+    id: build
+    attributes:
+      label: Version, OS and browser · 版本与环境
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal steps · 最短复现步骤
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed result · 预期和实际情况
+    validations:
+      required: true
