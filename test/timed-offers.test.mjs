@@ -30,11 +30,13 @@ test('timed offers preserve the UTC day reset and the end of US Pacific billing'
   assert.equal(deadlines.get('coderouter-trial'), null)
 })
 
-test('winter offers close at the stated local time across the new year', () => {
+test('Pacific and Beijing deadlines use the correct local date and UTC offset', () => {
   const dates = [
     ['tokenplan-dec', '2026-12-31T12:00:00+08:00', '2026-12-31 12:00'],
     ['skydive-holiday', '2027-01-02T10:00:00-08:00', '2027-01-03 02:00'],
     ['vercel-holiday', '2027-01-03T23:59:00-08:00', '2027-01-04 15:59'],
+    ['replit-holiday', '2026-12-31T23:59:00-08:00', '2027-01-01 15:59'],
+    ['pixel11-pro', '2027-10-31T01:00:00-07:00', '2027-10-31 16:00'],
   ]
   for (const [id, cutoff, display] of dates) {
     const item = catalog.offers.find(x => x.id === id)
@@ -50,4 +52,12 @@ test('the end of a daily challenge does not expire separate sign-up rewards', ()
   const after = Date.parse('2027-01-11T00:00:00+08:00')
   assert.equal(catalog.visible(rewards, after - 2000).length, 2)
   assert.deepEqual(catalog.visible(rewards, after).map(x => x.id), ['raccoon-new'])
+})
+
+test('ADP document pricing, bundle and recurring allowance expire independently', () => {
+  const adp = catalog.offers.filter(x => x.id.startsWith('adp-'))
+  const ids = date => catalog.visible(adp, Date.parse(date + 'T12:00:00+08:00')).map(x => x.id).sort()
+  assert.deepEqual(ids('2026-12-25'), ['adp-bundle', 'adp-docs', 'adp-monthly'])
+  assert.deepEqual(ids('2026-12-26'), ['adp-bundle', 'adp-monthly'])
+  assert.deepEqual(ids('2027-01-01'), ['adp-monthly'])
 })
