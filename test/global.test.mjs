@@ -123,3 +123,17 @@ test('aggregate events carry no offer ID and increment without NaN', async () =>
   assert.equal((await add('detail/oss')).status, 405)
   assert.deepEqual(Object.values(JSON.parse(data)), [{ view: 0, trial: 0, detail: 1, share: 1, return: 1 }])
 })
+test('deadline times follow the Los Angeles spring clock change', () => {
+  const clock = (iso, zone) => {
+    const times = timeLabel(iso, 'en', zone).match(/\d{2}\D\d{2}/g)
+    return times.at(-1).replace(/\D/, ':')
+  }
+  const before = '2026-03-08T09:59:00Z'
+  const after = '2026-03-08T10:00:00Z'
+  for (let round = 0; round < 2; round++) {
+    assert.equal(clock(before, 'America/Los_Angeles'), '01:59')
+    assert.equal(clock(after, 'America/Los_Angeles'), '03:00')
+    assert.equal(clock(before, 'UTC'), '09:59')
+    assert.equal(clock(after, 'UTC'), '10:00')
+  }
+})
