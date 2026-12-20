@@ -11,6 +11,8 @@ Try [Gemini Agent](https://k48561276-a11y.github.io/Perk-Radar/en/offers/gemini-
 
 [Qiniu Conatus Free](https://k48561276-a11y.github.io/Perk-Radar/en/offers/qiniu-conatus/) requires identity verification. The API list covers callable services. For in-app credits such as Leonardo.Ai’s daily allowance, browse all offers. Markets are sorted in your selected language. The [Chromebook Plus trial](https://k48561276-a11y.github.io/Perk-Radar/en/offers/chromebook-ai-pro/) lists 38 markets. Check device eligibility and monthly renewal before claiming.
 
+Compare [international WorkBuddy check-ins](https://k48561276-a11y.github.io/Perk-Radar/en/offers/workbuddy-checkin/) on desktop with the [monthly China allowance](https://k48561276-a11y.github.io/Perk-Radar/en/offers/workbuddy-free/). For the [US Adobe reward](https://k48561276-a11y.github.io/Perk-Radar/en/offers/chatgpt-adobe/), eligible ChatGPT subscribers must accept the offer before installing or connecting the plugin.
+
 Open [a shared offer](https://k48561276-a11y.github.io/Perk-Radar/en/?offer=leonardo-daily). Close the details and reload to return to the list, or open another offer and copy the updated address. For links that work on other devices, use the public dashboard.
 
 ![Search, save and share a listing](docs/walkthrough.gif)

@@ -1,5 +1,10 @@
 // First inclusion at import (git log --reverse for existing records). Independent of later reviews.
 export const added = {
+  "workbuddy-checkin": "2026-12-20T19:51:47+08:00",
+  "jimeng-seedance": "2026-12-20T19:51:47+08:00",
+  "vidu-creators": "2026-12-20T19:51:47+08:00",
+  "cube-agent": "2026-12-20T19:51:47+08:00",
+  "chatgpt-adobe": "2026-12-20T19:51:47+08:00",
   "qiniu-conatus": "2026-12-20T17:46:03+08:00",
   "freebuff-code": "2026-12-20T17:46:03+08:00",
   "stability-welcome": "2026-12-20T17:46:03+08:00",

@@ -13,7 +13,7 @@ const china =
   'tokenhub kimi-new-api bailian trae-team trae-review trae-daily trae-invite trae-offpeak siliconflow-xing siliconflow-id qwen-shop workbuddy-free adp-bundle'
 const renewal = 'openart-holiday gemini qwen-intro chatgpt-veterans google-career-pro vercel-holiday pixel11-pro chromebook-ai-pro'
 const slots = {
-  US: ['gemini', 'chatgpt-veterans'],
+  US: ['gemini', 'chatgpt-veterans', 'chatgpt-adobe'],
   'US CA': ['codex'],
   'US CA AU KR': ['gemini-agent'],
   'AU AT BE BR BG CA CR CY CZ DK EE FI FR DE GR HU IN IE IT JP LV LT LU MT MX NL NO PL PT RO SK SI ZA ES SE TW GB US': ['chromebook-ai-pro'],
