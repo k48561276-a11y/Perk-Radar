@@ -1467,8 +1467,8 @@ export const offers = [
     null,
     'https://ark.volcengine.com/region:cn-beijing/openManagement',
     'https://console.volcengine.com/ark/region%3Acn-beijing/docs/free-tokens-only-mode',
-    '使用主账号在「开通管理」查看余量，调用前确认已开启安心体验模式。仅抵扣符合条件的在线推理，插件、知识库等另计费。关闭该模式后无法重新开启。',
-    'Check the remaining allowance with the account owner login and enable free-only mode before calling supported models. Plugins and knowledge bases can cost extra. Once disabled, this mode cannot be re-enabled.',
+    '豆包等模型需逐个核对是否在赠送范围内。使用主账号在「开通管理」查看余量，调用前确认已开启安心体验模式。仅抵扣符合条件的在线推理，插件、知识库等另计费。关闭该模式后无法重新开启。',
+    'Verify each model, including Doubao, against the eligible list. Check the remaining allowance with the account owner login and enable free-only mode before calling supported models. Plugins and knowledge bases can cost extra. Once disabled, this mode cannot be re-enabled.',
     '2026-12-20',
   ],
   [
@@ -1541,6 +1541,34 @@ export const offers = [
     'Teams with an active paid Cursor enterprise contract must provide a signed attestation and redacted proof. Matching seats are subject to approval. Model usage is extra and the original contract stays active. No cutoff timezone is specified. Apply early.',
     '2026-12-20',
   ],
+  [
+    'grok-free',
+    'Grok 免费方案',
+    'Grok Free',
+    '限量对话和 Grok Build 智能体请求',
+    'Limited chat and Grok Build agent requests',
+    'plan',
+    null,
+    'https://grok.com/',
+    'https://grok.com/pricing',
+    '在支持地区选择 Free。次数依账号和实时限制而定。付费升级与 API 用量另计。',
+    'Select Free where available. Check current account limits before use. Paid upgrades and API usage are separate.',
+    '2026-12-20',
+  ],
+  [
+    'suno-free',
+    'Suno 音乐创作',
+    'Suno music',
+    '每天 50 个歌曲积分，仅限非商业用途',
+    '50 daily song credits for non-commercial use',
+    'quota',
+    null,
+    'https://suno.com/pricing',
+    'https://help.suno.com/en/articles/9601601',
+    '选择免费方案。作品仅供个人非商业用途，可分享 Suno 链接，不可变现。下载和模型限制以官网为准。',
+    'Choose Free. Personal, non-commercial use only. You may share a Suno link but cannot monetise the music. Check model and download restrictions.',
+    '2026-12-20',
+  ],
 ].map(([id, zh, en, benefit, bonus, type, end, url, source, rule, terms, reviewed]) => ({
   id,
   name: [zh, en],
@@ -1560,7 +1588,7 @@ export function deadlineLabel(expires) {
 }
 
 export function visible(items, now = Date.now()) {
-  return items.filter((x) => !x.expires || Date.parse(x.expires) > now)
+  return items.filter((x) => !x.pending && (!x.starts || Date.parse(x.starts) <= now) && (!x.expires || Date.parse(x.expires) > now))
 }
 export function soon(item, now = Date.now(), days = 7) {
   const left = Date.parse(item.expires) - now

@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "installCommand": "npm ci --ignore-scripts --no-audit --no-fund",
+  "buildCommand": "npm run site && npm run check:site",
+  "outputDirectory": "dist/public",
+  "trailingSlash": true,
+  "headers": [{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"no-referrer"}]}]
+}

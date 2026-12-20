@@ -18,10 +18,10 @@ test('keep unique bookmark IDs in order, even when a source is offline', () => {
 })
 
 test('only supported language indices can be restored', () => {
-  for (const text of ['3', 'null', '"1"', 'true', '-1', '{}', 'bad', '0']) {
+  for (const text of ['8', 'null', '"1"', 'true', '-1', '{}', 'bad', '0']) {
     assert.equal(readPreference('lang', fake({ 'perks.v1.lang': text })), 0)
   }
-  assert.equal(readPreference('lang', fake({ 'perks.v1.lang': '1' })), 1)
+  for (let i=0;i<8;i++) assert.equal(readPreference('lang', fake({ 'perks.v1.lang': String(i) })),i)
 })
 
 function tab(values) {

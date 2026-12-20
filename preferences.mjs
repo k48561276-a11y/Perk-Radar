@@ -7,7 +7,7 @@ export function readPreference(key, storage, fallback) {
     // A failed read must not discard in-memory bookmarks.
     if (fallback !== undefined) return fallback
   }
-  if (key === 'lang') return value === 1 ? 1 : 0
+  if (key === 'lang') return Number.isInteger(value) && value>=0 && value<8 ? value : 0
   if (!Array.isArray(value)) return []
   // Keep unavailable models bookmarked so they reappear after a feed recovers.
   return [...new Set(value.filter((id) => typeof id === 'string' && id.trim()))]

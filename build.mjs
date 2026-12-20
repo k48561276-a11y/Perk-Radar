@@ -1,3 +1,4 @@
+import { siteBase } from './site/config.mjs'
 import { build } from 'vite'
 import { mkdir, readFile, writeFile, rename } from 'node:fs/promises'
 import { loadState } from './scan.mjs'
@@ -14,12 +15,17 @@ if (demo) {
   // The public snapshot excludes unreviewed leads and diagnostic details.
   data.news = []
   data.sources = data.sources.map(({ name, url, ok, lastOK, count }) => ({
-    name, url, ok, lastOK, count,
+    name,
+    url,
+    ok,
+    lastOK,
+    count,
   }))
 }
 const result = await build({
   define: {
     'process.env.NODE_ENV': '"production"',
+    __SITE_URL__: JSON.stringify(siteBase()),
     __PUBLIC_DEMO__: JSON.stringify(demo),
     __COUNT_USAGE__: JSON.stringify(demo && !pages),
   },
@@ -41,16 +47,16 @@ const notices = await Promise.all(
 const html =
   '<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8">' +
   '<!-- ' +
-  notices.join('\n').replaceAll('--', '- -') +
+  [...notices, await readFile('site/qr-license.txt', 'utf8')].join('\n').replaceAll('--', '- -') +
   ' -->' +
   '<meta name="viewport" content="width=device-width,initial-scale=1">' +
-  (demo ? head(pages ? 'https://k48561276-a11y.github.io/Perk-Radar' : undefined) :
-    '<title>Perk Radar · AI 福利雷达</title>') +
+  (demo ? head(pages ? siteBase().slice(0, -1) : undefined) : '<title>Perk Radar · AI 福利雷达</title>') +
   '<link rel="icon" href="data:,">' +
   '<style>' +
   (await readFile('ui.css', 'utf8')) +
   '</style></head><body><div id="root">' +
-  (demo ? initialPage(visible(offers)) : '') + '</div>' +
+  (demo ? initialPage(visible(offers)) : '') +
+  '</div>' +
   '<script id="seed" type="application/json">' +
   JSON.stringify(data).replaceAll('<', '\\u003c') +
   '</script>' +

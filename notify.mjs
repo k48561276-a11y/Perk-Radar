@@ -1,6 +1,6 @@
 import nodemailer from 'nodemailer'
 
-export function channels(env = process.env) {
+export function channels(env = process.env, request = fetch) {
   const senders = {}
   if (env.WECOM_WEBHOOK)
     senders.wecom = async (text) => {
@@ -18,8 +18,7 @@ export function channels(env = process.env) {
     }
   if (env.SMTP_HOST)
     senders.mail = async (text) => {
-      if (!env.SMTP_USER || !env.SMTP_PASSWORD || !env.MAIL_TO)
-        throw Error('Incomplete SMTP settings')
+      if (!env.SMTP_USER || !env.SMTP_PASSWORD || !env.MAIL_TO) throw Error('Incomplete SMTP settings')
       const port = Number(env.SMTP_PORT || 465)
       const client = nodemailer.createTransport({
         host: env.SMTP_HOST,
@@ -38,6 +37,19 @@ export function channels(env = process.env) {
         subject: 'Perk Radar · AI 福利提醒',
         text,
       })
+    }
+  if (env.RADAR_WEBHOOK)
+    senders.webhook = async (text) => {
+      const url = new URL(env.RADAR_WEBHOOK)
+      if (url.protocol !== 'https:' || url.username || url.password) throw Error('Invalid destination')
+      const response = await request(url, {
+        method: 'POST',
+        redirect: 'error',
+        signal: AbortSignal.timeout(12000),
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ text }),
+      })
+      if (!response.ok) throw Error('Delivery failed')
     }
   return senders
 }

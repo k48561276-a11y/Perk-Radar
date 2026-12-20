@@ -1,43 +1,108 @@
 import React, { useEffect, useState, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
-import {
-  Radar,
-  Globe,
-  RefreshCw,
-  ArrowUpRight,
-  Bell,
-  Search,
-  Bookmark,
-  X,
-  ChevronDown,
-} from 'lucide-react'
+import { Radar, Globe, RefreshCw, ArrowUpRight, Bell, Search, Bookmark, X, ChevronDown } from 'lucide-react'
 import { deadlineLabel, visible, soon } from './catalog.mjs'
 import { resolveDialog } from './offer-dialog.mjs'
 import { readPreference, watchPreference, changeBookmark } from './preferences.mjs'
 import { countUsage } from './site/metrics.mjs'
 
-const repo = 'https://github.com/k48561276-a11y/Perk-Radar'
-const kinds = {
-  all: ['全部条件', 'All requirements'],
-  free: ['免费模型', 'Free model'],
-  quota: ['免费额度', 'Free quota'],
-  plan: ['免费方案', 'Free plan'],
-  task: ['完成任务', 'Task'],
-  new: ['新用户', 'New user'],
-  student: ['学生认证', 'Student'],
-  apply: ['提交申请', 'Apply'],
-  verify: ['实名认证', 'Verify ID'],
-  paid: ['付费优惠', 'Paid deal'],
+import { SlidersHorizontal, BookOpen, Rss, ArrowDownToLine, GitFork, Star } from 'lucide-react'
+import { Details, saveFile } from './site/share.jsx'
+import { locales, codes, languages, original, tr } from './locale.mjs'
+import {
+  repo,
+  homepage,
+  terms,
+  timeLabel,
+  ranks,
+  rank,
+  matchesRegion,
+  currencies,
+  historyFor,
+  detailURL,
+} from './discovery.mjs'
+import { engagement } from './site/metrics.mjs'
+const params = new URLSearchParams(location.search)
+const routeLang = locales.indexOf(params.get('lang') || document.documentElement.dataset.locale)
+const base = __SITE_URL__ || homepage
+const initial = params.get('offer')
+const historyKey = 'perks.recent.v1'
+const zones = [
+  ...new Set([
+    'Asia/Shanghai',
+    'UTC',
+    Intl.DateTimeFormat().resolvedOptions().timeZone,
+    'America/New_York',
+    'America/Los_Angeles',
+    'Europe/London',
+    'Europe/Paris',
+    'Asia/Tokyo',
+    'Asia/Seoul',
+    'Asia/Kolkata',
+    'Australia/Sydney',
+  ]),
+]
+function stored(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback
+  } catch {
+    return fallback
+  }
 }
+function remember(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value))
+  } catch {
+    /* session only */
+  }
+}
+function Select({ title, value, options, change }) {
+  return (
+    <label className="facet">
+      <span>{title}</span>
+      <select aria-label={title} value={value} onChange={(e) => change(e.target.value)}>
+        {options.map(([key, label]) => (
+          <option key={key} value={key}>
+            {label}
+          </option>
+        ))}
+      </select>
+    </label>
+  )
+}
+function Digest({ rows, lang, title }) {
+  const exportRows = () => {
+    const lines = rows.map((x) =>
+      [x.name[original(lang)], x.benefit[original(lang)], x.source, detailURL(x, locales[lang], base)].join(
+        '\n',
+      ),
+    )
+    saveFile(
+      new Blob([[title, ...lines].join('\n\n')], { type: 'text/plain;charset=UTF-8' }),
+      'Perk-Radar.txt',
+    )
+  }
+  return (
+    <button disabled={!rows.length} onClick={exportRows}>
+      <ArrowDownToLine size={16} />
+      {tr(lang, 'download')}
+    </button>
+  )
+}
+const kinds = ['all', 'free', 'quota', 'plan', 'task', 'new', 'student', 'apply', 'verify', 'paid']
 const seed = JSON.parse(document.getElementById('seed').textContent)
 const live = !__PUBLIC_DEMO__ && location.protocol.startsWith('http')
 function useSaved(key) {
   const [value, set] = useState(() => readPreference(key))
   const localOnly = useRef(false)
-  useEffect(() => watchPreference(key, (next) => {
-    localOnly.current = false
-    set(next)
-  }), [key])
+  useEffect(
+    () =>
+      watchPreference(key, (next) => {
+        localOnly.current = false
+        set(next)
+      }),
+    [key],
+  )
   function persist(next) {
     set(next)
     try {
@@ -60,10 +125,11 @@ function External({ href, children, ...props }) {
     </a>
   )
 }
-function Clock({ at, en }) {
+function Clock({ at, lang, zone }) {
   return at ? (
     <time dateTime={at}>
-      {new Date(at).toLocaleString(en ? 'en-GB' : 'zh-CN', {
+      {new Date(at).toLocaleString(locales[lang], {
+        timeZone: zone,
         month: '2-digit',
         day: '2-digit',
         hour: '2-digit',
@@ -72,10 +138,10 @@ function Clock({ at, en }) {
       })}
     </time>
   ) : (
-    <>{en ? 'Not scanned' : '尚未扫描'}</>
+    <>{tr(lang, 'noScan')}</>
   )
 }
-function Modal({ onClose, title, children }) {
+function Modal({ lang, onClose, title, children }) {
   const ref = useRef(null)
   useEffect(() => {
     ref.current.showModal()
@@ -90,7 +156,7 @@ function Modal({ onClose, title, children }) {
       }}
     >
       <section>
-        <button aria-label="关闭 Close" className="close" onClick={() => ref.current.close()}>
+        <button aria-label={tr(lang, 'close')} className="close" onClick={() => ref.current.close()}>
           <X />
         </button>
         <h2 id="dialogtitle">{title}</h2>
@@ -99,7 +165,8 @@ function Modal({ onClose, title, children }) {
     </dialog>
   )
 }
-function Header({ en, setEn, sources, setSources }) {
+function Header({ lang, setLang, sources, setSources, show }) {
+  const t = (key) => tr(lang, key)
   return (
     <header>
       <div className="wrap">
@@ -108,17 +175,28 @@ function Header({ en, setEn, sources, setSources }) {
           Perk Radar
         </button>
         <nav>
-          {[en ? 'Offers' : '福利看板', en ? 'Sources' : '监控来源'].map((label, i) => (
+          {[t('nav'), t('sources')].map((label, i) => (
             <button key={i} aria-pressed={sources === !!i} onClick={() => setSources(!!i)}>
               {label}
             </button>
           ))}
         </nav>
         <div className="tools">
-          <button onClick={() => setEn(1 - en)}>
-            <Globe />
-            {en ? '中文' : 'EN'}
+          <button className="book" onClick={() => show('guide')} aria-label={t('guide')} title={t('guide')}>
+            <BookOpen />
           </button>
+          <label className="language">
+            <Globe />
+            {codes[lang]}
+            <ChevronDown size={12} />
+            <select value={lang} aria-label="Language" onChange={(e) => setLang(Number(e.target.value))}>
+              {languages.map((name, i) => (
+                <option key={i} value={i}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
           <a href={repo} target="_blank" rel="noreferrer">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2 0 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.4 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.7 11.7 0 0 1 6 0C17.6 4.8 18.6 5 18.6 5c.7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.5 5.8.5.4.9 1.2.9 2.3v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z" />
@@ -130,7 +208,7 @@ function Header({ en, setEn, sources, setSources }) {
     </header>
   )
 }
-function Banner({ item, en, saved, save }) {
+function Banner({ item, en, lang, saved, save, show }) {
   return (
     <section className="banner">
       <div className="dial" aria-hidden="true">
@@ -143,11 +221,14 @@ function Banner({ item, en, saved, save }) {
       </h2>
       <p>{item.rule[en]}</p>
       <External className="cta" href={item.url}>
-        {en ? 'Get offer' : '前往领取'}
+        {tr(lang, 'official')}
       </External>
+      <button className="banner-more" onClick={() => show({ id: item.id })}>
+        {tr(lang, 'view')} ↗
+      </button>
       <button
         className="bookmark featured"
-        aria-label={(en ? 'Save ' : '收藏 ') + item.name[en]}
+        aria-label={tr(lang, 'save') + ' ' + item.name[en]}
         aria-pressed={saved.includes(item.id)}
         onClick={() => save(item.id, !saved.includes(item.id))}
       >
@@ -156,41 +237,60 @@ function Banner({ item, en, saved, save }) {
     </section>
   )
 }
-function Offers({ items, en, show, now }) {
+function Offers({ items, en, lang, show, now, counts, zone, setZone, money, setMoney, forget }) {
   const [tab, change] = useState(0),
     [kind, filter] = useState('all'),
     [query, search] = useState('')
   const [saved, save] = useSaved('saved')
   const searchInput = useRef(null)
-  const featured = items[0]?.id === 'qwen' && tab === 0 && kind === 'all' && !query
-  const rows = items.filter(
+  const [market, region] = useState(''),
+    [sort, order] = useState('all')
+  const [tune, configure] = useState(false)
+  const t = (key) => tr(lang, key)
+  const featured =
+    items[0]?.id === 'qwen' && tab === 0 && kind === 'all' && !query && !market && sort === 'all'
+  const active = query || kind !== 'all' || sort !== 'all' || market
+  const filtered = items.filter(
     (x) =>
       (!featured || x.id !== 'qwen') &&
       (tab === 0 || (tab === 1 ? soon(x, now) : saved.includes(x.id))) &&
       (kind === 'all' || x.type === kind) &&
-      [...x.name, ...x.benefit, ...x.rule].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
+      matchesRegion(x, market) &&
+      [...x.name, ...x.benefit, ...x.rule, x.id]
+        .join(' ')
+        .normalize('NFKC')
+        .toLowerCase()
+        .includes(query.trim().normalize('NFKC').toLowerCase()),
   )
-  if (tab === 1) rows.sort((a, b) => Date.parse(a.expires) - Date.parse(b.expires))
-  const prompt = en ? 'Search platforms or offers' : '搜索平台或福利'
+  const rows = rank(filtered, sort, now, counts)
+  if (tab === 1 && sort === 'all') rows.sort((a, b) => Date.parse(a.expires) - Date.parse(b.expires))
+  const prompt = t('search')
+  const guide =
+    sort === 'popular'
+      ? 'popularNote'
+      : sort === 'today'
+        ? 'dailyNote'
+        : sort === 'ending'
+          ? 'soon'
+          : 'rankNote'
+  const regions = new Intl.DisplayNames([locales[lang]], { type: 'region' })
   return (
     <>
-      {featured && <Banner item={items[0]} {...{ en, saved, save }} />}
+      {featured && <Banner item={items[0]} {...{ en, lang, saved, save, show }} />}
       <div className="filters">
         <div className="tabs">
-          {(en ? ['All offers', 'Next 7 days', 'Saved'] : ['全部福利', '即将到期', '已收藏']).map(
-            (s, i) => (
-              <button aria-pressed={tab === i} key={i} onClick={() => change(i)}>
-                {s}
-              </button>
-            ),
-          )}
+          {[t('alltab'), t('soon'), t('saved')].map((s, i) => (
+            <button aria-pressed={tab === i} key={i} onClick={() => change(i)}>
+              {s}
+            </button>
+          ))}
         </div>
         <div className="controls">
           <label>
-            <select value={kind} aria-label={kinds.all[en]} onChange={(e) => filter(e.target.value)}>
-              {Object.entries(kinds).map(([k, v]) => (
+            <select value={kind} aria-label={t('all')} onChange={(e) => filter(e.target.value)}>
+              {kinds.map((k) => (
                 <option value={k} key={k}>
-                  {v[en]}
+                  {t(k)}
                 </option>
               ))}
             </select>
@@ -208,22 +308,76 @@ function Offers({ items, en, show, now }) {
             />
           </label>
         </div>
-        {(query || kind !== 'all') && (
-          <button type="button" className="claim" onClick={() => {
-            search('')
-            filter('all')
-            searchInput.current?.focus()
-          }}>
-            {en ? 'Clear filters' : '清除筛选'}
+        {active && (
+          <button
+            type="button"
+            className="claim"
+            onClick={() => {
+              search('')
+              filter('all')
+              region('')
+              order('all')
+              searchInput.current?.focus()
+            }}
+          >
+            {t('clear')}
           </button>
         )}
       </div>
+      <div className="browse">
+        <label className="ranking">
+          <SlidersHorizontal size={16} />
+          <select aria-label={t('sort')} value={sort} onChange={(e) => order(e.target.value)}>
+            {ranks.map((k) => (
+              <option key={k} value={k}>
+                {t(k === 'all' ? 'default' : k)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button aria-expanded={tune} onClick={() => configure(!tune)}>
+          <Globe size={16} />
+          {market ? (market === 'unknown' ? t('unknown') : market) : t('region')} ·{' '}
+          {zone.split('/').pop().replaceAll('_', ' ')}
+          {money ? ' · ' + money : ''} <ChevronDown size={14} />
+        </button>
+        <span className="result-count" aria-live="polite">
+          {rows.length + (featured ? 1 : 0)} / {items.length}
+        </span>
+      </div>
+      {tune && (
+        <div className="tune">
+          <Select
+            title={t('market')}
+            value={market}
+            change={region}
+            options={[
+              ['', t('region')],
+              ...['US', 'CA', 'CN'].map((x) => [x, regions.of(x)]),
+              ['unknown', t('unknown')],
+            ]}
+          />
+          <Select title={t('zone')} value={zone} change={setZone} options={zones.map((x) => [x, x])} />
+          <Select
+            title={t('money')}
+            value={money}
+            change={setMoney}
+            options={[['', t('money')], ...currencies.map((x) => [x, x])]}
+          />
+        </div>
+      )}
+      {sort !== 'all' && (
+        <aside className="sortnote">
+          {t(guide)}
+          {['today', 'popular'].includes(sort) && (
+            <Digest rows={rows} lang={lang} title={t(sort) + ' · ' + t(guide)} />
+          )}
+          {sort === 'popular' && <button onClick={forget}>{t('resetHistory')}</button>}
+        </aside>
+      )}
       <div className="list">
         <div className="row head">
-          {(en
-            ? ['Platform & benefit', 'Requirement', 'Deadline', 'Action']
-            : ['平台与福利', '领取条件', '截止日期', '操作']
-          ).map((s) => (
+          {[t('platform'), t('condition'), t('end'), t('action')].map((s) => (
             <span key={s}>{s}</span>
           ))}
         </div>
@@ -233,37 +387,28 @@ function Offers({ items, en, show, now }) {
           return (
             <article className="row" key={x.id}>
               <button className="item" onClick={() => show({ id: x.id })}>
-                <b className={'letter l' + (i % 4)}>
-                  {x.id === 'spark' ? 'X' : x.name[1][0].toUpperCase()}
-                </b>
+                <b className={'letter l' + (i % 4)}>{x.id === 'spark' ? 'X' : x.name[1][0].toUpperCase()}</b>
                 <span>
                   {label}
                   <small>{x.benefit[en]}</small>
+                  {sort === 'popular' && <small>× {counts[x.id]}</small>}
+                  {sort === 'latest' && <small>{terms(x).listed?.slice(0, 10)}</small>}
                 </span>
               </button>
               <div>
-                <span className={'badge ' + x.type}>{kinds[x.type][en]}</span>
+                <span className={'badge ' + x.type}>{t(x.type)}</span>
               </div>
               <span className="end">
-                {x.expires
-                  ? new Date(x.expires).toLocaleDateString(en ? 'en-GB' : 'zh-CN', {
-                      month: 'short',
-                      day: 'numeric',
-                      timeZone: 'Asia/Shanghai',
-                    }) + deadlineLabel(x.expires).slice(10)
-                  : en
-                    ? 'Unspecified'
-                    : '未公布'}
+                {x.expires ? timeLabel(x.expires, locales[lang], zone, true) : t('unknown')}
               </span>
               <div className="actions">
                 <button className="claim" onClick={() => show({ id: x.id })}>
-                  {['paid', 'plan', 'apply', 'student'].includes(x.type)
-                    ? (en ? 'View' : '查看') : en ? 'Claim' : '领取'}
+                  {['paid', 'plan', 'apply', 'student'].includes(x.type) ? t('view') : t('claim')}
                   {!__PUBLIC_DEMO__ && <ArrowUpRight size={18} />}
                 </button>
                 <button
                   className="bookmark"
-                  aria-label={(en ? 'Save ' : '收藏 ') + label}
+                  aria-label={tr(lang, 'save') + ' ' + label}
                   aria-pressed={marked}
                   onClick={() => save(x.id, !marked)}
                 >
@@ -273,25 +418,16 @@ function Offers({ items, en, show, now }) {
             </article>
           )
         })}
-        {!rows.length && (
-          <p className="empty">
-            {en
-              ? 'No results. Change the filters or bookmark an offer.'
-              : '暂无结果，试试切换筛选条件或收藏福利。'}
-          </p>
-        )}
+        {!rows.length && <p className="empty">{t('empty')}</p>}
       </div>
     </>
   )
 }
-function Sources({ data, en }) {
+function Sources({ data, en, lang, zone }) {
+  const t = (key) => tr(lang, key)
   return (
     <>
-      <p>
-        {en
-          ? 'New announcements are leads, not confirmed offers. The first scan creates a baseline.'
-          : '首次检查建立基线。后续新增的公告仅为待核实线索，领取前请核对官方条款。'}
-      </p>
+      <p>{t('news')}</p>
       {data.news.map((x) => (
         <p key={x.id}>
           <External href={x.url}>
@@ -303,9 +439,9 @@ function Sources({ data, en }) {
         {data.sources.map((x) => (
           <article className="row" key={x.url}>
             <External href={x.url}>{x.name}</External>
-            <span>{x.ok ? (en ? 'Reachable' : '连接正常') : en ? 'Failed' : '检查失败'}</span>
-            <Clock at={x.lastOK} en={en} />
-            <span>{x.ok ? x.count + (en ? ' matches' : ' 条匹配') : '—'}</span>
+            <span>{t(x.ok ? 'ok' : 'failed')}</span>
+            <Clock at={x.lastOK} {...{ lang, zone }} />
+            <span>{x.ok ? x.count : '—'}</span>
           </article>
         ))}
         {!data.sources.length && (
@@ -316,15 +452,65 @@ function Sources({ data, en }) {
   )
 }
 function App() {
-  const [en, setEn] = useSaved('lang'),
-    [sources, setSources] = useState(false),
-    [selection, show] = useState(null)
+  const [storedLang, storeLang] = useSaved('lang')
+  const [forced, force] = useState(routeLang)
+  const lang = forced >= 0 ? forced : storedLang
+  const en = original(lang),
+    t = (key) => tr(lang, key)
+  const [optIn, allow] = useState(() => {
+    try {
+      return localStorage.getItem('perks.analytics') === 'yes'
+    } catch {
+      return false
+    }
+  })
+  const [sources, setSources] = useState(false)
+  const [selection, select] = useState(initial ? { id: initial } : null)
+  const [history, setHistory] = useState(() => stored(historyKey, []))
+  const [zone, chooseZone] = useState(() => zones.find((x) => x === stored('perks.zone', null)) || zones[0])
+  const [money, chooseMoney] = useState(() => currencies.find((x) => x === stored('perks.money', null)) || '')
+  function setZone(z) {
+    chooseZone(z)
+    remember('perks.zone', z)
+  }
+  function setMoney(c) {
+    chooseMoney(c)
+    remember('perks.money', c)
+  }
+  function setLang(id) {
+    force(-1)
+    storeLang(id)
+    if (__PUBLIC_DEMO__ && !__COUNT_USAGE__ && location.protocol !== 'file:') {
+      const path = new URL(base)
+      if (path.origin === location.origin) {
+        path.pathname += id ? locales[id].toLowerCase() + '/' : ''
+        if (selection?.id) path.searchParams.set('offer', selection.id)
+        window.history.replaceState(null, '', path)
+      }
+    }
+  }
+  function forget() {
+    setHistory([])
+    remember(historyKey, [])
+  }
+  function measured(kind) {
+    if (__COUNT_USAGE__) engagement(kind)
+  }
+  function show(value) {
+    if (value?.id) {
+      const rows = historyFor(history, Date.now(), value.id).entries
+      setHistory(rows)
+      remember(historyKey, rows)
+      measured('detail')
+    }
+    select(value)
+  }
   const [data, setData] = useState(seed),
     [now, tick] = useState(Date.now),
     [offline, fail] = useState(false)
   useEffect(() => {
-    document.documentElement.lang = en ? 'en' : 'zh-CN'
-  }, [en])
+    document.documentElement.lang = locales[lang]
+  }, [lang])
   useEffect(() => {
     async function reload() {
       tick(Date.now())
@@ -362,102 +548,124 @@ function App() {
   const stale = !data.at || now - Date.parse(data.at) > 7200000
   return (
     <>
-      <Header {...{ en, setEn, sources, setSources }} />
+      <Header {...{ lang, setLang, sources, setSources, show }} />
       <main className="wrap">
         <div className="title">
-          <h1>{sources ? (en ? 'Sources' : '监控来源') : en ? 'AI Perk Radar' : 'AI 福利雷达'}</h1>
+          <h1>{t(sources ? 'sources' : 'title')}</h1>
           <span className="stamp">
             <RefreshCw />
-            {!live || offline || stale ? (en ? 'Snapshot' : '快照') : en ? 'Updated' : '更新于'}{' '}
-            <Clock at={data.at} en={en} />
+            {t(!live || offline || stale ? 'snapshot' : 'update')} <Clock at={data.at} {...{ lang, zone }} />
           </span>
           <button className="subscribe" onClick={() => show('subscribe')}>
             <Bell />
-            {en ? 'Alerts' : '订阅提醒'}
+            {t('alerts')}
           </button>
         </div>
-        {sources ? <Sources {...{ data, en }} /> : <Offers {...{ items, en, show, now }} />}
+        {sources ? (
+          <Sources {...{ data, en, lang, zone }} />
+        ) : (
+          <Offers
+            counts={historyFor(history, now).counts}
+            {...{ items, en, lang, show, now, zone, setZone, money, setMoney, forget }}
+          />
+        )}
         <footer>
-          {en
-            ? 'Dates in Beijing time · Check eligibility, remaining stock and renewal terms on the official site.'
-            : '截止日期按北京时间显示 · 资格、库存及续费以官方页面为准。'}{' '}
-          <External href={repo + (__PUBLIC_DEMO__ ? '/issues/1' : '/issues/new?template=feedback.yml')}>
-            {en ? 'Send feedback' : '反馈体验'}
-          </External>{' '}
+          {t('dates')} · {zone}
+          <External href={repo + '/issues/new?template=feedback.yml'}>{t('feedback')}</External>
+          <External href={repo}>
+            <Star size={15} />
+            Star
+          </External>
+          <External href={repo + '/fork'}>
+            <GitFork size={15} />
+            Fork
+          </External>
+          <button onClick={() => show('guide')}>{t('guide')}</button>
           {__COUNT_USAGE__ && (
             <button onClick={() => show('privacy')}>{en ? 'Anonymous counts' : '匿名访问统计'}</button>
           )}
           {data.sources.some((s) => !s.ok) && (
-            <button onClick={() => setSources(true)}>
-              {en ? 'Some checks failed' : '部分来源检查失败'}
-            </button>
+            <button onClick={() => setSources(true)}>{en ? 'Some checks failed' : '部分来源检查失败'}</button>
           )}
         </footer>
       </main>
-      {dialog === 'unavailable' ? (
-        <Modal title={en ? 'Offer unavailable' : '福利暂不可用'} onClose={() => show(null)}>
-          <p>{en
-            ? 'This offer has expired or is missing from the latest scan. Close this window to choose another offer.'
-            : '这项福利已到期，或最新扫描未找到它。关闭窗口后可查看其他福利。'}</p>
-        </Modal>
-      ) : dialog === 'privacy' ? (
-        <Modal title={en ? 'Anonymous counts' : '匿名访问统计'} onClose={() => show(null)}>
-          <p>{en
-            ? 'This site counts visible tab sessions and first interactions. A browser timestamp limits trial counting to once in 14 days. These totals are estimates, not verified people.'
-            : '站点按标签页会话统计访问。首次搜索、筛选、查看或收藏计为试用，浏览器用本地时间戳在 14 天内去重。统计值仅作估计，不能证明实际人数。'}</p>
-          <p>{en
-            ? 'The counter stores daily totals only. It receives no visitor ID, search text or bookmarks. Global Privacy Control and Do Not Track disable counting.'
-            : '计数器仅保存每天的总数，不记录访客标识、搜索词或收藏。浏览器开启 GPC 或“请勿追踪”时不计数。'}</p>
-          <External className="cta" href="/stats.json">{en ? 'View totals' : '查看汇总数据'}</External>
-        </Modal>
-      ) : dialog === 'subscribe' ? (
-        <Modal title={en ? 'Alert settings' : '订阅提醒'} onClose={() => show(null)}>
-          {__PUBLIC_DEMO__ && (
-            <p>
-              {en
-                ? 'This demo shows a snapshot. Bookmarks stay in this browser. For hourly alerts, run the tracker locally.'
-                : '这里展示的是快照。收藏只保存在当前浏览器，开启每小时提醒需要在本机运行。'}
-            </p>
-          )}
-          <p>
-            {en
-              ? 'Run npm start on a computer that stays on. New free models, possible deals and deadlines within 48 hours are reported hourly.'
-              : '在持续联网的电脑上运行 npm start，每小时检查一次。新增免费模型、待核实公告和 48 小时内的截止提醒会写入本地记录。'}
-          </p>
-          <p>
-            {en
-              ? 'Configure SMTP email or a WeCom robot in your local .env file, then restart. This page does not store credentials.'
-              : '需要推送时，在本机 .env 设置 SMTP 邮件或企业微信群机器人，保存后重启。此页面不收集密钥。'}
-          </p>
-          <External className="cta" href={repo + '#notifications'}>
-            {en ? 'Setup guide' : '查看配置步骤'}
-          </External>
-        </Modal>
-      ) : (
-        dialog && (
-          <Modal title={dialog.name[en]} onClose={() => show(null)}>
-            <strong>{dialog.benefit[en]}</strong>
-            <p>{dialog.rule[en]}</p>
-            {dialog.expires && (
+      {dialog && (
+        <Modal
+          lang={lang}
+          onClose={() => show(null)}
+          title={
+            typeof dialog === 'string'
+              ? t({ unavailable: 'dead', subscribe: 'alerts', guide: 'guide', privacy: 'Privacy' }[dialog])
+              : dialog.name[en]
+          }
+        >
+          {dialog === 'unavailable' ? (
+            <p>{t('dates')}</p>
+          ) : dialog === 'guide' ? (
+            <>
+              <p>{t('intro')}</p>
+              <p>{t('dates')}</p>
+              <p>{t('popularNote')}</p>
+              <External href={repo + '/blob/main/CONTRIBUTING.md'}>GitHub · {t('guide')}</External>
+            </>
+          ) : dialog === 'privacy' ? (
+            <>
               <p>
-                {en ? 'Deadline (UTC+8) ' : '截止（北京时间）'}
-                {deadlineLabel(dialog.expires)}
+                {en
+                  ? 'The optional demo counts visible tab sessions, first interactions, offer opens, completed shares and returning browsers in daily totals. No account, search, bookmark or visitor identifier is sent. DNT and GPC disable counters. Browser events cannot measure people.'
+                  : '备用演示汇总可见会话、互动、详情打开、完成分享与回访浏览器事件。不发送账户、搜索词、收藏或访客标识。DNT 和 GPC 可停用。互动不代表人数。'}
               </p>
-            )}
-            <p>
-              {en ? 'Checked ' : '核对日期 '}
-              {dialog.reviewed || data.at?.slice(0, 10)} ·{' '}
-              <External href={dialog.source}>{en ? 'Source' : '官方依据'}</External>
-              {' · '}
-              <External href={repo + '/issues/new?template=offer.yml&provider=' + encodeURIComponent(dialog.name[en])}>
-                {en ? 'Report a change' : '反馈变更'}
-              </External>
-            </p>
-            <External className="cta" href={dialog.url}>
-              {en ? 'Visit official site' : '打开官方入口'}
-            </External>
-          </Modal>
-        )
+              <label className="opt">
+                <input
+                  type="checkbox"
+                  checked={optIn}
+                  disabled={Boolean(navigator.globalPrivacyControl || navigator.doNotTrack === '1')}
+                  onChange={(e) => {
+                    try {
+                      localStorage.setItem('perks.analytics', e.target.checked ? 'yes' : 'no')
+                      if (!e.target.checked) localStorage.removeItem('perks.previousDay')
+                      allow(e.target.checked)
+                    } catch {
+                      allow(false)
+                    }
+                  }}
+                />
+                {en
+                  ? 'Include my anonymous open, share and return events'
+                  : '允许汇总我的匿名详情、分享和回访事件'}
+              </label>
+              <External href="/stats.json">JSON</External>
+            </>
+          ) : dialog === 'subscribe' ? (
+            <>
+              <p>{t('setup')}</p>
+              <div className="sharetools">
+                <External href={repo + '#notifications'}>{t('guide')}</External>
+                <External href={live ? '/feed.xml' : base + 'feed.xml'}>
+                  <Rss size={15} /> RSS
+                </External>
+              </div>
+            </>
+          ) : (
+            <>
+              <strong>{dialog.benefit[en]}</strong>
+              {lang > 1 && <div className="term-note">{t('fallback')}</div>}
+              <p lang={locales[en]}>{dialog.rule[en]}</p>
+              <div className="sharetools primary">
+                <External className="cta" href={dialog.url}>
+                  {t('official')}
+                </External>
+                <External href={dialog.source}>{t('source')}</External>
+              </div>
+              <Details
+                item={dialog}
+                key={dialog.id}
+                {...{ lang, zone, money, base }}
+                onShare={() => measured('share')}
+              />
+            </>
+          )}
+        </Modal>
       )}
     </>
   )

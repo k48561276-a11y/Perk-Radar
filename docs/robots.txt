@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://k48561276-a11y.github.io/Perk-Radar/sitemap.xml

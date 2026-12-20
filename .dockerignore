@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!package*.json
+!*.mjs
+!*.jsx
+!*.css
+!LICENSE
+!site/
+!site/**

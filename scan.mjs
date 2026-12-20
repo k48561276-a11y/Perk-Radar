@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile, rename, open, unlink, stat } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { offers } from './catalog.mjs'
-import { feeds, readSource } from './sources.mjs'
+import { feeds, scanSources } from './sources.mjs'
 import { update, snapshot } from './events.mjs'
 import { channels, deliver } from './notify.mjs'
 
@@ -16,14 +16,8 @@ export async function loadState() {
 
 async function run() {
   const previous = await loadState()
-  const sources = await Promise.all(
-    feeds.map((f) =>
-      readSource(
-        f,
-        previous.feeds?.find((x) => x.url === f.url),
-      ),
-    ),
-  )
+  const sources = await scanSources(feeds, previous.feeds)
+  for (const source of sources) if (!source.ok) console.warn('Source unavailable', source.name, source.reason)
   const state = update(previous, sources, offers)
   const senders = channels()
   state.queue = previous.queue || {}
