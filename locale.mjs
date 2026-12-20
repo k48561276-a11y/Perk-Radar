@@ -45,6 +45,7 @@ export const strings = {
   apply: ["提交申请","Apply","提交申請","申請制","신청","Sur demande","Solicitud","Bewerbung"],
   verify: ["实名认证","Verify ID","實名驗證","本人確認","본인 인증","Identité","Verificar ID","Identität"],
   paid: ["付费优惠","Paid deal","付費優惠","有料割引","유료 할인","Réduction","Descuento","Rabatt"],
+  discount: ["用量折扣","Usage discount","用量折扣","利用割引","사용량 할인","Tarif réduit","Descuento de uso","Nutzungsrabatt"],
   popular: ["本机周榜","My top this week","本機週榜","この端末の週間上位","내 주간 인기","Mon top sur 7 j","Mi top semanal","Meine Top 7 Tage"],
   api: ["免费 API","Free APIs","免費 API","無料 API","무료 API","API gratuites","API gratis","Gratis-APIs"],
   ending: ["最先到期","Ending first","最早到期","期限が近い順","마감 임박","Fin proche","Vencen antes","Bald vorbei"],

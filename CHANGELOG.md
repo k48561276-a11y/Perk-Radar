@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Separate automatic usage discounts from tasks. Add TRAE check-ins, invitations and model discounts, PixAI holiday rewards, Claude Duet credits and Mistral Vibe Free. Start-time corrections now update alerts and RSS once, and rankings use the same eligibility window as the main list.
+
 - Share an individual offer by link or a locally generated QR card. Browse the daily digest, sortable API and student lists and a seven-day personal history.
 - Added eight interface languages, market filters, timezone selection and dated currency estimates. Source terms remain Chinese and English.
 - Added English and Chinese static detail pages, alternate language links, RSS, JSON, packaging checks, container configuration and a static deployment preset.

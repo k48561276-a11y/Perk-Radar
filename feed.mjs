@@ -18,7 +18,9 @@ export function feed(data, now = Date.now(), root = homepage, events = []) {
   const entries = rows.map((x) => {
     const link = detailURL(x, 'en', root)
     const title = x.name.join(' · ')
-    const body = [...x.benefit, ...x.rule, x.expires, x.source, x.url].filter(Boolean).join(' · ')
+    const body = [...x.benefit, ...x.rule, x.starts && 'Start ' + x.starts, x.expires, x.source, x.url]
+      .filter(Boolean)
+      .join(' · ')
     const guid = createHash('sha256')
       .update(JSON.stringify([x.id, title, body, x.type]))
       .digest('hex')

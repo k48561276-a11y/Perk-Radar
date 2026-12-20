@@ -1,5 +1,11 @@
 // First inclusion at import (git log --reverse for existing records). Independent of later reviews.
 export const added = {
+  "trae-daily": "2026-12-20T11:10:00+08:00",
+  "trae-invite": "2026-12-20T11:10:00+08:00",
+  "trae-offpeak": "2026-12-20T11:10:00+08:00",
+  "pixai-christmas": "2026-12-20T11:10:00+08:00",
+  "claude-duet-dec": "2026-12-20T11:10:00+08:00",
+  "mistral-vibe": "2026-12-20T11:10:00+08:00",
   "grok-free": "2026-12-20T10:06:33+08:00",
   "suno-free": "2026-12-20T10:06:33+08:00",
   "gemini": "2026-12-18T15:36:25+08:00",
