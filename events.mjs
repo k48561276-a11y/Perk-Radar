@@ -32,11 +32,9 @@ export function update(prev, feeds, offers, now = Date.now()) {
   }
   // A new listing or changed offer can carry its first deadline warning in the same alert.
   function deadline(item, summary, combined) {
-    return soon(item, now, 2) && record(
-      'ends:' + item.id + ':' + item.expires,
-      '48 小时内截止 · ' + summary,
-      item.url,
-      combined,
+    return (
+      soon(item, now, 2) &&
+      record('ends:' + item.id + ':' + item.expires, '48 小时内截止 · ' + summary, item.url, combined)
     )
   }
   for (const item of visible(offers, now)) {
@@ -66,14 +64,23 @@ export function update(prev, feeds, offers, now = Date.now()) {
       const suffix = ending ? ' · 48 小时内截止' : ''
       if (listed) {
         if (listed.has(item.id)) {
-          const prior = previous.items.find(x => x.id === item.id)
+          const prior = previous.items.find((x) => x.id === item.id)
           if (prior?.promptCap && item.promptCap && prior.promptCap !== item.promptCap)
-            notices.push({id: 'api-limit:' + item.id + ':' + item.promptCap, at: stamp, url: item.url,
-              title: 'API 单次输入上限变化 · ' + item.name[0] + ' · ' + prior.promptCap + ' → ' + item.promptCap})
+            notices.push({
+              id: 'api-limit:' + item.id + ':' + item.promptCap,
+              at: stamp,
+              url: item.url,
+              title:
+                'API 单次输入上限变化 · ' + item.name[0] + ' · ' + prior.promptCap + ' → ' + item.promptCap,
+            })
           const before = prior?.context
           if (before && item.context && before !== item.context) {
-            notices.push({ id: 'context:' + item.id + ':' + item.context, at:stamp, url:item.url,
-              title: '模型上下文变化 · ' + item.name[0] + ' · ' + before + ' → ' + item.context })
+            notices.push({
+              id: 'context:' + item.id + ':' + item.context,
+              at: stamp,
+              url: item.url,
+              title: '模型上下文变化 · ' + item.name[0] + ' · ' + before + ' → ' + item.context,
+            })
           }
           continue
         }
@@ -97,6 +104,9 @@ export function update(prev, feeds, offers, now = Date.now()) {
     seen: [...seen],
     offerDigests: Object.fromEntries(digests),
     notices,
+    timeline: [...notices, ...(prev.timeline || [])]
+      .filter((x) => now - Date.parse(x.at) < 14 * 86400000)
+      .slice(0, 150),
     news: [...discovered, ...(prev.news || [])]
       .filter((x) => now - Date.parse(x.at) < 14 * 86400000)
       .slice(0, 60),
@@ -104,13 +114,18 @@ export function update(prev, feeds, offers, now = Date.now()) {
 }
 
 export function snapshot(state, offers) {
-  const models = state.feeds.flatMap((x) => x.kind === 'models' && x.ok ? x.items : [])
+  const models = state.feeds.flatMap((x) => (x.kind === 'models' && x.ok ? x.items : []))
   return {
     at: state.at,
     items: [...offers, ...models],
     news: state.news,
-    sources: state.feeds.map(({ name, url, ok, lastOK, items, reason }) => (
-      { name, url, ok, lastOK, count: items.length, ...(reason ? {reason} : {}) }
-    )),
+    sources: state.feeds.map(({ name, url, ok, lastOK, items, reason }) => ({
+      name,
+      url,
+      ok,
+      lastOK,
+      count: items.length,
+      ...(reason ? { reason } : {}),
+    })),
   }
 }

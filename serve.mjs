@@ -1,3 +1,5 @@
+import { feed } from './feed.mjs'
+import { siteBase } from './site/config.mjs'
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { scan, loadState } from './scan.mjs'
@@ -12,6 +14,11 @@ createServer(async (req, res) => {
   if (req.method !== 'GET' || !['localhost:' + port, '127.0.0.1:' + port].includes(req.headers.host))
     return res.writeHead(403).end()
   try {
+    if (req.url === '/feed.xml') {
+      const state = await loadState()
+      res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8')
+      return res.end(feed({ items: offers }, Date.now(), siteBase(), state.timeline))
+    }
     if (req.url === '/radar.json') {
       const state = await loadState()
       if (!state.at) return res.writeHead(503).end()
@@ -24,7 +31,9 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(500).end()
   }
-}).listen(port, '127.0.0.1', () => console.log('http://127.0.0.1:' + port))
+}).listen(port, process.env.RADAR_CONTAINER === '1' ? '0.0.0.0' : '127.0.0.1', () =>
+  console.log('http://127.0.0.1:' + port),
+)
 async function cycle() {
   try {
     await scan()
@@ -32,5 +41,7 @@ async function cycle() {
     console.error('Scan failed:', e.code || e.name)
   }
 }
-setInterval(cycle, 3600000)
-await cycle()
+if (process.env.RADAR_SNAPSHOT_ONLY !== '1') {
+  setInterval(cycle, 3600000)
+  await cycle()
+}

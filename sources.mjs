@@ -51,21 +51,28 @@ function gatewayModels(rows) {
     if (id.includes('..') || !['language', 'evaluation'].includes(type)) continue
     // Gateway IDs need not end in :free. Exclude requests with any additional listed fee.
     if (!zero(pricing?.input) || !zero(pricing?.output) || !Object.values(pricing).every(zero)) continue
-    const label = 'Vercel · ' + (typeof name === 'string' && strip(name) || id)
+    const label = 'Vercel · ' + ((typeof name === 'string' && strip(name)) || id)
     const raven = id === 'langchain/raven-1'
     result.set(id, {
       id: 'vercel:' + id,
       name: [label, label],
       url: 'https://vercel.com/ai-gateway/models/' + id,
-      source: raven ? 'https://vercel.com/changelog/raven-1-now-available-on-ai-gateway-for-free' : gatewayUrl,
+      source: raven
+        ? 'https://vercel.com/changelog/raven-1-now-available-on-ai-gateway-for-free'
+        : gatewayUrl,
       ...(raven ? { expires: '2026-12-31T23:59:59+08:00' } : {}),
       type: 'free',
-      benefit: type === 'evaluation'
-        ? ['免费评估与分类', 'Free evaluations and classification']
-        : ['基础调用免费 · 请核对用途', 'Free base usage · check capabilities'],
+      benefit:
+        type === 'evaluation'
+          ? ['免费评估与分类', 'Free evaluations and classification']
+          : ['基础调用免费 · 请核对用途', 'Free base usage · check capabilities'],
       rule: [
-        '在 Vercel AI Gateway 核对 ' + id + ' 的价格和功能。供应商可能保留输入输出或用于训练，切勿发送敏感信息。额外功能可能收费。',
-        'Check rates and capabilities for ' + id + ' on Vercel AI Gateway. Providers may retain inputs and outputs or use them for training. Avoid sensitive data. Add-ons may cost extra.',
+        '在 Vercel AI Gateway 核对 ' +
+          id +
+          ' 的价格和功能。供应商可能保留输入输出或用于训练，切勿发送敏感信息。额外功能可能收费。',
+        'Check rates and capabilities for ' +
+          id +
+          ' on Vercel AI Gateway. Providers may retain inputs and outputs or use them for training. Avoid sensitive data. Add-ons may cost extra.',
       ],
     })
   }
@@ -92,27 +99,38 @@ export function freeModels(raw, feed = feeds[0]) {
     if (!standard && !alternate) continue
     if (id.includes('..') || !zero(p?.prompt) || !zero(p?.completion)) continue
     if (p.request != null && !zero(p.request)) continue
-    if (!unique.has(id)) unique.set(id, { id,
-      promptCap: Number.isSafeInteger(row.per_request_limits?.prompt_tokens) && row.per_request_limits.prompt_tokens > 0
-        ? row.per_request_limits.prompt_tokens : undefined,
-      context: Number.isSafeInteger(row.context_length) && row.context_length > 0 ? row.context_length : undefined, name: typeof name === 'string' ? strip(name) : id })
+    if (!unique.has(id))
+      unique.set(id, {
+        id,
+        promptCap:
+          Number.isSafeInteger(row.per_request_limits?.prompt_tokens) &&
+          row.per_request_limits.prompt_tokens > 0
+            ? row.per_request_limits.prompt_tokens
+            : undefined,
+        context:
+          Number.isSafeInteger(row.context_length) && row.context_length > 0 ? row.context_length : undefined,
+        name: typeof name === 'string' ? strip(name) : id,
+      })
   }
   const result = [...unique.values()]
   if (!result.length) throw Error('No free variants found')
-  if (kilo) return result.map(({ name, id, context, promptCap }) => ({
-    ...(promptCap ? { promptCap } : {}),
-    ...(context ? { context } : {}),
-    id: 'kilo:' + id,
-    name: ['Kilo · ' + (name || id), 'Kilo · ' + (name || id)],
-    url: 'https://kilo.ai/docs/getting-started/using-kilo-for-free',
-    source: feed.url,
-    type: 'free',
-    benefit: ['免费文本调用 · 请核对型号', 'Free text usage · verify model ID'],
-    rule: [
-      '在 Kilo Gateway 中选择 ' + id + '，确认显示免费。可能限速，附加功能可能收费。请勿发送敏感内容。',
-      'Select ' + id + ' in Kilo Gateway and verify the free label. Limits and add-on charges may apply. Avoid sensitive data.',
-    ],
-  }))
+  if (kilo)
+    return result.map(({ name, id, context, promptCap }) => ({
+      ...(promptCap ? { promptCap } : {}),
+      ...(context ? { context } : {}),
+      id: 'kilo:' + id,
+      name: ['Kilo · ' + (name || id), 'Kilo · ' + (name || id)],
+      url: 'https://kilo.ai/docs/getting-started/using-kilo-for-free',
+      source: feed.url,
+      type: 'free',
+      benefit: ['免费文本调用 · 请核对型号', 'Free text usage · verify model ID'],
+      rule: [
+        '在 Kilo Gateway 中选择 ' + id + '，确认显示免费。可能限速，附加功能可能收费。请勿发送敏感内容。',
+        'Select ' +
+          id +
+          ' in Kilo Gateway and verify the free label. Limits and add-on charges may apply. Avoid sensitive data.',
+      ],
+    }))
   return result.map(({ name, id, context, promptCap }) => ({
     ...(promptCap ? { promptCap } : {}),
     ...(context ? { context } : {}),
@@ -124,13 +142,19 @@ export function freeModels(raw, feed = feeds[0]) {
     benefit: decisions
       ? ['免费判断与评分 · 有限流', 'Free evaluations · rate limits apply']
       : ['免费模型 · 按平台限速', 'Free model · rate limits apply'],
-    rule: decisions ? [
-      '在 OpenRouter Decisions API 中选择 ' + id + ' 做分类或评分。该接口不生成聊天回复。仅核对基础调用价格，其他功能可能收费。勿上传敏感记录。',
-      'Use ' + id + ' with the OpenRouter Decisions API for classification or scoring. It does not produce chat replies. Add-ons may cost extra. Avoid sensitive data.',
-    ] : [
-      '登录 OpenRouter 选用 :free 版本，仅核对了文本输入输出价格。留意限流和附加功能费用。',
-      'Use the :free variant. Text input and output checked. Rate limits and add-on charges may apply.',
-    ],
+    rule: decisions
+      ? [
+          '在 OpenRouter Decisions API 中选择 ' +
+            id +
+            ' 做分类或评分。该接口不生成聊天回复。仅核对基础调用价格，其他功能可能收费。勿上传敏感记录。',
+          'Use ' +
+            id +
+            ' with the OpenRouter Decisions API for classification or scoring. It does not produce chat replies. Add-ons may cost extra. Avoid sensitive data.',
+        ]
+      : [
+          '登录 OpenRouter 选用 :free 版本，仅核对了文本输入输出价格。留意限流和附加功能费用。',
+          'Use the :free variant. Text input and output checked. Rate limits and add-on charges may apply.',
+        ],
   }))
 }
 
@@ -143,8 +167,7 @@ export function headlines(feed, raw) {
     if (!url || url.length > 900) return
     entries++
     const label = strip(title).slice(0, 180)
-    if (key.test(label))
-      results.set(url, { id: 'post:' + url, title: label, url, publisher: feed.name })
+    if (key.test(label)) results.set(url, { id: 'post:' + url, title: label, url, publisher: feed.name })
   }
   if (feed.kind === 'docs') {
     for (const [, title, url] of raw.matchAll(/\[([^\]\n]+)\]\(([^\s)]+)\)/g)) add(title, url)
@@ -165,7 +188,7 @@ export function headlines(feed, raw) {
   return [...results.values()]
 }
 
-const sleep = ms => new Promise(done => setTimeout(done, ms))
+const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
 
 // Store only response validators. A failed read must never replace a successful catalog.
 export async function requestText(url, previous, { request = fetch, pause = sleep } = {}) {
@@ -203,8 +226,11 @@ export async function requestText(url, previous, { request = fetch, pause = slee
       if ((size += chunk.length) > 5000000) throw Error('Response too large')
       data.push(chunk)
     }
-    return { raw: Buffer.concat(data).toString('utf8'), etag: response.headers.get('etag'),
-      modified: response.headers.get('last-modified') }
+    return {
+      raw: Buffer.concat(data).toString('utf8'),
+      etag: response.headers.get('etag'),
+      modified: response.headers.get('last-modified'),
+    }
   }
 }
 
@@ -216,32 +242,55 @@ export async function readSource(feed, previous, load = requestText) {
     const page = await load(url, previous)
     const lastOK = new Date().toISOString()
     if (page.cached && previous?.lastOK && Array.isArray(previous.items))
-      return { ...base, items: previous.items, etag: previous.etag, modified: previous.modified,
-        cached: true, lastOK, ok: true }
+      return {
+        ...base,
+        items: previous.items,
+        etag: previous.etag,
+        modified: previous.modified,
+        cached: true,
+        lastOK,
+        ok: true,
+      }
     const raw = typeof page === 'string' ? page : page.raw
     if (typeof raw !== 'string') throw Error('Invalid response')
-    const items = parse ? parse(raw, feed) :
-      kind === 'models' ? freeModels(raw, feed) : headlines(feed, raw)
-    if (!Array.isArray(items) || items.some(x => !x.id || !(parse ? official(x.url, url) : x.url?.startsWith('https://'))))
+    const items = parse ? parse(raw, feed) : kind === 'models' ? freeModels(raw, feed) : headlines(feed, raw)
+    if (
+      !Array.isArray(items) ||
+      items.some((x) => !x.id || !(parse ? official(x.url, url) : x.url?.startsWith('https://')))
+    )
       throw Error('Invalid items')
-    return { ...base, items, lastOK, ok: true, etag:page.etag, modified:page.modified }
+    return { ...base, items, lastOK, ok: true, etag: page.etag, modified: page.modified }
   } catch (error) {
     const reason = /^(HTTP \d{3}|Network unavailable|Response too large)$/.test(error?.message)
-      ? error.message : 'Source rejected'
-    return { ...base, items: previous?.items || [], lastOK: previous?.lastOK || null,
-      etag:previous?.etag, modified:previous?.modified, ok:false, reason, retryAt:error?.retryAt }
+      ? error.message
+      : 'Source rejected'
+    return {
+      ...base,
+      items: previous?.items || [],
+      lastOK: previous?.lastOK || null,
+      etag: previous?.etag,
+      modified: previous?.modified,
+      ok: false,
+      reason,
+      retryAt: error?.retryAt,
+    }
   }
 }
 
 // Three workers, at least 800 ms between starts on the same origin. Honour provider cooldowns.
 export async function scanSources(list, previous = [], { load = requestText, pause = sleep } = {}) {
-  const results = [], next = new Map()
+  const results = [],
+    next = new Map()
   let cursor = 0
   async function worker() {
     while (cursor < list.length) {
-      const i = cursor++, f = list[i]
-      const old = previous.find(x => x.url === f.url)
-      if (old?.retryAt > Date.now()) { results[i] = old; continue }
+      const i = cursor++,
+        f = list[i]
+      const old = previous.find((x) => x.url === f.url)
+      if (old?.retryAt > Date.now()) {
+        results[i] = old
+        continue
+      }
       const host = new URL(f.url).origin
       const start = Math.max(next.get(host) || 0, Date.now())
       next.set(host, start + 800)
