@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Radar, Globe, RefreshCw, ArrowUpRight, Bell, Search, Bookmark, X, ChevronDown } from 'lucide-react'
 import { deadlineLabel, visible, soon } from './catalog.mjs'
-import { resolveDialog } from './offer-dialog.mjs'
+import { resolveDialog, dialogURL } from './offer-dialog.mjs'
 import { readPreference, watchPreference, changeBookmark } from './preferences.mjs'
 import { countUsage } from './site/metrics.mjs'
 
@@ -482,17 +482,22 @@ function App() {
     chooseMoney(c)
     remember('perks.money', c)
   }
+  function syncAddress(value, language) {
+    if (!['http:', 'https:'].includes(location.protocol)) return
+    const pagesBase = __PUBLIC_DEMO__ && !__COUNT_USAGE__ ? base : undefined
+    const next = dialogURL(location.href, value, language, pagesBase)
+    if (next.href !== location.href) {
+      try {
+        window.history.replaceState(window.history.state, '', next)
+      } catch {
+        // Embedded previews can restrict history updates. Keep the dialog usable.
+      }
+    }
+  }
   function setLang(id) {
     force(-1)
     storeLang(id)
-    if (__PUBLIC_DEMO__ && !__COUNT_USAGE__ && location.protocol !== 'file:') {
-      const path = new URL(base)
-      if (path.origin === location.origin) {
-        path.pathname += id ? locales[id].toLowerCase() + '/' : ''
-        if (selection?.id) path.searchParams.set('offer', selection.id)
-        window.history.replaceState(null, '', path)
-      }
-    }
+    syncAddress(selection, locales[id])
   }
   function forget() {
     setHistory([])
@@ -509,6 +514,7 @@ function App() {
       measured('detail')
     }
     select(value)
+    syncAddress(value)
   }
   const [data, setData] = useState(seed),
     [now, tick] = useState(Date.now),

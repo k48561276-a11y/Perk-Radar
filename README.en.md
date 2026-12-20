@@ -11,6 +11,8 @@ Try [Gemini Agent](https://k48561276-a11y.github.io/Perk-Radar/en/offers/gemini-
 
 [Qiniu Conatus Free](https://k48561276-a11y.github.io/Perk-Radar/en/offers/qiniu-conatus/) requires identity verification. The API list covers callable services. For in-app credits such as Leonardo.Ai’s daily allowance, browse all offers. Markets are sorted in your selected language. The [Chromebook Plus trial](https://k48561276-a11y.github.io/Perk-Radar/en/offers/chromebook-ai-pro/) lists 38 markets. Check device eligibility and monthly renewal before claiming.
 
+Open [a shared offer](https://k48561276-a11y.github.io/Perk-Radar/en/?offer=leonardo-daily). Close the details and reload to return to the list, or open another offer and copy the updated address. For links that work on other devices, use the public dashboard.
+
 ![Search, save and share a listing](docs/walkthrough.gif)
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fk48561276-a11y%2FPerk-Radar) · [Docker and Pages](DEPLOY.md) · [Public data & adapters](API.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md)

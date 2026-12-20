@@ -25,7 +25,7 @@ createServer(async (req, res) => {
       res.setHeader('Content-Type', 'application/json')
       return res.end(JSON.stringify(snapshot(state, offers)))
     }
-    if (req.url !== '/') return res.writeHead(404).end()
+    if (req.url !== '/' && !req.url.startsWith('/?')) return res.writeHead(404).end()
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
     res.end(await readFile('dist/index.html'))
   } catch {
