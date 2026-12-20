@@ -189,6 +189,7 @@ export function headlines(feed, raw) {
 }
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
+const maxBytes = 5_000_000
 
 // Store only response validators. A failed read must never replace a successful catalog.
 export async function requestText(url, previous, { request = fetch, pause = sleep } = {}) {
@@ -222,10 +223,20 @@ export async function requestText(url, previous, { request = fetch, pause = slee
     }
     const data = []
     let size = 0
-    for await (const chunk of response.body) {
-      if ((size += chunk.length) > 5000000) throw Error('Response too large')
-      data.push(chunk)
+    // fetch resolves at headers. A later disconnect must discard partial bytes
+    // and consume the same retry budget as a failure to connect.
+    try {
+      for await (const chunk of response.body) {
+        size += chunk.length
+        if (size > maxBytes) break
+        data.push(chunk)
+      }
+    } catch {
+      if (attempt === 2) throw Error('Network unavailable')
+      await pause(800 * 2 ** attempt)
+      continue
     }
+    if (size > maxBytes) throw Error('Response too large')
     return {
       raw: Buffer.concat(data).toString('utf8'),
       etag: response.headers.get('etag'),

@@ -17,6 +17,7 @@ import {
   ranks,
   rank,
   matchesRegion,
+  markets,
   currencies,
   historyFor,
   detailURL,
@@ -353,7 +354,7 @@ function Offers({ items, en, lang, show, now, counts, zone, setZone, money, setM
             change={region}
             options={[
               ['', t('region')],
-              ...['US', 'CA', 'CN'].map((x) => [x, regions.of(x)]),
+              ...markets.map((x) => [x, regions.of(x)]),
               ['unknown', t('unknown')],
             ]}
           />

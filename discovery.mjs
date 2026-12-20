@@ -6,7 +6,7 @@ export const repo = 'https://github.com/k48561276-a11y/Perk-Radar'
 export const day = 86400000
 const includes = (list, id) => list.split(' ').includes(id)
 const api =
-  'moss-live tokenhub spark bailian workers-ai kimi-new-api gemini-api cohere-trial tavily firecrawl exa deepgram speechmatics groq-free sambacloud-free tokenwatt-qwen vercel-parallel-fast voyage-credits ark-trial coderouter-trial'
+  'dtmaas-new modelscope-daily nim-prototype moss-live tokenhub spark bailian workers-ai kimi-new-api gemini-api cohere-trial tavily firecrawl exa deepgram speechmatics groq-free sambacloud-free tokenwatt-qwen vercel-parallel-fast voyage-credits ark-trial coderouter-trial'
 const dev =
   'xfyun-first oss codex scnet copilot-free copilot-student cursor-free pinecone qdrant langsmith hf-static gcloud-trial azure-student gcloud-startup ms-startups aws-start jetbrains-ai devin-free zcode-start trae-team trae-review trae-daily trae-invite trae-offpeak codearts-new codearts-student codearts-upgrade qoder-trial v0-free bolt lovable coderabbit-oss claude-oss greptile-oss replit-holiday workbuddy-free adp-monthly adp-docs'
 const china =
@@ -15,7 +15,9 @@ const renewal = 'openart-holiday gemini qwen-intro chatgpt-veterans google-caree
 const slots = {
   US: ['gemini', 'chatgpt-veterans'],
   'US CA': ['codex'],
+  'US CA AU KR': ['gemini-agent'],
 }
+export const markets = [...new Set(['US', 'CA', 'CN', ...Object.keys(slots).flatMap((key) => key.split(' '))])]
 export function terms(x) {
   const id = x.id
   const regions = includes(china, id)
@@ -26,7 +28,7 @@ export function terms(x) {
   return {
     regions,
     excluded: id === 'pixel11-pro' ? ['CN'] : [],
-    age: id === 'claude-oss' ? 'adult' : null,
+    age: id === 'claude-oss' || id === 'gemini-agent' ? 'adult' : null,
     starts: x.starts ?? (id === 'siliconflow-xing' ? '2026-12-16' : null),
     renewal: includes(renewal, id) ? 'auto' : null,
     eligibility: x.rule,

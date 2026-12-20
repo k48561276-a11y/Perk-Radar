@@ -10,6 +10,8 @@
 
 查 AI 福利时，先看能否申请、何时截止、是否自动续费。Perk Radar 汇总免费 API 额度、学生优惠、订阅折扣和开发者福利，附申请入口与官方依据。打开即可使用，无需 Star、登录或提供密钥。
 
+例如，搜索 [Gemini Agent](https://k48561276-a11y.github.io/Perk-Radar/offers/gemini-agent/) 可以查看首批开放地区和年龄要求。地区筛选只显示条款明确覆盖该地区的项目，清空筛选即可查看全部。
+
 Try [free AI tools and developer offers](https://k48561276-a11y.github.io/Perk-Radar/en/), compare eligibility and open the original terms. [English guide](README.en.md) · [Live catalog](docs/offers-en.md)
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fk48561276-a11y%2FPerk-Radar)　[Docker、Pages 和自托管](DEPLOY.md) · [JSON 接口](API.md) · [变更记录](CHANGELOG.md)
