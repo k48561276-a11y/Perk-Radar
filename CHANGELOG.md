@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Distinguish international WorkBuddy check-ins from the Chinese monthly plan. Add Jimeng video trials, Vidu creator applications, Cube Agent partner models and the US ChatGPT Adobe task. Keep in-app credits out of free API results.
+
 - Keep the browser address in sync when opening or closing an offer. Refreshing a shared link now restores the selected offer and language. The local server accepts home links with query parameters.
 - Add six offers including Qiniu Conatus Free and a Chromebook Plus trial. Sort region names in the selected language and distinguish app tokens from API credits.
 - Retry interrupted response bodies within the existing three-attempt limit. Discard partial data and keep the previous snapshot if all attempts fail.

@@ -139,3 +139,31 @@ test('a corrected start time changes the alert and RSS key once', () => {
   const key = (row) => feed({ items: [row] }, now).match(/<guid[^>]*>(.*?)<\/guid>/)[1]
   assert.notEqual(key(x), key(corrected))
 })
+
+test('international check-ins stay separate from the WorkBuddy China monthly plan', () => {
+  const domestic = find('workbuddy-free')
+  const daily = find('workbuddy-checkin')
+  assert.ok(domestic && daily)
+  assert.equal(daily.type, 'task')
+  assert.equal(matchesRegion(domestic, 'CN'), true)
+  assert.equal(matchesRegion(daily, 'CN'), false)
+  assert.notEqual(new URL(domestic.url).hostname, new URL(daily.url).hostname)
+  const now = Date.parse('2026-12-20T12:00Z')
+  const first = update({}, [], [domestic], now)
+  const both = update(first, [], [domestic, daily], now + 1)
+  assert.equal(both.notices.length, 1)
+  assert.equal(update(both, [], [domestic, daily], now + 2).notices.length, 0)
+})
+
+test('US Adobe reward and in-app creator credits are not generic API offers', () => {
+  const reward = find('chatgpt-adobe')
+  const entries = [reward, ...['workbuddy-checkin', 'jimeng-seedance', 'vidu-creators', 'cube-agent'].map(find)]
+  assert.ok(entries.every(Boolean))
+  assert.equal(reward.type, 'paid')
+  assert.deepEqual(terms(reward).regions, ['US'])
+  assert.equal(reward.expires, null) // Both deadlines are relative to individual actions.
+  const now = Date.parse('2026-12-20T12:00Z')
+  assert.deepEqual(rank(entries, 'api', now), [])
+  assert.deepEqual(rank(entries, 'ending', now), [])
+  assert.deepEqual(new Set(rank(entries, 'today', now)), new Set(entries))
+})
