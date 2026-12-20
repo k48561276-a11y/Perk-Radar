@@ -167,3 +167,47 @@ test('US Adobe reward and in-app creator credits are not generic API offers', ()
   assert.deepEqual(rank(entries, 'ending', now), [])
   assert.deepEqual(new Set(rank(entries, 'today', now)), new Set(entries))
 })
+
+test('coding trials keep student verification, paid upgrades and API balances separate', () => {
+  const now = Date.parse('2026-12-20T13:00Z')
+  const zed = find('zed-pro-trial')
+  const free = find('kiro-free')
+  const pro = find('kiro-pro-trial')
+  const students = [find('zed-student'), find('kiro-student')]
+  const entries = [zed, free, pro, ...students]
+  assert.ok(entries.every(Boolean))
+  assert.deepEqual(new Set(rank(entries, 'student', now)), new Set(students))
+  assert.ok(students.every((x) => terms(x).age === 'adult'))
+  assert.deepEqual(entries.filter((x) => terms(x).renewal === 'auto'), [pro])
+  assert.deepEqual(rank(entries, 'api', now), [])
+  assert.deepEqual(new Set(rank(entries, 'developer', now)), new Set(entries))
+  assert.deepEqual(rank(entries, 'ending', now), [])
+})
+
+test('Kiro programs have different excluded markets and independent deadlines', () => {
+  const referral = find('kiro-referral')
+  const startup = find('kiro-startups')
+  assert.ok(referral && startup)
+  assert.ok(terms(startup).excluded.includes('CN'))
+  assert.ok(terms(referral).excluded.includes('AU'))
+  assert.ok(!terms(startup).excluded.includes('AU'))
+  assert.ok(!matchesRegion(startup, 'unknown'))
+  assert.ok(!matchesRegion(referral, 'unknown'))
+  const nextYear = Date.parse('2027-01-01T00:00:00+08:00')
+  assert.deepEqual(visible([startup, referral], nextYear), [referral])
+})
+
+test('Ark MiniMax discount ends separately from the longer personal plan offer', () => {
+  const m4 = find('ark-minimax-m4')
+  const other = find('ark-personal-discount')
+  assert.ok(m4 && other)
+  const records = [m4, other]
+  const first = Date.parse('2026-12-08T00:00:00+08:00')
+  const end = Date.parse('2026-12-21T23:59:59+08:00')
+  assert.deepEqual(visible(records, first - 1), [other])
+  assert.deepEqual(visible(records, first), records)
+  assert.deepEqual(rank(records, 'ending', end - 1), [m4])
+  assert.deepEqual(visible(records, end), [other])
+  assert.deepEqual(rank(records, 'api', first), [])
+  assert.equal(m4.type, 'discount')
+})

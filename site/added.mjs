@@ -1,5 +1,13 @@
 // First inclusion at import (git log --reverse for existing records). Independent of later reviews.
 export const added = {
+  "zed-pro-trial": "2026-12-20T20:49:15+08:00",
+  "zed-student": "2026-12-20T20:49:15+08:00",
+  "kiro-free": "2026-12-20T20:49:15+08:00",
+  "kiro-pro-trial": "2026-12-20T20:49:15+08:00",
+  "kiro-student": "2026-12-20T20:49:15+08:00",
+  "kiro-referral": "2026-12-20T20:49:15+08:00",
+  "kiro-startups": "2026-12-20T20:49:15+08:00",
+  "ark-minimax-m4": "2026-12-20T20:49:15+08:00",
   "workbuddy-checkin": "2026-12-20T19:51:47+08:00",
   "jimeng-seedance": "2026-12-20T19:51:47+08:00",
   "vidu-creators": "2026-12-20T19:51:47+08:00",

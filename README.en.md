@@ -13,6 +13,8 @@ Try [Gemini Agent](https://k48561276-a11y.github.io/Perk-Radar/en/offers/gemini-
 
 Compare [international WorkBuddy check-ins](https://k48561276-a11y.github.io/Perk-Radar/en/offers/workbuddy-checkin/) on desktop with the [monthly China allowance](https://k48561276-a11y.github.io/Perk-Radar/en/offers/workbuddy-free/). For the [US Adobe reward](https://k48561276-a11y.github.io/Perk-Radar/en/offers/chatgpt-adobe/), eligible ChatGPT subscribers must accept the offer before installing or connecting the plugin.
 
+Compare coding trials before you enter payment details. [Zed Pro](https://k48561276-a11y.github.io/Perk-Radar/en/offers/zed-pro-trial/) requires no card and ends after US$5 of usage or 14 days. [Kiro Pro](https://k48561276-a11y.github.io/Perk-Radar/en/offers/kiro-pro-trial/) requires a card and starts billing on the first of next month. Students can check [school eligibility](https://k48561276-a11y.github.io/Perk-Radar/en/offers/kiro-student/) before upgrading.
+
 Open [a shared offer](https://k48561276-a11y.github.io/Perk-Radar/en/?offer=leonardo-daily). Close the details and reload to return to the list, or open another offer and copy the updated address. For links that work on other devices, use the public dashboard.
 
 ![Search, save and share a listing](docs/walkthrough.gif)
