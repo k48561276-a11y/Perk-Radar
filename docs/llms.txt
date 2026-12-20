@@ -1,0 +1,14 @@
+# Perk Radar · AI 福利雷达
+
+> A bilingual open-source catalog of AI subscriptions, API credits, free models and discounts. Each reviewed offer links to its provider. Check eligibility, billing and renewal terms before signing up.
+
+## Catalog
+
+- [Perk Radar](https://k48561276-a11y.github.io/Perk-Radar/) Search the public snapshot by provider or benefit and filter by eligibility.
+- [中文福利清单](https://k48561276-a11y.github.io/Perk-Radar/offers.md) 按官方条款核对地区、领取条件、付费要求和北京时间截止日期。
+- [English offers](https://k48561276-a11y.github.io/Perk-Radar/offers-en.md) Compare allowances, application requirements, deadlines in UTC+8 and review dates.
+
+## Project
+
+- [Source and setup](https://github.com/k48561276-a11y/Perk-Radar) Run hourly checks locally for changes to model availability and announcements.
+- [Report an outdated offer](https://github.com/k48561276-a11y/Perk-Radar/issues/new?template=offer.yml) Include the public terms and leave out account details.

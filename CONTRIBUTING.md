@@ -40,6 +40,8 @@ npm test
 
 To refresh the [GitHub Pages demo](https://k48561276-a11y.github.io/Perk-Radar/), run `npm run scan` and `npm run build -- --pages`. Inspect `dist/pages.html` and copy only that file to `docs/index.html`. Pages serves `main` from `/docs`. Keep the canonical URL, sitemap and ownership file scoped to this project path. The page is a static snapshot and sends no trial counts.
 
+When the published page changes substantially, set `<lastmod>` in `docs/sitemap.xml` to the date of that update. Leave it unchanged for routine scans. Keep the links in `docs/llms.txt` in sync if either catalog moves.
+
 For the separate demo with aggregate counts, use `npm run build -- --demo` and serve `dist/demo.html` with the worker in `site/worker.mjs`. Both builds embed the catalog and the last scan's free models. They exclude announcement leads and diagnostics. Keep environment files and local scan state out of both deployments.
 
 ## Add a feed

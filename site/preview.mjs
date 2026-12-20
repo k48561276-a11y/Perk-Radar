@@ -1,3 +1,5 @@
+import { deadlineLabel } from '../catalog.mjs'
+
 export const origin = 'https://perk-radar.k48561276.chatgpt.site'
 const github = 'https://github.com/k48561276-a11y/Perk-Radar'
 
@@ -39,7 +41,7 @@ export function initialPage(items) {
   const rows = items.map(x =>
     '<li><h2><a href="' + escape(x.url) + '">' + escape(x.name[0]) +
     '</a></h2><strong>' + escape(x.benefit[0]) + '</strong><p>' + escape(x.rule[0]) +
-    (x.expires ? ' 截止日（北京时间）' + escape(x.expires.slice(0, 10)) : '') +
+    (x.expires ? ' 截止（北京时间）' + escape(deadlineLabel(x.expires)) : '') +
     ' <a href="' + escape(x.source) + '">官方条款</a></p></li>'
   )
   return '<main class="wrap"><h1>Perk Radar · AI 福利雷达</h1><p>AI 免费模型、API 额度、学生优惠及订阅折扣。领取前请核对地区、资格与续费规则。</p>' +

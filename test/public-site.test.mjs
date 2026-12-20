@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import worker from '../site/worker.mjs'
 import { head, initialPage, origin } from '../site/preview.mjs'
 import { offers, visible } from '../catalog.mjs'
@@ -25,6 +26,26 @@ test('public catalog is readable without scripts and escapes titles', () => {
   assert.ok(head().includes('rel="canonical" href="' + origin + '/"'))
   assert.ok(head().includes('application/ld+json'))
   assert.ok(!initialPage([{ ...list[0], name: ['<script>'] }]).includes('<script>'))
+})
+
+test('the script-free catalog preserves Beijing cutoff times and date rollovers', () => {
+  const row = offers[0]
+  const render = expires => initialPage([{ ...row, expires }])
+  assert.match(render('2026-12-21T10:00:00Z'), /2026-12-21 18:00/)
+  assert.match(render('2026-12-31T23:59:00-08:00'), /2027-01-01 15:59/)
+  assert.match(render('2026-12-31T23:59:59+08:00'), /2026-12-31 <a /)
+  assert.doesNotMatch(render(null), /北京时间/)
+})
+
+test('GitHub Pages discovery files use the repository path and link both catalogs', async () => {
+  const root = 'https://k48561276-a11y.github.io/Perk-Radar/'
+  const sitemap = await readFile(new URL('../docs/sitemap.xml', import.meta.url), 'utf8')
+  assert.ok(sitemap.includes('<loc>' + root + '</loc>'))
+  assert.match(sitemap, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/)
+  const index = await readFile(new URL('../docs/llms.txt', import.meta.url), 'utf8')
+  assert.ok(index.startsWith('# Perk Radar'))
+  assert.ok(index.includes('](' + root + ')'))
+  for (const file of ['offers.md', 'offers-en.md']) assert.ok(index.includes('](' + root + file + ')'))
 })
 
 test('discovery files point at the canonical site only', async () => {
