@@ -65,7 +65,18 @@ export function update(prev, feeds, offers, now = Date.now()) {
       const ending = model && deadline(item, item.name[0], listed && !listed.has(item.id))
       const suffix = ending ? ' · 48 小时内截止' : ''
       if (listed) {
-        if (listed.has(item.id)) continue
+        if (listed.has(item.id)) {
+          const prior = previous.items.find(x => x.id === item.id)
+          if (prior?.promptCap && item.promptCap && prior.promptCap !== item.promptCap)
+            notices.push({id: 'api-limit:' + item.id + ':' + item.promptCap, at: stamp, url: item.url,
+              title: 'API 单次输入上限变化 · ' + item.name[0] + ' · ' + prior.promptCap + ' → ' + item.promptCap})
+          const before = prior?.context
+          if (before && item.context && before !== item.context) {
+            notices.push({ id: 'context:' + item.id + ':' + item.context, at:stamp, url:item.url,
+              title: '模型上下文变化 · ' + item.name[0] + ' · ' + before + ' → ' + item.context })
+          }
+          continue
+        }
         listed.add(item.id)
         if (seen.has(item.id)) {
           const title = '免费模型重新上架 · ' + item.name[0] + suffix
@@ -98,6 +109,8 @@ export function snapshot(state, offers) {
     at: state.at,
     items: [...offers, ...models],
     news: state.news,
-    sources: state.feeds.map(({ items, ...rest }) => ({ ...rest, count: items.length })),
+    sources: state.feeds.map(({ name, url, ok, lastOK, items, reason }) => (
+      { name, url, ok, lastOK, count: items.length, ...(reason ? {reason} : {}) }
+    )),
   }
 }

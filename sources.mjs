@@ -92,11 +92,16 @@ export function freeModels(raw, feed = feeds[0]) {
     if (!standard && !alternate) continue
     if (id.includes('..') || !zero(p?.prompt) || !zero(p?.completion)) continue
     if (p.request != null && !zero(p.request)) continue
-    if (!unique.has(id)) unique.set(id, { id, name: typeof name === 'string' ? strip(name) : id })
+    if (!unique.has(id)) unique.set(id, { id,
+      promptCap: Number.isSafeInteger(row.per_request_limits?.prompt_tokens) && row.per_request_limits.prompt_tokens > 0
+        ? row.per_request_limits.prompt_tokens : undefined,
+      context: Number.isSafeInteger(row.context_length) && row.context_length > 0 ? row.context_length : undefined, name: typeof name === 'string' ? strip(name) : id })
   }
   const result = [...unique.values()]
   if (!result.length) throw Error('No free variants found')
-  if (kilo) return result.map(({ name, id }) => ({
+  if (kilo) return result.map(({ name, id, context, promptCap }) => ({
+    ...(promptCap ? { promptCap } : {}),
+    ...(context ? { context } : {}),
     id: 'kilo:' + id,
     name: ['Kilo · ' + (name || id), 'Kilo · ' + (name || id)],
     url: 'https://kilo.ai/docs/getting-started/using-kilo-for-free',
@@ -108,7 +113,9 @@ export function freeModels(raw, feed = feeds[0]) {
       'Select ' + id + ' in Kilo Gateway and verify the free label. Limits and add-on charges may apply. Avoid sensitive data.',
     ],
   }))
-  return result.map(({ name, id }) => ({
+  return result.map(({ name, id, context, promptCap }) => ({
+    ...(promptCap ? { promptCap } : {}),
+    ...(context ? { context } : {}),
     id: 'model:' + id,
     name: [name || id, name || id],
     url: 'https://openrouter.ai/' + id,
@@ -158,34 +165,90 @@ export function headlines(feed, raw) {
   return [...results.values()]
 }
 
-async function download(url) {
-  const response = await fetch(url, {
-    headers: { 'user-agent': 'PerkRadar/1.0 (+https://github.com/k48561276-a11y/Perk-Radar)' },
-    signal: AbortSignal.timeout(18000),
-  })
-  if (!response.ok) throw Error('HTTP ' + response.status)
-  const data = []
-  let size = 0
-  for await (const chunk of response.body) {
-    size += chunk.length
-    if (size > 5_000_000) throw Error('Response too large')
-    data.push(chunk)
+const sleep = ms => new Promise(done => setTimeout(done, ms))
+
+// Store only response validators. A failed read must never replace a successful catalog.
+export async function requestText(url, previous, { request = fetch, pause = sleep } = {}) {
+  const headers = { 'user-agent': 'PerkRadar/1.2 (+https://github.com/k48561276-a11y/Perk-Radar)' }
+  if (previous?.lastOK && previous.url === url) {
+    if (previous.etag) headers['If-None-Match'] = previous.etag
+    if (previous.modified) headers['If-Modified-Since'] = previous.modified
   }
-  return Buffer.concat(data).toString('utf8')
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let response
+    try {
+      response = await request(url, { headers, signal: AbortSignal.timeout(18000) })
+    } catch {
+      if (attempt === 2) throw Error('Network unavailable')
+      await pause(800 * 2 ** attempt)
+      continue
+    }
+    if (response.status === 304) return { cached: true }
+    if (!response.ok) {
+      await response.body?.cancel()
+      const error = Error('HTTP ' + response.status)
+      const retry = response.headers.get('retry-after')
+      if (retry) {
+        const until = /^\d+$/.test(retry) ? Date.now() + 1000 * Number(retry) : Date.parse(retry)
+        if (until > Date.now()) error.retryAt = until
+      }
+      if (response.status === 429) error.retryAt ??= Date.now() + 60000
+      if (error.retryAt || response.status < 500 || attempt === 2) throw error
+      await pause(800 * 2 ** attempt)
+      continue
+    }
+    const data = []
+    let size = 0
+    for await (const chunk of response.body) {
+      if ((size += chunk.length) > 5000000) throw Error('Response too large')
+      data.push(chunk)
+    }
+    return { raw: Buffer.concat(data).toString('utf8'), etag: response.headers.get('etag'),
+      modified: response.headers.get('last-modified') }
+  }
 }
 
-export async function readSource(feed, previous, load = download) {
+export async function readSource(feed, previous, load = requestText) {
+  const { name, url, kind, parse } = feed
+  const base = { name, url, kind }
+  if (previous?.url !== url) previous = null
   try {
-    const raw = await load(feed.url)
-    const items = feed.kind === 'models' ? freeModels(raw, feed) : headlines(feed, raw)
-    return { ...feed, items, lastOK: new Date().toISOString(), ok: true }
+    const page = await load(url, previous)
+    const lastOK = new Date().toISOString()
+    if (page.cached && previous?.lastOK && Array.isArray(previous.items))
+      return { ...base, items: previous.items, etag: previous.etag, modified: previous.modified,
+        cached: true, lastOK, ok: true }
+    const raw = typeof page === 'string' ? page : page.raw
+    if (typeof raw !== 'string') throw Error('Invalid response')
+    const items = parse ? parse(raw, feed) :
+      kind === 'models' ? freeModels(raw, feed) : headlines(feed, raw)
+    if (!Array.isArray(items) || items.some(x => !x.id || !(parse ? official(x.url, url) : x.url?.startsWith('https://'))))
+      throw Error('Invalid items')
+    return { ...base, items, lastOK, ok: true, etag:page.etag, modified:page.modified }
   } catch (error) {
-    return {
-      ...feed,
-      items: previous?.items || [],
-      lastOK: previous?.lastOK || null,
-      ok: false,
-      reason: String(error.message).slice(0, 100),
+    const reason = /^(HTTP \d{3}|Network unavailable|Response too large)$/.test(error?.message)
+      ? error.message : 'Source rejected'
+    return { ...base, items: previous?.items || [], lastOK: previous?.lastOK || null,
+      etag:previous?.etag, modified:previous?.modified, ok:false, reason, retryAt:error?.retryAt }
+  }
+}
+
+// Three workers, at least 800 ms between starts on the same origin. Honour provider cooldowns.
+export async function scanSources(list, previous = [], { load = requestText, pause = sleep } = {}) {
+  const results = [], next = new Map()
+  let cursor = 0
+  async function worker() {
+    while (cursor < list.length) {
+      const i = cursor++, f = list[i]
+      const old = previous.find(x => x.url === f.url)
+      if (old?.retryAt > Date.now()) { results[i] = old; continue }
+      const host = new URL(f.url).origin
+      const start = Math.max(next.get(host) || 0, Date.now())
+      next.set(host, start + 800)
+      if (start > Date.now()) await pause(start - Date.now())
+      results[i] = await readSource(f, old, load)
     }
   }
+  await Promise.all([worker(), worker(), worker()])
+  return results
 }
