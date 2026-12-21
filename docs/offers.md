@@ -33,7 +33,7 @@
 | [Gemini API](<https://aistudio.google.com/>) | 指定模型免费输入和输出 | 在支持地区用 AI Studio 建立项目，核对模型的 Free 栏。免费层内容可能用于改进产品，勿上传敏感信息。 | 见活动页 | [2026-12-18](<https://ai.google.dev/gemini-api/docs/pricing>) |
 | [Cohere API](<https://dashboard.cohere.com/>) | 试用密钥每月最多调用 1,000 次 | 申请 Trial 密钥，各接口另设频率上限。生产用途需按官方条件升级。 | 见活动页 | [2026-12-18](<https://docs.cohere.com/docs/rate-limits>) |
 | [Tavily Search](<https://app.tavily.com/>) | 每月 1,000 个 API 积分 | 免费方案无需绑卡。检索模式和内容提取的积分消耗不同。 | 见活动页 | [2026-12-18](<https://www.tavily.com/pricing>) |
-| [Firecrawl](<https://www.firecrawl.dev/pricing>) | 每月 1,000 个网页采集积分 | 免费方案免绑卡，同时最多两个请求。检索与网页抓取用量不同。 | 见活动页 | [2026-12-18](<https://www.firecrawl.dev/pricing>) |
+| [Firecrawl](<https://www.firecrawl.dev/pricing>) | 每月 1,000 个网页采集积分 | 免费方案免绑卡，账号实名要求未确认。免注册试用首个网页抓取请求见 https://docs.firecrawl.dev/introduction 。检索与抓取消耗不同。 | 见活动页 | [2026-12-21](<https://www.firecrawl.dev/pricing>) |
 | [Exa Search](<https://dashboard.exa.ai/>) | Starter 每月恢复至 10 美元余额 | 注册后在控制台创建密钥，每月一日重置，不累积。充值前确认使用的套餐。 | 见活动页 | [2026-12-18](<https://exa.ai/pricing>) |
 | [ElevenLabs](<https://elevenlabs.io/pricing>) | 每月 10,000 个语音积分 | 选择 Free，不同语音模型消耗不同。商用前请核对授权。 | 见活动页 | [2026-12-18](<https://elevenlabs.io/pricing>) |
 | [Lovable Free](<https://lovable.dev/pricing>) | 免费体验 AI 应用搭建与发布 | 无需绑卡，使用免费赠送额度。自定义域名、额外用量和发布权限按方案区分。 | 见活动页 | [2026-12-18](<https://lovable.dev/pricing>) |
@@ -154,5 +154,16 @@
 | [Arena GPT-6.3 Astra 直聊](<https://arena.ai/direct?model_a=gpt-6.3-astra-medium>) | 限时免费直接体验 Medium 模型 | 在 Direct 模式选择 GPT-6.3 Astra (Medium)。仅直聊入口限时开放，非 ChatGPT 订阅。对话可能公开，请勿输入敏感信息。 | 2026-12-22 02:00 | [2026-12-21](<https://x.com/arena/status/2134006043487473899>) |
 | [Liquid AI API](<https://console.liquid.ai/>) | 个人工作区一次性 2 美元额度 | 个人工作区赠额有效 364 天，试用无需绑卡。额外组织无赠额。用完或过期后请求暂停，绑定付款方式后超额按量计费。 | 见活动页 | [2026-12-21](<https://docs.liquid.ai/api/guides/billing>) |
 | [Zoom AI Launchpad 初创计划](<https://www.zoom.ai/ai-launchpad#apply>) | 申请最高 15 万美元 AI 服务额度 | 面向符合条件的 AI 初创企业，须提供真实企业资料并经 Zoom 审核。各级额度上限为 5,000、50,000 或 150,000 美元，有效 12 个月。需付款安排，超额可能收费，地区受限。 | 见活动页 | [2026-12-21](<https://www.zoom.ai/ai-launchpad>) |
+| [GrexLabs](<https://www.grexlabs.in/free-anonymous-api>) | 免注册聊天 API · auto:free | 免绑卡、免实名、免密钥。按示例 POST 到 www.grexlabs.in 的 /api/v1/chat/completions，选择 auto:free。仅限免费路由，第三方服务，勿发送敏感数据。 | 见活动页 | [2026-12-21](<https://grexlabs.in/free-anonymous-api>) |
+| [BlockRun](<https://blockrun.ai/free-deepseek>) | 免注册 Nemotron 聊天 API | 免绑卡、免实名、免密钥。按示例调用免费模型，单次请求体上限 128 KB。实测返回的模型与请求不同，请检查 model 字段。第三方可能使用提示词，勿传隐私。 | 见活动页 | [2026-12-21](<https://blockrun.ai/free-deepseek>) |
+| [Jina Reader](<https://r.jina.ai/https://example.com>) | 免注册读取网页，每分钟最多 20 次 | 免绑卡、免实名。将公开网址接在 https://r.jina.ai/ 后读取 Markdown。另有 Token 和 IP 限速，勿提交私人链接。 | 见活动页 | [2026-12-21](<https://jina.ai/reader/>) |
+| [Jina AI](<https://jina.ai/?sui=apikey>) | 免费密钥含 1,000 万 Tokens | 申请免费密钥供 Reader 和 Search 使用，搜索按请求消耗。绑卡及实名要求未确认，未承诺每月补充。 | 见活动页 | [2026-12-21](<https://jina.ai/reader/>) |
+| [You.com MCP](<https://about.you.com/product/web-search-api>) | 免注册搜索，每天 100 次 | 免绑卡、免实名。在 MCP 客户端添加 https://api.you.com/mcp?profile=free 。仅限搜索，不提供聊天模型余额。 | 见活动页 | [2026-12-21](<https://about.you.com/product/web-search-api>) |
+| [You.com Search API](<https://you.com/platform/api-keys>) | 新账号 100 美元搜索额度 | 免绑卡，需新账号，实名要求未确认。官网估算约 2 万次搜索，以后台余额为准。 | 见活动页 | [2026-12-21](<https://about.you.com/product/web-search-api>) |
+| [Pollinations](<https://enter.pollinations.ai/>) | 首次创建 API 密钥奖励 0.25 美元 | 首次创建密钥自动计入 Quest 余额。其他任务需完成后领取。绑卡及实名要求未确认。 | 见活动页 | [2026-12-21](<https://enter.pollinations.ai/help>) |
+| [OpenRouter](<https://openrouter.ai/collections/free-models>) | 未购买额度账号每天 50 次免费模型请求 | 使用账号密钥并选免费模型。未购买满 10 credits 时每天合计 50 次，限速另计。绑卡及实名要求未确认。 | 见活动页 | [2026-12-21](<https://openrouter.ai/docs/faq>) |
+| [Vercel AI Gateway](<https://vercel.com/ai-gateway>) | 免费档每月 5 美元 | 首次请求后启用，按团队计算。购买 Gateway 积分后失去月赠额。绑卡及实名要求未确认。 | 见活动页 | [2026-12-21](<https://vercel.com/docs/ai-gateway/pricing>) |
+| [Inception Mercury 2.5](<https://platform.inceptionlabs.ai/>) | 公告列出 1 亿 API Tokens，领取条件待确认 | 官方发布页列出试用，登录页有安全验证。个人额度、截止时间、绑卡及实名要求未确认。看到可用余额后再调用。 | 见活动页 | [2026-12-21](<https://www.inceptionlabs.ai/blog/introducing-mercury-2-5>) |
+| [OCR.space](<https://ocr.space/ocrapi>) | 文字识别 API 每月 25,000 次 | 选择免费密钥，适用于引擎 1 和 2，另有 IP 和文件限制。绑卡及实名要求未确认，勿上传敏感文件。 | 见活动页 | [2026-12-21](<https://ocr.space/ocrapi>) |
 
 这份清单由维护者更新。免费模型的实时价格请到 [OpenRouter](https://openrouter.ai/collections/free-models)、[Kilo](https://kilo.ai/docs/getting-started/using-kilo-for-free) 和 [Vercel](https://vercel.com/ai-gateway/models) 核对。欢迎提交新的官方活动。
