@@ -153,5 +153,6 @@
 | [Kiro 企业员工推荐优惠](<https://kiro.dev/referrals/>) | 符合条件的个人新订阅享八折，最长 12 个账期 | 年满 18 岁且之前未使用该计划的推荐码。需要已开启推荐计划的企业员工提供有效码。生成后 30 天内在个人账户的套餐设置中兑换。限制居住地区，不能叠加，优惠结束恢复原价。 | 见活动页 | [2026-12-20](<https://kiro.dev/referrals/terms/>) |
 | [Kiro 初创企业计划](<https://kiro.dev/startups/>) | 申请最长一年的 Pro+ 企业额度 | 面向早期至 A 轮初创企业，申请人须年满 18 岁，须有与公司域名匹配的 AWS 账号。中国及大中华区等地区除外，有有效 AWS Activate 额度的企业不适用。须审批，额度用尽或到期后可能收费。官方未注明截止时区，请提前申请。 | 2026-12-31 | [2026-12-20](<https://kiro.dev/startups/terms/>) |
 | [火山方舟 MiniMax M4 抵扣优惠](<https://www.volcengine.com/activity/codingplan>) | 个人套餐额度抵扣八折，系数从 2 降至 1.6 | 已有 Agent Plan 或 Coding Plan 个人版的用户选择 minimax-m4 后自动生效，无需领取。只减少套餐内的额度消耗，订阅费不变。到期恢复原抵扣规则。 | 2026-12-21 | [2026-12-20](<https://console.volcengine.com/ark/region%3Acn-beijing/docs/agent-plan-personal-model-discount>) |
+| [Arena GPT-6.3 Astra 直聊](<https://arena.ai/direct?model_a=gpt-6.3-astra-medium>) | 限时免费直接体验 Medium 模型 | 在 Direct 模式选择 GPT-6.3 Astra (Medium)。仅直聊入口限时开放，非 ChatGPT 订阅。对话可能公开，请勿输入敏感信息。 | 2026-12-22 02:00 | [2026-12-21](<https://x.com/arena/status/2134006043487473899>) |
 
 这份清单由维护者更新。免费模型的实时价格请到 [OpenRouter](https://openrouter.ai/collections/free-models)、[Kilo](https://kilo.ai/docs/getting-started/using-kilo-for-free) 和 [Vercel](https://vercel.com/ai-gateway/models) 核对。欢迎提交新的官方活动。

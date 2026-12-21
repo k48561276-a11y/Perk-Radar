@@ -3,6 +3,16 @@ import assert from 'node:assert/strict'
 import * as catalog from '../catalog.mjs'
 import { update } from '../events.mjs'
 
+test('Arena Astra Direct closes at the announced Pacific cutoff', () => {
+  const item = catalog.offers.find(x => x.id === 'arena-astra-direct')
+  const end = Date.parse('2026-12-21T10:00:00-08:00')
+  assert.ok(item)
+  assert.equal(Date.parse(item.expires), end)
+  assert.equal(catalog.visible([item], end - 1).length, 1)
+  assert.equal(catalog.visible([item], end).length, 0)
+  assert.equal(catalog.deadlineLabel(item.expires), '2026-12-22 02:00')
+})
+
 test('a GMT cutoff hides the offer at the exact minute, not the end of the day', () => {
   const item = catalog.offers.find(x => x.id === 'synthesia-holiday')
   const end = Date.parse('2026-12-21T10:00:00Z')
