@@ -114,7 +114,7 @@
 | [Greptile 开源项目计划](<https://www.greptile.com/pricing/open-source>) | 符合条件的非商业开源项目可免费使用 AI 评审 | 公开 GitHub 或 GitLab 社区项目，采用 OSI 批准的许可证。官方常见问题要求至少 50 Star，申请表未列星数。填写仓库链接并如实确认安装权限，资格以审核为准。 | 见活动页 | [2026-12-20](<https://www.greptile.com/open-source>) |
 | [Kilo Enterprise 团队迁移优惠](<https://kilo.ai/cursor-exodus>) | 匹配 Cursor 企业版剩余合同，最长免 12 个月订阅费 | 仅限持有效付费 Cursor 企业合同的团队，需签署声明并提供脱敏凭证。按核准席位数匹配，模型用量另付，原合同仍有效。官方截止日未注明时区，建议提前申请。 | 2026-12-31 | [2026-12-20](<https://kilo.ai/cursor-exodus>) |
 | [Grok 免费方案](<https://grok.com/>) | 限量对话和 Grok Build 智能体请求 | 在支持地区选择 Free。次数依账号和实时限制而定。付费升级与 API 用量另计。 | 见活动页 | [2026-12-20](<https://grok.com/pricing>) |
-| [Suno 音乐创作](<https://suno.com/pricing>) | 每天 50 个歌曲积分，仅限非商业用途 | 选择免费方案。作品仅供个人非商业用途，可分享 Suno 链接，不可变现。下载和模型限制以官网为准。 | 见活动页 | [2026-12-20](<https://help.suno.com/en/articles/9601601>) |
+| [Suno 音乐创作](<https://suno.com/pricing>) | 每天 50 个歌曲积分，仅限非商业用途 | 选择免费方案。每日按 UTC 补充至多 50 积分，官方未注明具体重置时刻。作品仅供个人非商业用途，可分享 Suno 链接，不可变现。下载和模型限制以官网为准。 | 见活动页 | [2026-12-21](<https://help.suno.com/en/articles/2418177>) |
 | [TRAE 中国版签到](<https://www.trae.cn/download>) | 免费账号每月登录 500 积分，限时每日签到 50 积分 | 登录客户端，点头像 → 每日签到。会员每日签到 150 分，新注册另赠 1000 分。月赠当月有效，签到和注册积分有效期为 31 个自然日。 | 见活动页 | [2026-12-20](<https://docs.trae.cn/ide_plans-and-billing>) |
 | [TRAE 中国版邀请好友](<https://www.trae.cn/download>) | 每次有效邀请双方各得 500 积分 | 新用户先通过好友专属链接首次注册，再登录桌面端。每人限一个账号。邀请人满 3 人和 5 人各另得 500 分，总计最高 3500 分。积分 31 天有效。 | 2026-12-22 21:00 | [2026-12-20](<https://docs.trae.cn/ide_invite-new-users-to-earn-credits-for-trae>) |
 | [TRAE 中国版模型折扣](<https://www.trae.cn/download>) | 指定 DeepSeek 模型闲时积分消耗减半，部分 Seed 模型全时段五折 | 免费和付费用户均可使用。DeepSeek V4.1 Flash、Flash 1214 和 V4 Pro 在北京时间周末全天、工作日 9–12 点和 14–18 点以外自动五折。Seed 2.2 Turbo、2.1 Turbo 和 Seed Code 全天五折。 | 见活动页 | [2026-12-20](<https://docs.trae.cn/ide_limited-time-discount-for-builtin-models>) |
@@ -151,6 +151,7 @@
 | [Kiro 企业员工推荐优惠](<https://kiro.dev/referrals/>) | 符合条件的个人新订阅享八折，最长 12 个账期 | 年满 18 岁且之前未使用该计划的推荐码。需要已开启推荐计划的企业员工提供有效码。生成后 30 天内在个人账户的套餐设置中兑换。限制居住地区，不能叠加，优惠结束恢复原价。 | 见活动页 | [2026-12-20](<https://kiro.dev/referrals/terms/>) |
 | [Kiro 初创企业计划](<https://kiro.dev/startups/>) | 申请最长一年的 Pro+ 企业额度 | 面向早期至 A 轮初创企业，申请人须年满 18 岁，须有与公司域名匹配的 AWS 账号。中国及大中华区等地区除外，有有效 AWS Activate 额度的企业不适用。须审批，额度用尽或到期后可能收费。官方未注明截止时区，请提前申请。 | 2026-12-31 | [2026-12-20](<https://kiro.dev/startups/terms/>) |
 | [火山方舟 MiniMax M4 抵扣优惠](<https://www.volcengine.com/activity/codingplan>) | 个人套餐额度抵扣八折，系数从 2 降至 1.6 | 已有 Agent Plan 或 Coding Plan 个人版的用户选择 minimax-m4 后自动生效，无需领取。只减少套餐内的额度消耗，订阅费不变。到期恢复原抵扣规则。 | 2026-12-21 | [2026-12-20](<https://console.volcengine.com/ark/region%3Acn-beijing/docs/agent-plan-personal-model-discount>) |
+| [Arena GPT-6.3 Astra 直聊](<https://arena.ai/direct?model_a=gpt-6.3-astra-medium>) | 限时免费直接体验 Medium 模型 | 在 Direct 模式选择 GPT-6.3 Astra (Medium)。仅直聊入口限时开放，非 ChatGPT 订阅。对话可能公开，请勿输入敏感信息。 | 2026-12-22 02:00 | [2026-12-21](<https://x.com/arena/status/2134006043487473899>) |
 | [Liquid AI API](<https://console.liquid.ai/>) | 个人工作区一次性 2 美元额度 | 个人工作区赠额有效 364 天，试用无需绑卡。额外组织无赠额。用完或过期后请求暂停，绑定付款方式后超额按量计费。 | 见活动页 | [2026-12-21](<https://docs.liquid.ai/api/guides/billing>) |
 | [Zoom AI Launchpad 初创计划](<https://www.zoom.ai/ai-launchpad#apply>) | 申请最高 15 万美元 AI 服务额度 | 面向符合条件的 AI 初创企业，须提供真实企业资料并经 Zoom 审核。各级额度上限为 5,000、50,000 或 150,000 美元，有效 12 个月。需付款安排，超额可能收费，地区受限。 | 见活动页 | [2026-12-21](<https://www.zoom.ai/ai-launchpad>) |
 

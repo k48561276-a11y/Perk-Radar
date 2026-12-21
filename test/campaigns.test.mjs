@@ -211,3 +211,14 @@ test('Ark MiniMax discount ends separately from the longer personal plan offer',
   assert.deepEqual(rank(records, 'api', first), [])
   assert.equal(m4.type, 'discount')
 })
+
+test('Suno free credits note daily UTC replenishment without inventing a reset hour', () => {
+  const suno = find('suno-free')
+  assert.ok(suno)
+  assert.equal(suno.source, 'https://help.suno.com/en/articles/2418177')
+  assert.equal(suno.reviewed, '2026-12-21')
+  for (const text of suno.rule) {
+    assert.match(text, /UTC/)
+    assert.doesNotMatch(text, /00:00|midnight|零点/i)
+  }
+})
