@@ -1,5 +1,7 @@
 // First inclusion at import (git log --reverse for existing records). Independent of later reviews.
 export const added = {
+  "liquid-api-trial": "2026-12-21T18:38:00+08:00",
+  "zoom-ai-launchpad": "2026-12-21T18:38:00+08:00",
   "zed-pro-trial": "2026-12-20T20:49:15+08:00",
   "zed-student": "2026-12-20T20:49:15+08:00",
   "kiro-free": "2026-12-20T20:49:15+08:00",
