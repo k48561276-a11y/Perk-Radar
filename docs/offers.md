@@ -8,12 +8,12 @@
 | --- | --- | --- | --- | --- |
 | [千问办公](<https://qwenwork.cn/download>) | 30 天基础会员 | 未在桌面端发起过任务且无有效付费会员。完成新手任务后自动到账。 | 见活动页 | [2026-12-18](<https://docs.qwenwork.cn/activity/desktop-activation-benefit>) |
 | [Qoder × Flova](<https://docs.qoder.com/zh/events/flova-video-challenge>) | 200 创作积分 | 在 Qoder 安装 Flova AI 插件，授权后发起会话。限量，150 分仅限 Wan 3.0，50 分通用，到期前用完。 | 2026-12-22 | [2026-12-18](<https://docs.qoder.com/zh/events/flova-video-challenge>) |
-| [腾讯云 TokenHub](<https://console.cloud.tencent.com/tokenhub/models>) | 每款语言模型 100 万 Tokens | 中国站主账号在模型广场选择新用户福利，每款限一次。有效期一年，留意后付费设置。 | 2026-12-31 | [2026-12-18](<https://cloud.tencent.com/document/product/1823/130053>) |
+| [腾讯云 TokenHub](<https://console.cloud.tencent.com/tokenhub/models>) | 语言及多模态理解模型各 100 万 Tokens | AI 教师文字聊天与拍照解题。中国站主账号在模型广场领取，每款一次，有效一年，检查后付费。 | 2026-12-31 | [2026-12-21](<https://cloud.tencent.com/document/product/1823/130053>) |
 | [Google AI Pro](<https://gemini.google/students/>) | 12 个月学生会员 | 限符合资格的美国高校学生，需个人 Google 账号、SheerID 验证和有效付款方式。试用后如未取消将自动扣费，截止日以活动页为准。 | 见活动页 | [2026-12-18](<https://support.google.com/googleone/answer/17422238?hl=en>) |
 | [讯飞星火](<https://maas.xfyun.cn/overview>) | X2.6 新人 10 亿 Tokens | 在活动页确认新客资格。额度用完后，继续调用可能按量收费。 | 2026-12-31 | [2026-12-18](<https://static.xfyun.cn/activities/promotion>) |
 | [OpenAI](<https://openai.com/form/codex-for-oss/>) | 6 个月 ChatGPT Pro | 限入选的活跃开源项目主要或核心维护者，需公开项目和维护记录。 | 见活动页 | [2026-12-18](<https://openai.com/form/codex-for-oss/>) |
 | [Codex](<https://chatgpt.com/codex/students/>) | 100 美元编程额度 | 在美国或加拿大就读并居住的大学生，通过学生身份验证后领取。仅限 Codex。 | 见活动页 | [2026-12-18](<https://help.openai.com/en/articles/20001147-codex-credits-for-students-terms-of-service>) |
-| [阿里云百炼](<https://bailian.console.aliyun.com/>) | 多数参与模型各 100 万 Tokens | 首次开通需实名，限华北 2 北京。通常 90 天有效。建议先开启免费额度用完即停。 | 见活动页 | [2026-12-18](<https://help.aliyun.com/zh/model-studio/new-free-quota>) |
+| [阿里云百炼](<https://bailian.console.aliyun.com/>) | 含 Qwen3-VL-Plus 等，多款各 100 万 Tokens | AI 教师文字聊天与拍照解题。首次开通需实名，限华北 2 北京，通常 90 天。先开启免费额度用完即停。 | 见活动页 | [2026-12-21](<https://help.aliyun.com/zh/model-studio/new-free-quota>) |
 | [超算互联网](<https://www.scnet.cn/home/subject/double11/index.html>) | 新客限量 1 亿 Tokens | 11 月 6 日起新注册，在客户端新人专享领取，30 天内使用，超额可能扣费。 | 2026-12-31 | [2026-12-18](<https://www.scnet.cn/home/subject/double11/index.html>) |
 | [千问办公 × 古茗](<https://qwenwork.cn/app>) | 任务抽积分或咖啡券 | 个人版头像 → 任务中心，完成抽咖啡任务，最多抽 3 次。奖品随机。 | 2026-12-23 | [2026-12-18](<https://docs.qwenwork.cn/activity/guming-coffee-lottery>) |
 | [百度千帆](<https://cloud.baidu.com/product/codingplan.html>) | Mini 首购 4.9 元 / 月 | 付费首购优惠。确认当前价格、续费与可购资格再下单。 | 见活动页 | [2026-12-18](<https://cloud.baidu.com/product/codingplan.html>) |
@@ -154,8 +154,8 @@
 | [Arena GPT-6.3 Astra 直聊](<https://arena.ai/direct?model_a=gpt-6.3-astra-medium>) | 限时免费直接体验 Medium 模型 | 在 Direct 模式选择 GPT-6.3 Astra (Medium)。仅直聊入口限时开放，非 ChatGPT 订阅。对话可能公开，请勿输入敏感信息。 | 2026-12-22 02:00 | [2026-12-21](<https://x.com/arena/status/2134006043487473899>) |
 | [Liquid AI API](<https://console.liquid.ai/>) | 个人工作区一次性 2 美元额度 | 个人工作区赠额有效 364 天，试用无需绑卡。额外组织无赠额。用完或过期后请求暂停，绑定付款方式后超额按量计费。 | 见活动页 | [2026-12-21](<https://docs.liquid.ai/api/guides/billing>) |
 | [Zoom AI Launchpad 初创计划](<https://www.zoom.ai/ai-launchpad#apply>) | 申请最高 15 万美元 AI 服务额度 | 面向符合条件的 AI 初创企业，须提供真实企业资料并经 Zoom 审核。各级额度上限为 5,000、50,000 或 150,000 美元，有效 12 个月。需付款安排，超额可能收费，地区受限。 | 见活动页 | [2026-12-21](<https://www.zoom.ai/ai-launchpad>) |
-| [GrexLabs](<https://www.grexlabs.in/free-anonymous-api>) | 免注册聊天 API · auto:free | 免绑卡、免实名、免密钥。按示例 POST 到 www.grexlabs.in 的 /api/v1/chat/completions，选择 auto:free。仅限免费路由，第三方服务，勿发送敏感数据。 | 见活动页 | [2026-12-21](<https://grexlabs.in/free-anonymous-api>) |
-| [BlockRun](<https://blockrun.ai/free-deepseek>) | 免注册 Nemotron 聊天 API | 免绑卡、免实名、免密钥。按示例调用免费模型，单次请求体上限 128 KB。实测返回的模型与请求不同，请检查 model 字段。第三方可能使用提示词，勿传隐私。 | 见活动页 | [2026-12-21](<https://blockrun.ai/free-deepseek>) |
+| [GrexLabs](<https://www.grexlabs.in/free-anonymous-api>) | 免注册聊天 API · auto:free | 免绑卡、免实名、免密钥。AI 教师合成样例实测 auto:free 分数解释有误，图片请求返回 503。勿传学生数据。 | 见活动页 | [2026-12-21](<https://grexlabs.in/free-anonymous-api>) |
+| [BlockRun](<https://blockrun.ai/free-deepseek>) | 免注册聊天与识图 API，模型可能切换 | 免绑卡、免实名、免密钥。AI 教师实测分数比较及印刷体方程正确，返回模型与请求不同。请求体限 128 KB，勿传学生数据。 | 见活动页 | [2026-12-21](<https://blockrun.ai/free-nemotron>) |
 | [Jina Reader](<https://r.jina.ai/https://example.com>) | 免注册读取网页，每分钟最多 20 次 | 免绑卡、免实名。将公开网址接在 https://r.jina.ai/ 后读取 Markdown。另有 Token 和 IP 限速，勿提交私人链接。 | 见活动页 | [2026-12-21](<https://jina.ai/reader/>) |
 | [Jina AI](<https://jina.ai/?sui=apikey>) | 免费密钥含 1,000 万 Tokens | 申请免费密钥供 Reader 和 Search 使用，搜索按请求消耗。绑卡及实名要求未确认，未承诺每月补充。 | 见活动页 | [2026-12-21](<https://jina.ai/reader/>) |
 | [You.com MCP](<https://about.you.com/product/web-search-api>) | 免注册搜索，每天 100 次 | 免绑卡、免实名。在 MCP 客户端添加 https://api.you.com/mcp?profile=free 。仅限搜索，不提供聊天模型余额。 | 见活动页 | [2026-12-21](<https://about.you.com/product/web-search-api>) |
@@ -165,5 +165,16 @@
 | [Vercel AI Gateway](<https://vercel.com/ai-gateway>) | 免费档每月 5 美元 | 首次请求后启用，按团队计算。购买 Gateway 积分后失去月赠额。绑卡及实名要求未确认。 | 见活动页 | [2026-12-21](<https://vercel.com/docs/ai-gateway/pricing>) |
 | [Inception Mercury 2.5](<https://platform.inceptionlabs.ai/>) | 公告列出 1 亿 API Tokens，领取条件待确认 | 官方发布页列出试用，登录页有安全验证。个人额度、截止时间、绑卡及实名要求未确认。看到可用余额后再调用。 | 见活动页 | [2026-12-21](<https://www.inceptionlabs.ai/blog/introducing-mercury-2-5>) |
 | [OCR.space](<https://ocr.space/ocrapi>) | 文字识别 API 每月 25,000 次 | 选择免费密钥，适用于引擎 1 和 2，另有 IP 和文件限制。绑卡及实名要求未确认，勿上传敏感文件。 | 见活动页 | [2026-12-21](<https://ocr.space/ocrapi>) |
+| [腾讯云语音合成](<https://console.cloud.tencent.com/tts>) | 精品音色 800 万字符，3 个月 | AI 教师 · 每账号一次。大模型音色 10 万、超自然音色 2 万字符，分开计量。不含长文本，防止超额扣费。 | 见活动页 | [2026-12-21](<https://cloud.tencent.com/document/product/1073/34090>) |
+| [腾讯云语音识别](<https://console.cloud.tencent.com/asr>) | 每月录音 10 小时、实时 5 小时、短句 5000 次 | AI 教师 · 普通录音、实时、一句话额度独立。开通后核对后付费开关。 | 见活动页 | [2026-12-21](<https://cloud.tencent.com/document/faq/1093/35693>) |
+| [腾讯云公式与试题识别](<https://console.cloud.tencent.com/ocr>) | 首次开通适用接口送 1000 次，有效 1 年 | AI 教师 · 每用户一次，试题识别和试卷切题共享。拍照解题先识别公式并请用户校对，批改另计。 | 见活动页 | [2026-12-21](<https://cloud.tencent.com/document/product/866/17619>) |
+| [阿里云百炼实时语音识别](<https://bailian.console.aliyun.com/>) | 每月 36000 秒实时转写 | AI 教师 · 需实名，北京地域 paraformer-realtime-v2 每月 1 日发放，当月有效。核对用完即停。 | 见活动页 | [2026-12-21](<https://help.aliyun.com/zh/model-studio/model-pricing>) |
+| [阿里云百炼语音合成](<https://bailian.console.aliyun.com/>) | 指定模型各 1 万字符，90 天 | AI 教师 · 实名北京新客，核对 cosyvoice-v3.5-flash 和 cosyvoice-v3.5-plus 余额及用完即停。 | 见活动页 | [2026-12-21](<https://help.aliyun.com/zh/model-studio/model-pricing>) |
+| [百度短文本在线语音合成](<https://cloud.baidu.com/ai_free.html>) | 基础音库 5 万次，6 个月 | AI 教师 · 个人实名认证，限产品新用户。选择短文本在线合成，确认试用音库。 | 见活动页 | [2026-12-21](<https://cloud.baidu.com/ai_free.html>) |
+| [百度短语音识别](<https://cloud.baidu.com/discover/price-speech-free.html>) | 指定语种个人试用 3 万次 | AI 教师 · 首次实名登录后领取一次。标准版英语、粤语、四川话等，普通话额度另查。 | 见活动页 | [2026-12-21](<https://ai.baidu.com/ai-doc/SPEECH/4l9mh6qf9>) |
+| [讯飞在线语音合成](<https://www.xfyun.cn/services/online_tts>) | 试用每天 500 次 | AI 教师 · 登录并创建应用。SDK 和 Web API 合计，实名条件与商用授权需确认。 | 见活动页 | [2026-12-21](<https://static.xfyun.cn/doc/tts/online_tts/tts_description.html>) |
+| [Azure 语音国际站](<https://azure.microsoft.com/en-us/pricing/details/speech/>) | 每月实时转写 5 小时、神经语音 50 万字符 | AI 教师 · 选择标准实时识别及 F0。核对订阅、绑卡和区域，不代表中国区可用。 | 见活动页 | [2026-12-21](<https://azure.microsoft.com/en-us/pricing/details/speech/>) |
+| [NoteTakers 语音转写](<https://notetakers.vipresearch.ca/stt_docs.php>) | 每 IP 每天 10 次，免密钥 | AI 教师 · 匿名合成样本实测英文乘法正确，普通话减去和除以均转写错误。仅作原型，勿传学生数据。 | 见活动页 | [2026-12-21](<https://notetakers.vipresearch.ca/stt_docs.php>) |
+| [千问 Qwen3 语音合成演示](<https://huggingface.co/spaces/Qwen/Qwen3-TTS>) | 免费合成演示，无承诺额度 | AI 教师 · 公开演示实测生成普通话 WAV。仅供原型评估，无生产保障，勿传学生数据。 | 见活动页 | [2026-12-21](<https://huggingface.co/spaces/Qwen/Qwen3-TTS>) |
 
 这份清单由维护者更新。免费模型的实时价格请到 [OpenRouter](https://openrouter.ai/collections/free-models)、[Kilo](https://kilo.ai/docs/getting-started/using-kilo-for-free) 和 [Vercel](https://vercel.com/ai-gateway/models) 核对。欢迎提交新的官方活动。
