@@ -1,5 +1,16 @@
 // First inclusion at import (git log --reverse for existing records). Independent of later reviews.
 export const added = {
+  "tencent-tts": "2026-12-21T20:27:00+08:00",
+  "tencent-asr": "2026-12-21T20:27:00+08:00",
+  "tencent-exam-ocr": "2026-12-21T20:27:00+08:00",
+  "bailian-asr": "2026-12-21T20:27:00+08:00",
+  "bailian-tts": "2026-12-21T20:27:00+08:00",
+  "baidu-tts": "2026-12-21T20:27:00+08:00",
+  "baidu-asr": "2026-12-21T20:27:00+08:00",
+  "xfyun-tts": "2026-12-21T20:27:00+08:00",
+  "azure-speech-f0": "2026-12-21T20:27:00+08:00",
+  "notetakers-stt": "2026-12-21T20:27:00+08:00",
+  "qwen-tts-demo": "2026-12-21T20:27:00+08:00",
   "grexlabs-keyless": "2026-12-21T19:33:55+08:00",
   "blockrun-keyless": "2026-12-21T19:33:55+08:00",
   "jina-reader": "2026-12-21T19:33:55+08:00",

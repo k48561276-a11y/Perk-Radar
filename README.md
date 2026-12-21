@@ -1,5 +1,7 @@
 # Perk Radar · AI 福利雷达
 
+[AI 教师 API 实测与接入注意事项 · AI tutor API field notes (中文)](TEACHER-API.md)
+
 [![Perk Radar · 查找 AI 免费额度和学生优惠](docs/cover.png)](https://k48561276-a11y.github.io/Perk-Radar/)
 
 [![Checks](https://github.com/k48561276-a11y/Perk-Radar/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/k48561276-a11y/Perk-Radar/actions/workflows/checks.yml)
