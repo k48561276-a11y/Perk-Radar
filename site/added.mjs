@@ -1,5 +1,16 @@
 // First inclusion at import (git log --reverse for existing records). Independent of later reviews.
 export const added = {
+  "grexlabs-keyless": "2026-12-21T19:33:55+08:00",
+  "blockrun-keyless": "2026-12-21T19:33:55+08:00",
+  "jina-reader": "2026-12-21T19:33:55+08:00",
+  "jina-key": "2026-12-21T19:33:55+08:00",
+  "you-mcp": "2026-12-21T19:33:55+08:00",
+  "you-search": "2026-12-21T19:33:55+08:00",
+  "pollinations-key": "2026-12-21T19:33:55+08:00",
+  "openrouter-free-tier": "2026-12-21T19:33:55+08:00",
+  "vercel-gateway-credit": "2026-12-21T19:33:55+08:00",
+  "mercury-launch": "2026-12-21T19:33:55+08:00",
+  "ocr-space": "2026-12-21T19:33:55+08:00",
   "liquid-api-trial": "2026-12-21T18:38:00+08:00",
   "zoom-ai-launchpad": "2026-12-21T18:38:00+08:00",
   "zed-pro-trial": "2026-12-20T20:49:15+08:00",
