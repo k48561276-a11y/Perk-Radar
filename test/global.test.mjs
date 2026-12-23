@@ -137,3 +137,11 @@ test('deadline times follow the Los Angeles spring clock change', () => {
     assert.equal(clock(after, 'UTC'), '10:00')
   }
 })
+test('Qwen Tuesday rounds do not overlap or stay listed until payout', () => {
+  const rounds = [get('qwen-tuesday-dec22'), get('qwen-tuesday-dec29')]
+  const active = (date) => visible(rounds, Date.parse(date + '+08:00')).map((x) => x.id)
+  assert.deepEqual(active('2026-12-21T23:59:58'), ['qwen-tuesday-dec22'])
+  assert.deepEqual(active('2026-12-22T00:00:00'), ['qwen-tuesday-dec29'])
+  assert.deepEqual(active('2026-12-28T23:59:58'), ['qwen-tuesday-dec29'])
+  assert.deepEqual(active('2026-12-29T00:00:00'), [])
+})
