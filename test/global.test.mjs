@@ -37,6 +37,18 @@ test('all locale rows, offer IDs, sources and region restrictions are usable', (
   assert.ok(!matchesRegion(get('pixel11-pro'), 'CN'))
   assert.ok(!matchesRegion(get('chatgpt-free'), 'US'))
 })
+test('Japanese alert setup keeps technical names and distinguishes snapshots from local checks', () => {
+  const ja = locales.indexOf('ja')
+  const setup = strings.setup[ja]
+  for (const token of ['npm start', '.env', 'SMTP', 'HTTPS Webhook']) {
+    assert.ok(setup.includes(token), token)
+  }
+  assert.match(setup, /ローカル/)
+  assert.match(setup, /Web版/)
+  assert.match(setup, /オフライン版/)
+  assert.match(setup, /スナップショット/)
+  assert.notEqual(strings.notice[ja], strings.fallback[ja])
+})
 test('unknown reviews, future offers and expired entries never get claim links in the live list', () => {
   const fake = [{ pending: true }, { starts: '2027-01-01' }, { expires: '2026-12-19' }]
   assert.deepEqual(visible(fake, now), [])
