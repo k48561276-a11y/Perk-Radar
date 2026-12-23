@@ -14,7 +14,6 @@
 | [Codex](<https://chatgpt.com/codex/students/>) | 100 美元编程额度 | 在美国或加拿大就读并居住的大学生，通过学生身份验证后领取。仅限 Codex。 | 见活动页 | [2026-12-18](<https://help.openai.com/en/articles/20001147-codex-credits-for-students-terms-of-service>) |
 | [阿里云百炼](<https://bailian.console.aliyun.com/>) | 含 Qwen3-VL-Plus 等，多款各 100 万 Tokens | AI 教师文字聊天与拍照解题。首次开通需实名，限华北 2 北京，通常 90 天。先开启免费额度用完即停。 | 见活动页 | [2026-12-21](<https://help.aliyun.com/zh/model-studio/new-free-quota>) |
 | [超算互联网](<https://www.scnet.cn/home/subject/double11/index.html>) | 新客限量 1 亿 Tokens | 11 月 6 日起新注册，在客户端新人专享领取，30 天内使用，超额可能扣费。 | 2026-12-31 | [2026-12-18](<https://www.scnet.cn/home/subject/double11/index.html>) |
-| [千问办公 × 古茗](<https://qwenwork.cn/app>) | 任务抽积分或咖啡券 | 个人版头像 → 任务中心，完成抽咖啡任务，最多抽 3 次。奖品随机。 | 2026-12-23 | [2026-12-18](<https://docs.qwenwork.cn/activity/guming-coffee-lottery>) |
 | [百度千帆](<https://cloud.baidu.com/product/codingplan.html>) | Mini 首购 4.9 元 / 月 | 付费首购优惠。确认当前价格、续费与可购资格再下单。 | 见活动页 | [2026-12-18](<https://cloud.baidu.com/product/codingplan.html>) |
 | [Qoder 国际版](<https://qoder.com/pricing>) | 首月 Lite $4.90 或 Pro $9.90 | 限从未成功付费的个人账号首次月付。名额有限，以结算页为准，留意续费金额。 | 见活动页 | [2026-12-18](<https://docs.qoder.com/zh/events/december-first-purchase>) |
 | [华为云码道](<https://codearts.huaweicloud.com/portal>) | 每日签到 50 至 150 积分 | 积分制个人版用户在头像 → 活动福利 → 每日领取。当天有效。 | 2026-12-31 | [2026-12-18](<https://support.huaweicloud.com/offers-codeartsagent/codeartsagent_offers_0004.html>) |
