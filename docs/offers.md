@@ -7,7 +7,6 @@
 | 官方入口 | 可用权益 | 资格和费用 | 截止日期 | 核对日期 |
 | --- | --- | --- | --- | --- |
 | [千问办公](<https://qwenwork.cn/download>) | 30 天基础会员 | 未在桌面端发起过任务且无有效付费会员。完成新手任务后自动到账。 | 见活动页 | [2026-12-18](<https://docs.qwenwork.cn/activity/desktop-activation-benefit>) |
-| [Qoder × Flova](<https://docs.qoder.com/zh/events/flova-video-challenge>) | 200 创作积分 | 在 Qoder 安装 Flova AI 插件，授权后发起会话。限量，150 分仅限 Wan 3.0，50 分通用，到期前用完。 | 2026-12-22 | [2026-12-18](<https://docs.qoder.com/zh/events/flova-video-challenge>) |
 | [腾讯云 TokenHub](<https://console.cloud.tencent.com/tokenhub/models>) | 语言及多模态理解模型各 100 万 Tokens | AI 教师文字聊天与拍照解题。中国站主账号在模型广场领取，每款一次，有效一年，检查后付费。 | 2026-12-31 | [2026-12-21](<https://cloud.tencent.com/document/product/1823/130053>) |
 | [Google AI Pro](<https://gemini.google/students/>) | 12 个月学生会员 | 限符合资格的美国高校学生，需个人 Google 账号、SheerID 验证和有效付款方式。试用后如未取消将自动扣费，截止日以活动页为准。 | 见活动页 | [2026-12-18](<https://support.google.com/googleone/answer/17422238?hl=en>) |
 | [讯飞星火](<https://maas.xfyun.cn/overview>) | X2.6 新人 10 亿 Tokens | 在活动页确认新客资格。额度用完后，继续调用可能按量收费。 | 2026-12-31 | [2026-12-18](<https://static.xfyun.cn/activities/promotion>) |
@@ -115,7 +114,6 @@
 | [Grok 免费方案](<https://grok.com/>) | 限量对话和 Grok Build 智能体请求 | 在支持地区选择 Free。次数依账号和实时限制而定。付费升级与 API 用量另计。 | 见活动页 | [2026-12-20](<https://grok.com/pricing>) |
 | [Suno 音乐创作](<https://suno.com/pricing>) | 每天 50 个歌曲积分，仅限非商业用途 | 选择免费方案。每日按 UTC 补充至多 50 积分，官方未注明具体重置时刻。作品仅供个人非商业用途，可分享 Suno 链接，不可变现。下载和模型限制以官网为准。 | 见活动页 | [2026-12-21](<https://help.suno.com/en/articles/2418177>) |
 | [TRAE 中国版签到](<https://www.trae.cn/download>) | 免费账号每月登录 500 积分，限时每日签到 50 积分 | 登录客户端，点头像 → 每日签到。会员每日签到 150 分，新注册另赠 1000 分。月赠当月有效，签到和注册积分有效期为 31 个自然日。 | 见活动页 | [2026-12-20](<https://docs.trae.cn/ide_plans-and-billing>) |
-| [TRAE 中国版邀请好友](<https://www.trae.cn/download>) | 每次有效邀请双方各得 500 积分 | 新用户先通过好友专属链接首次注册，再登录桌面端。每人限一个账号。邀请人满 3 人和 5 人各另得 500 分，总计最高 3500 分。积分 31 天有效。 | 2026-12-22 21:00 | [2026-12-20](<https://docs.trae.cn/ide_invite-new-users-to-earn-credits-for-trae>) |
 | [TRAE 中国版模型折扣](<https://www.trae.cn/download>) | 指定 DeepSeek 模型闲时积分消耗减半，部分 Seed 模型全时段五折 | 免费和付费用户均可使用。DeepSeek V4.1 Flash、Flash 1214 和 V4 Pro 在北京时间周末全天、工作日 9–12 点和 14–18 点以外自动五折。Seed 2.2 Turbo、2.1 Turbo 和 Seed Code 全天五折。 | 见活动页 | [2026-12-20](<https://docs.trae.cn/ide_limited-time-discount-for-builtin-models>) |
 | [PixAI 圣诞创作活动](<https://pixai.art/event/christmas-2026>) | 每日礼盒和 1 次免费配方生成，发布并分享贺卡得 3 万积分 | 进入活动页打开礼盒，圣诞配方每天免费生成一次。当天首次分享配方作品另得 3000 分。贺卡奖励限一次。年费五折需付费，结账前核实续费条件。 | 2026-12-31 22:59 | [2026-12-20](<https://blog.pixai.art/en/pixai-christmas-starlight-steps-off-screen/>) |
 | [Claude Duet 十二月赠额](<https://claude.ai/duet>) | 合格付费账号每周可获 500 美元 Duet 专用额度 | 限支持账单地区的合格个人或 Team 付费账号。打开 Duet 后先查网页设置中的用量。部分账号每 24 小时限 75 美元，每周清零，不能叠加 11 月 23 日活动。仅抵扣指定 Duet 功能，超限后消耗套餐，已开启额外用量时可能收费。 | 2027-01-09 15:59 | [2026-12-20](<https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer>) |
