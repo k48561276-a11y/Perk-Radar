@@ -7,6 +7,13 @@ import { markets, matchesRegion, rank, terms } from '../discovery.mjs'
 
 const find = (id) => offers.find((item) => item.id === id)
 
+test('SiliconFlow distinguishes manual verification claims from automatic referral credits', () => {
+  const offer = find('siliconflow-id')
+  assert.equal(offer.url, 'https://cloud.siliconflow.cn/')
+  assert.match(offer.rule[0], /手动领取.*邀请券.*1–5 分钟.*自动到账/)
+  assert.match(offer.rule[1], /manually.*referral vouchers.*automatically.*1–5 minutes/i)
+})
+
 test('campaign windows use the source time zone, including cross-day expiry', () => {
   for (const [id, start, end, display] of [
     ['trae-review', null, '2026-12-27T15:59:59Z', '2026-12-27'],

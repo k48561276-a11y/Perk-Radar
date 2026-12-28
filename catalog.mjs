@@ -823,9 +823,9 @@ export const offers = [
     '2026-12-31',
     'https://cloud.siliconflow.cn/',
     'https://www.siliconflow.cn/news/od7wj9rr23p95uhihmhrombp',
-    '国内站实名认证后，进入「活动中心 → 认证专享礼」手动领取，重复认证不发。加入推荐官计划后，每邀请一位新用户注册并实名，双方各获 16 元券。推荐官代金券有效期 180 天。',
-    'Verify your identity on the China site and claim the voucher in the activity center. Repeat verification does not qualify. Under the referral program both parties get CNY 16 when an invited new user signs up and verifies. Program vouchers last 180 days.',
-    '2026-12-19',
+    '国内站实名后，在「活动中心 → 认证专享礼」手动领取认证券，重复认证不发。加入推荐官计划后，每邀请一位新用户注册并实名，双方各得 16 元邀请券，1–5 分钟内自动到账，自到账日起有效期 180 天。',
+    'After verifying your identity on the China site, manually claim the verification voucher in the activity center. Repeat verification does not qualify. Join the referral program to invite new users. Both parties receive CNY 16 referral vouchers automatically within 1–5 minutes after the new user signs up and verifies. These vouchers expire 180 days after receipt.',
+    '2026-12-28',
   ],
   [
     'hive-credits',
