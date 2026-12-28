@@ -9,6 +9,7 @@ const find = (id) => offers.find((item) => item.id === id)
 
 test('campaign windows use the source time zone, including cross-day expiry', () => {
   for (const [id, start, end, display] of [
+    ['trae-review', null, '2026-12-27T15:59:59Z', '2026-12-27'],
     ['trae-invite', '2026-11-12T16:00Z', '2026-12-22T13:00Z', '2026-12-22 21:00'],
     ['pixai-christmas', '2026-12-18T03:00Z', '2026-12-31T14:59Z', '2026-12-31 22:59'],
     ['claude-duet-dec', null, '2027-01-09T07:59Z', '2027-01-09 15:59'],
