@@ -977,9 +977,9 @@ export const offers = [
     '2026-12-28',
     'https://qwenwork.cn/app',
     'https://docs.qwenwork.cn/activity/tuesday-benefits',
-    '按官方表格，12 月 28 日 23:59:59（北京时间）个人连续包月或年付在订，基础、标准、高级版分别赠 100、500、1,000 分，有效期一个月。单次月包不参加。第三期注释另写 14 日，购买前先向客服确认。',
-    'The table lists December 28 at 23:59:59 Beijing time for recurring monthly or annual personal plans. Basic, Standard and Advanced get 100, 500 and 1,000 credits respectively for one month. One-off monthly plans are excluded. A round-three note says December 14. Confirm eligibility before paying.',
-    '2026-12-22',
+    '按官方表格，12 月 28 日 23:59:59（北京时间）个人连续包月或年付在订，基础、标准、高级版分别赠 100、500、1,000 分，有效期一个月。单次月包不参加。FAQ 要求月包用户在 12 月 28 日 11:00 前升级，现已截止。第三期注释另写 14 日，请向客服确认资格，勿为加赠盲付。',
+    'The table lists December 28 at 23:59:59 Beijing time for recurring monthly or annual personal plans. Basic, Standard and Advanced get 100, 500 and 1,000 credits respectively for one month. One-off monthly plans are excluded. The FAQ required one-off monthly subscribers to upgrade before 11:00 Beijing time on December 28. That deadline has passed. A round-three note says December 14. Confirm eligibility with support before paying.',
+    '2026-12-28',
     '2026-12-22T00:00:00+08:00',
   ],
   [

@@ -137,6 +137,15 @@ test('deadline times follow the Los Angeles spring clock change', () => {
     assert.equal(clock(after, 'UTC'), '10:00')
   }
 })
+test('Qwen distinguishes monthly upgrades from the subscription check in both guides', () => {
+  const offer = get('qwen-tuesday-dec29')
+  assert.equal(offer.source, 'https://docs.qwenwork.cn/activity/tuesday-benefits')
+  for (const rule of offer.rule) {
+    assert.match(rule, /23:59:59/)
+    assert.match(rule, /FAQ.*11:00/)
+  }
+})
+
 test('Qwen Tuesday rounds do not overlap or stay listed until payout', () => {
   const rounds = [get('qwen-tuesday-dec22'), get('qwen-tuesday-dec29')]
   const active = (date) => visible(rounds, Date.parse(date + '+08:00')).map((x) => x.id)
