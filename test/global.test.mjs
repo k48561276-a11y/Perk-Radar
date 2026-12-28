@@ -137,11 +137,25 @@ test('deadline times follow the Los Angeles spring clock change', () => {
     assert.equal(clock(after, 'UTC'), '10:00')
   }
 })
+test('Qwen distinguishes monthly upgrades from the subscription check in both guides', () => {
+  const offer = get('qwen-tuesday-dec29')
+  assert.equal(offer.source, 'https://docs.qwenwork.cn/activity/tuesday-benefits')
+  for (const rule of offer.rule) {
+    assert.match(rule, /23:59:59/)
+    assert.match(rule, /FAQ.*11:00/)
+  }
+})
+
 test('Qwen Tuesday rounds do not overlap or stay listed until payout', () => {
-  const rounds = [get('qwen-tuesday-dec22'), get('qwen-tuesday-dec29')]
+  const january = get('qwen-tuesday-jan05')
+  assert.equal(january.source, 'https://docs.qwenwork.cn/activity/tuesday-benefits')
+  assert.equal(january.type, 'paid')
+  const rounds = [get('qwen-tuesday-dec22'), get('qwen-tuesday-dec29'), january]
   const active = (date) => visible(rounds, Date.parse(date + '+08:00')).map((x) => x.id)
   assert.deepEqual(active('2026-12-21T23:59:58'), ['qwen-tuesday-dec22'])
   assert.deepEqual(active('2026-12-22T00:00:00'), ['qwen-tuesday-dec29'])
   assert.deepEqual(active('2026-12-28T23:59:58'), ['qwen-tuesday-dec29'])
-  assert.deepEqual(active('2026-12-29T00:00:00'), [])
+  assert.deepEqual(active('2026-12-29T00:00:00'), ['qwen-tuesday-jan05'])
+  assert.deepEqual(active('2027-01-04T23:59:58'), ['qwen-tuesday-jan05'])
+  assert.deepEqual(active('2027-01-05T00:00:00'), [])
 })
